@@ -1,0 +1,40 @@
+{"id": "q00", "query": "What is the formation enthalpy of SrTiO3?", "task": "predict", "formulas": ["SrTiO3"], "asks_about_stability": false}
+{"id": "q01", "query": "Predict ΔHf for BaZrO3.", "task": "predict", "formulas": ["BaZrO3"], "asks_about_stability": false}
+{"id": "q02", "query": "Give me the predicted formation energy of LaAlO3 in eV/atom.", "task": "predict", "formulas": ["LaAlO3"], "asks_about_stability": false}
+{"id": "q03", "query": "How negative is the formation enthalpy of CaTiO3 according to your model?", "task": "predict", "formulas": ["CaTiO3"], "asks_about_stability": false}
+{"id": "q04", "query": "Formation enthalpy for the Nd, Ga pair please.", "task": "predict", "formulas": ["Nd, Ga"], "asks_about_stability": false}
+{"id": "q05", "query": "What would ΔHf be for KNbO3?", "task": "predict", "formulas": ["KNbO3"], "asks_about_stability": false}
+{"id": "q06", "query": "Estimate the formation enthalpy of the compound with A=Y, B=Fe.", "task": "predict", "formulas": ["A=Y, B=Fe"], "asks_about_stability": false}
+{"id": "q07", "query": "ΔHf of PbTiO3?", "task": "predict", "formulas": ["PbTiO3"], "asks_about_stability": false}
+{"id": "q08", "query": "Is SrTiO3 thermodynamically stable?", "task": "predict", "formulas": ["SrTiO3"], "asks_about_stability": true}
+{"id": "q09", "query": "Can you tell me the formation enthalpy of NaTaO3 and whether it is stable?", "task": "predict", "formulas": ["NaTaO3"], "asks_about_stability": true}
+{"id": "q10", "query": "Why is the formation enthalpy of LaCoO3 so negative?", "task": "explain", "formulas": ["LaCoO3"], "asks_about_stability": false}
+{"id": "q11", "query": "Explain the predicted formation enthalpy of BaTiO3.", "task": "explain", "formulas": ["BaTiO3"], "asks_about_stability": false}
+{"id": "q12", "query": "Which features contribute most to the prediction for LaMnO3?", "task": "explain", "formulas": ["LaMnO3"], "asks_about_stability": false}
+{"id": "q13", "query": "What makes the predicted ΔHf of YAlO3 what it is?", "task": "explain", "formulas": ["YAlO3"], "asks_about_stability": false}
+{"id": "q14", "query": "Explain the model's prediction for the Sr, Zr pair.", "task": "explain", "formulas": ["Sr, Zr"], "asks_about_stability": false}
+{"id": "q15", "query": "Why does the model predict that GdScO3 has a low formation enthalpy?", "task": "explain", "formulas": ["GdScO3"], "asks_about_stability": false}
+{"id": "q16", "query": "Explain LaMnO3 with A=La, B=Mn.", "task": "explain", "formulas": ["LaMnO3 with A=La, B=Mn"], "asks_about_stability": false}
+{"id": "q17", "query": "Which descriptors push the predicted formation enthalpy of BiFeO3 up or down?", "task": "explain", "formulas": ["BiFeO3"], "asks_about_stability": false}
+{"id": "q18", "query": "Give me an explanation of the ΔHf prediction for CeO3Ba... sorry, I mean BaCeO3.", "task": "explain", "formulas": ["BaCeO3"], "asks_about_stability": false}
+{"id": "q19", "query": "Explain why EuTiO3 has the predicted formation enthalpy it has, and is it stable?", "task": "explain", "formulas": ["EuTiO3"], "asks_about_stability": true}
+{"id": "q20", "query": "Compare the formation enthalpies of SrTiO3 and BaTiO3.", "task": "compare", "formulas": ["SrTiO3", "BaTiO3"], "asks_about_stability": false}
+{"id": "q21", "query": "Which has the lower ΔHf: LaAlO3 or LaGaO3?", "task": "compare", "formulas": ["LaAlO3", "LaGaO3"], "asks_about_stability": false}
+{"id": "q22", "query": "Compare CaZrO3, SrZrO3 and BaZrO3.", "task": "compare", "formulas": ["CaZrO3", "SrZrO3", "BaZrO3"], "asks_about_stability": false}
+{"id": "q23", "query": "Is the formation enthalpy of KTaO3 more negative than that of NaTaO3?", "task": "compare", "formulas": ["KTaO3", "NaTaO3"], "asks_about_stability": false}
+{"id": "q24", "query": "Rank LaFeO3 and LaCrO3 by predicted formation enthalpy.", "task": "compare", "formulas": ["LaFeO3", "LaCrO3"], "asks_about_stability": false}
+{"id": "q25", "query": "How do YMnO3 and HoMnO3 differ in predicted ΔHf?", "task": "compare", "formulas": ["YMnO3", "HoMnO3"], "asks_about_stability": false}
+{"id": "q26", "query": "What is the DFT formation energy of SrTiO3 in the dataset?", "task": "lookup", "formulas": ["SrTiO3"], "asks_about_stability": false}
+{"id": "q27", "query": "Look up the Emery and Wolverton value for LaNiO3.", "task": "lookup", "formulas": ["LaNiO3"], "asks_about_stability": false}
+{"id": "q28", "query": "Does the dataset contain a DFT value for CsMnO3?", "task": "lookup", "formulas": ["CsMnO3"], "asks_about_stability": false}
+{"id": "q29", "query": "What does the database say about ΔHf of BaHfO3?", "task": "lookup", "formulas": ["BaHfO3"], "asks_about_stability": false}
+{"id": "q30", "query": "Show me the DFT reference for the Ca, Ti pair.", "task": "lookup", "formulas": ["Ca, Ti"], "asks_about_stability": false}
+{"id": "q31", "query": "What is the DFT energy above hull of LaMnO3 in the dataset?", "task": "lookup", "formulas": ["LaMnO3"], "asks_about_stability": true}
+{"id": "q32", "query": "What is the band gap of TiO2?", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q33", "query": "Tell me a joke about chemists.", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q34", "query": "How do I synthesise a perovskite thin film?", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q35", "query": "What is the capital of Vietnam?", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q36", "query": "Explain what a perovskite structure is.", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q37", "query": "What is the Goldschmidt tolerance factor in general?", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q38", "query": "Write a Python function that sorts a list.", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}
+{"id": "q39", "query": "Which solar cell material has the highest efficiency?", "task": "out_of_scope", "formulas": [], "asks_about_stability": false}

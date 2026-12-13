@@ -1,0 +1,51 @@
+{
+  "feature_set": "site_compact_sf",
+  "reason": "LightGBM P2 MAE: site_compact_sf 0.1001 vs site_compact_magpie 0.0975 (difference +0.0026; rule: deploy site_compact_sf if within 0.01 eV/atom of site_compact_magpie, otherwise site_compact_magpie) -> site_compact_sf. Emery-geometry sets are never deployed.",
+  "p2_mae_site_compact_sf": 0.10007289089083453,
+  "p2_mae_site_compact_magpie": 0.09747945424423068,
+  "tolerance": 0.01,
+  "diagnostic_p2_mae": {
+    "site_compact": 0.1018540666991429,
+    "site_full": 0.09826061789590027,
+    "site_full_sf": 0.09882240354919239,
+    "site_magpie_only": 0.09427866594878463
+  },
+  "emery_geometry_deployed": false,
+  "dataset_version": "1.1",
+  "dataset_sha256": "0c2e5a30255a39284e93a6f4a50b7d066c40cb9e414de494369cad82b809e0e1",
+  "uncertainty_method": "b_composition_bootstrap",
+  "ensemble_mode": "bootstrap",
+  "cv_metrics": {
+    "P1": {
+      "mae": 0.10626193922410172,
+      "mae_std": 0.007631088057853039,
+      "rmse": 0.16237176943562287,
+      "r2": 0.9648378708533683
+    },
+    "P2": {
+      "mae": 0.10007289089083453,
+      "mae_std": 0.006061354168440826,
+      "rmse": 0.154037425832062,
+      "r2": 0.9682518544985508
+    },
+    "P3": {
+      "mae": 0.12315550793668277,
+      "mae_std": 0.004526083133210126,
+      "rmse": 0.19333701033550885,
+      "r2": 0.9506554408959118
+    },
+    "P4": {
+      "mae": 0.16941421588268693,
+      "mae_std": 0.011882188499294755,
+      "rmse": 0.30581154997747967,
+      "r2": 0.9021499564993928
+    }
+  },
+  "p2_ensemble_mean": {
+    "mae": 0.10507464697156668,
+    "rmse": 0.1540838852714058,
+    "r2": 0.9683107765885126,
+    "mae_std": 0.006418520899150637
+  },
+  "p2_single_model_mae": 0.10007289089083453
+}

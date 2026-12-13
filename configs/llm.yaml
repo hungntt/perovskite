@@ -1,0 +1,31 @@
+# LLM layer (Phases 6-7). The deliverable model is an open-weight model served by the Alliance Aleph Inference Gateway
+# (vLLM backend, OpenAI-compatible). Any OpenAI-compatible server works: change base_url and model.
+# The key is read from the environment variable named in api_key_env, or from a git-ignored project-root .env file.
+# It is never printed, logged or stored in config.
+backend: openai_compatible
+base_url: "https://inference.vulcan.alliancecan.ca/v1"
+model: "qwen4-35b-a3b"            # Qwen4-35B-A3B-FP8 (MoE, ~3B active parameters), Apache-2.0 open weights
+api_key_env: ALEPH_API_KEY
+temperature: 0.0                  # main setting; Phase 7 repeats use repeat_temperature with seeds 0..n-1
+repeat_temperature: 0.2
+seed: 0
+max_tokens: 3000
+reasoning_effort: "none"          # Qwen4 on Aleph: none | low | medium | high ("none" = no thinking). Phase 6a measures none vs low
+extra_body: {}
+timeout_s: 300
+retry_deadline_s: 1800            # give up on 503 / 429 / network errors after this long (cold starts take minutes)
+format_retries: 2                 # re-ask with the validation error, then raise LLMFormatError
+concurrency: 4                    # parallel requests in evaluation runs (shared service: raise carefully)
+cache_path: ".cache/llm_cache.sqlite"
+trace_dir: "traces"
+# Evaluation judge for the "unsupported sentence" metric (Phase 7). Held fixed for every model compared, and from a different model
+# family than the deliverable model, so no model judges its own explanations. Values override the settings above for the judge only.
+judge:
+  model: "gpt-oss-120b"           # OpenAI gpt-oss-120b (117B MoE, ~5.1B active), Apache-2.0 open weights
+  reasoning_effort: "medium"      # reasoning model: low | medium | high
+# Phase 7 model comparison: the same runs with each model (`perovx eval run --models all`). Values override the settings above.
+# Reasoning is set as low as each model allows: Qwen4 and Gemma 4 run without thinking; gpt-oss always reasons, "low" is its minimum.
+benchmark_models:
+  qwen4-35b-a3b: {reasoning_effort: "none"}     # Qwen4-35B-A3B-FP8 (MoE, ~3B active), Apache-2.0; the deliverable model
+  gpt-oss-20b: {reasoning_effort: "low"}        # OpenAI gpt-oss-20b (21B MoE, ~3.6B active), Apache-2.0
+  gemma-4-26b-a4b: {reasoning_effort: "none"}   # Google Gemma 4 26B-A4B (MoE, ~3.8B active), Apache-2.0

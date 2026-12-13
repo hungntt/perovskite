@@ -1,0 +1,46 @@
+{
+  "feature_set": "site_compact_sf",
+  "k_members": 10,
+  "std_definition": "population std (ddof=0) of the K member predictions; relative uncertainty only, not a confidence interval",
+  "population": "out-of-fold ensemble std over all non-outlier rows (both A/B orders)",
+  "tertiles": [
+    0.05196944590634977,
+    0.09048766812340578
+  ],
+  "p95": 0.23848580167981617,
+  "chosen_order_population": {
+    "tertiles": [
+      0.04358513454793335,
+      0.06665613858373697
+    ],
+    "p95": 0.1210358848914195
+  },
+  "spearman_std_vs_abs_error": {
+    "ensemble_per_row": 0.5921083213810402,
+    "ensemble_p2_chosen_order": 0.4383870718694779,
+    "rf_tree_std_per_row": 0.5718310496142968
+  },
+  "p2_ensemble_mean": {
+    "mae": 0.10507464697156668,
+    "rmse": 0.1540838852714058,
+    "r2": 0.9683107765885126,
+    "mae_std": 0.006418520899150637
+  },
+  "mae_by_std_level_p2": {
+    "low": {
+      "n": 1268,
+      "mae": 0.06840478023211292
+    },
+    "medium": {
+      "n": 1042,
+      "mae": 0.12402354930483349
+    },
+    "high": {
+      "n": 384,
+      "mae": 0.17473277309999016
+    }
+  },
+  "method": "b_composition_bootstrap",
+  "ensemble_mode": "bootstrap",
+  "method_reason": "composition-bootstrap ensemble beats the seed ensemble by +0.108 Spearman on the P2 chosen order (margin 0.02)"
+}

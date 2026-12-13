@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Benchmark on feature set site\_compact\_sf (out-of-fold). Five-fold cross-validation, mean $\pm$ std over folds. The deployed K=10 ensemble of LightGBM on \texttt{site\_compact\_sf} reaches P2 MAE 0.105 eV/atom, R² 0.968.}
+\label{tab:table_benchmark}
+\begin{tabular}{lrrrrr}
+\toprule
+protocol & model & n & MAE (eV/atom) & RMSE (eV/atom) & R² \\
+\midrule
+P1 random rows & LightGBM & 2694 & 0.106 $\pm$ 0.008 & 0.162 $\pm$ 0.017 & 0.965 $\pm$ 0.008 \\
+P1 random rows & Random forest & 2694 & 0.141 $\pm$ 0.008 & 0.201 $\pm$ 0.015 & 0.946 $\pm$ 0.010 \\
+P1 random rows & XGBoost & 2694 & 0.112 $\pm$ 0.006 & 0.169 $\pm$ 0.014 & 0.962 $\pm$ 0.008 \\
+P2 min of both orders (headline) & LightGBM & 2694 & 0.100 $\pm$ 0.006 & 0.154 $\pm$ 0.018 & 0.968 $\pm$ 0.009 \\
+P2 min of both orders (headline) & Random forest & 2694 & 0.130 $\pm$ 0.004 & 0.183 $\pm$ 0.014 & 0.956 $\pm$ 0.008 \\
+P2 min of both orders (headline) & XGBoost & 2694 & 0.101 $\pm$ 0.006 & 0.154 $\pm$ 0.019 & 0.968 $\pm$ 0.009 \\
+P3 group k-fold by composition & LightGBM & 2694 & 0.123 $\pm$ 0.005 & 0.193 $\pm$ 0.011 & 0.951 $\pm$ 0.007 \\
+P3 group k-fold by composition & Random forest & 2694 & 0.150 $\pm$ 0.009 & 0.218 $\pm$ 0.016 & 0.937 $\pm$ 0.012 \\
+P3 group k-fold by composition & XGBoost & 2694 & 0.126 $\pm$ 0.003 & 0.195 $\pm$ 0.011 & 0.950 $\pm$ 0.008 \\
+P4 order classification + regression & LightGBM & 5276 & 0.169 $\pm$ 0.012 & 0.306 $\pm$ 0.028 & 0.902 $\pm$ 0.018 \\
+P4 order classification + regression & Random forest & 5276 & 0.199 $\pm$ 0.010 & 0.323 $\pm$ 0.021 & 0.891 $\pm$ 0.015 \\
+P4 order classification + regression & XGBoost & 5276 & 0.169 $\pm$ 0.011 & 0.303 $\pm$ 0.028 & 0.904 $\pm$ 0.018 \\
+\bottomrule
+\end{tabular}
+\end{table}

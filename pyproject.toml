@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perovx"
+version = "0.1.0"
+description = "Explainable multi-agent system for the formation enthalpy (ΔHf) of ABO3 perovskite oxides"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.5.4",
+  "pandas==2.3.3",
+  "scikit-learn==1.9.1",
+  "scipy==1.18.1",
+  "lightgbm==4.7.0",
+  "xgboost==3.4.1",
+  "shap==0.54.1",
+  "pymatgen==2026.10.24",
+  "matminer==0.10.1",
+  "matplotlib==3.11.2",
+  "langgraph==1.2.19",
+  "optuna",
+  "pyarrow",
+  "pyyaml",
+  "pydantic>=2",
+  "openai",
+  "typer",
+  "rich",
+  "joblib",
+  "openpyxl",
+  "statsmodels",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "nbformat", "nbclient", "ipykernel", "jupyter", "build"]
+ui = ["gradio"]
+
+[project.scripts]
+perovx = "perovx.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+perovx = ["xai/*.yaml", "xai/*.json", "agents/prompts/*/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: tests that train models or need the frozen dataset",
+]

@@ -1,0 +1,18 @@
+# Source distribution of perovx: code, configs, the frozen dataset and evaluation sets, the reports `perovx ml train` needs,
+# tests and scripts. Trained models are not included: `perovx ml train` rebuilds them deterministically.
+include LICENSE README.md ARCHITECTURE.md
+recursive-include configs *.yaml
+include data/DATA_CARD.md
+recursive-include data/raw *.csv *.md
+recursive-include data/processed *.parquet *.json *.csv
+recursive-include data/eval *.csv *.jsonl *.json
+recursive-include reports/ml *.json *.csv *.md *.parquet
+recursive-include reports/xai *.json *.csv *.md *.parquet
+prune reports/ml/_cache
+recursive-include scripts *.py *.sh
+recursive-include tests *.py
+recursive-include notebooks *.ipynb
+prune models
+prune release
+prune ratings
+global-exclude __pycache__ *.pyc *.png .env

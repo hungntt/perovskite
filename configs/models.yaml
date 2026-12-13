@@ -1,0 +1,39 @@
+n_jobs: 8              # RF and XGBoost threads
+lightgbm_n_jobs: 1     # LightGBM must stay single-threaded on this shared box: with 8 OpenMP threads a 3 s fit did not
+                       # finish in 290 s at load average ~23 on 20 cores (barrier stalls on descheduled threads)
+lightgbm:
+  n_estimators: 3000
+  learning_rate: 0.02
+  num_leaves: 63
+  min_child_samples: 5
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.5
+  verbose: -1
+random_forest:
+  n_estimators: 500
+  min_samples_leaf: 1   # sklearn defaults otherwise (all features per split), as in the feasibility baseline
+xgboost:
+  tree_method: hist       # CPU only: device="cuda" takes ~133 s per fit on this GB10
+  n_estimators: 1500
+  learning_rate: 0.03
+  max_depth: 8
+  subsample: 0.8
+  colsample_bytree: 0.5
+  min_child_weight: 1
+tuning:
+  n_trials: 40
+  inner_folds: 3
+  seed: 0
+ensemble:
+  k: 10
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+targets:
+  mae_max: 0.15
+  r2_min: 0.90
+applicability:
+  knn_k: 5
+  knn_percentile: 95
+  std_percentile: 95
+deployed_feature_rule:
+  compact_tolerance_mae: 0.01

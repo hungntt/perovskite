@@ -1,0 +1,78 @@
+{
+  "chosen": "b_composition_bootstrap",
+  "reason": "composition-bootstrap ensemble beats the seed ensemble by +0.108 Spearman on the P2 chosen order (margin 0.02)",
+  "candidates": {
+    "a_seed_ensemble": {
+      "spearman_per_row": 0.4838281325869156,
+      "spearman_p2_chosen": 0.33043710271457716,
+      "p2_mae": 0.09840537637229403,
+      "tertiles": [
+        0.017763094004347006,
+        0.027673915987228136
+      ],
+      "p95": 0.051688680913561706,
+      "mae_by_level": {
+        "low": {
+          "n": 1304,
+          "mae": 0.07156733745125579
+        },
+        "medium": {
+          "n": 969,
+          "mae": 0.11387339484689282
+        },
+        "high": {
+          "n": 421,
+          "mae": 0.1459257490465909
+        }
+      }
+    },
+    "b_composition_bootstrap": {
+      "spearman_per_row": 0.5921083213810402,
+      "spearman_p2_chosen": 0.4383870718694779,
+      "p2_mae": 0.10507464697156668,
+      "tertiles": [
+        0.05196944590634977,
+        0.09048766812340578
+      ],
+      "p95": 0.23848580167981617,
+      "mae_by_level": {
+        "low": {
+          "n": 1268,
+          "mae": 0.06840478023211292
+        },
+        "medium": {
+          "n": 1042,
+          "mae": 0.12402354930483349
+        },
+        "high": {
+          "n": 384,
+          "mae": 0.17473277309999016
+        }
+      }
+    },
+    "c_rf_tree_std": {
+      "spearman_per_row": 0.5217619404639197,
+      "spearman_p2_chosen": 0.36380615180827697,
+      "p2_mae": 0.09840537637229403,
+      "tertiles": [
+        0.23406479264927205,
+        0.3448737579379274
+      ],
+      "p95": 0.6332813570022642,
+      "mae_by_level": {
+        "low": {
+          "n": 1218,
+          "mae": 0.06705093036230823
+        },
+        "medium": {
+          "n": 1034,
+          "mae": 0.11142147987369151
+        },
+        "high": {
+          "n": 442,
+          "mae": 0.15435299688009727
+        }
+      }
+    }
+  }
+}

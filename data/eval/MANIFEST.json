@@ -1,0 +1,48 @@
+{
+  "sampling": {
+    "explain50": {
+      "n": 50,
+      "seed_requested": 0,
+      "seed_used": 0,
+      "group_counts": {
+        "lanthanides": 17,
+        "actinides": 9,
+        "tm3d": 16,
+        "alkali_alkaline_earth": 9,
+        "noble_4d5d": 10
+      }
+    },
+    "dev20": {
+      "n": 20,
+      "seed": 0,
+      "group_counts": {
+        "lanthanides": 12,
+        "actinides": 3,
+        "tm3d": 4,
+        "alkali_alkaline_earth": 3,
+        "noble_4d5d": 6
+      }
+    },
+    "pool": {
+      "fold": 0,
+      "filters": "in_primary, A != B, charge-balanced structure-free oxidation map",
+      "n": 341
+    },
+    "quintile_edges_dhf": [
+      -3.803,
+      -2.941,
+      -2.42,
+      -1.9189999999999998,
+      -1.267,
+      0.286
+    ]
+  },
+  "dataset_version": "1.1",
+  "dataset_sha256": "0c2e5a30255a39284e93a6f4a50b7d066c40cb9e414de494369cad82b809e0e1",
+  "files": {
+    "dev20.csv": "77419805e881e3247fb4195bcfb01c13ce09c1f613892453ec85a64b68d5de02",
+    "explain50.csv": "ffc4a87c602b02e681c98ef305f7cabd835809d35eeeb51b9014c5e57d23f0f5",
+    "invalid_ood.jsonl": "f01222041d42a054fbd327c5c79b47f30a6412c8228840cb9a497cc9050972c0",
+    "queries_nl.jsonl": "986e2aa82f151e9815137fe21f93a8a8f0005810c282edd9e7c36939075f5fd8"
+  }
+}

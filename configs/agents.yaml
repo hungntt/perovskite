@@ -1,0 +1,65 @@
+# Agents (Phase 6). English only.
+top_k: 5                       # SHAP items in the evidence pack
+top_scored: 3                  # faithfulness: >= min_top3_named of the top_scored features with the right direction
+min_top3_named: 2
+max_revisions: 2               # Critic -> Explainer rounds before the deterministic fallback
+compare_max: 3                 # formulas per compare query
+number_tolerance: 0.0          # eV/atom: a number in prose must match an evidence value at its stated rounding (plus this).
+                               # Was 0.01 until the Critic stress test showed a changed |SHAP| (0.440 vs 0.446) slipping through.
+
+# direction vocabulary for contribution sentences (the Explainer is told to use the first phrase of each list)
+direction_phrases:
+  raises:
+    - "raises the predicted ΔHf"
+    - "raises the predicted formation enthalpy"
+    - "pushes the predicted ΔHf up"
+    - "increases the predicted ΔHf"
+    - "makes the predicted ΔHf less negative"
+  lowers:
+    - "lowers the predicted ΔHf"
+    - "lowers the predicted formation enthalpy"
+    - "pushes the predicted ΔHf down"
+    - "decreases the predicted ΔHf"
+    - "makes the predicted ΔHf more negative"
+
+# Critic lexicons (draft; chemists to review). Matched case-insensitively on word boundaries.
+causal_lexicon:
+  - "causes"
+  - "caused by"
+  - "cause of"
+  - "governs"
+  - "governed by"
+  - "determines"
+  - "determined by"
+  - "dictates"
+  - "is responsible for"
+  - "is the reason"
+  - "drives"
+  - "driven by"
+  - "because of"
+  - "due to"
+  - "results in"
+  - "leads to"
+stability_lexicon:
+  - "stable"
+  - "stability"
+  - "unstable"
+  - "instability"
+  - "synthesizable"
+  - "synthesisable"
+  - "decompose"
+  - "decomposition"
+  - "energy above hull"
+  - "convex hull"
+stability_caveats:             # any of these in the same explanation makes a stability mention acceptable
+  - "not thermodynamic stability"
+  - "not a measure of stability"
+  - "does not indicate stability"
+  - "says nothing about stability"
+  - "is not stability"
+  - "does not imply stability"
+  - "not the same as stability"
+ood_keywords:                  # a warning flag must be echoed in the explanation's caveats with one of these
+  knn_far: ["far from the training", "outside the training", "unlike the training", "extrapolat", "out of domain", "out-of-domain"]
+  element_not_in_training: ["not in the training", "absent from the training", "unseen", "extrapolat", "out of domain", "out-of-domain", "not seen"]
+  uncertainty_very_high: ["uncertain", "disagree", "spread", "low confidence", "unreliable"]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+models/**/*.joblib
+.cache/
+cache/
+*.sqlite
+*.sqlite3
+traces/
+reports/**/*.png
+ratings/
+reports/ml*/_cache/
+.env
+release/

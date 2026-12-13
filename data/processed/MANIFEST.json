@@ -1,0 +1,83 @@
+{
+  "version": "1.1",
+  "created": "2026-11-03",
+  "git_commit": "3f0271bd95642eb6e8ee8aa621f5b38f5fe04674",
+  "raw_sha256": "b76df242a92f61c19d9422e002517a12ff524d2aa485d67e0259ec4a0c993749",
+  "raw_md5": "ade48882c37f80d7d6c75d921afee26a",
+  "files": {
+    "perovskites_v1.1.parquet": {
+      "sha256": "0c2e5a30255a39284e93a6f4a50b7d066c40cb9e414de494369cad82b809e0e1",
+      "bytes": 923046
+    },
+    "perovskites_v1.1.csv": {
+      "sha256": "56303a6d8c4ff658403cc86c58be291166991e4fcc6dd2878ed6dc63cb6a8e5b",
+      "bytes": 7353549
+    },
+    "pair_grid_v1.1.parquet": {
+      "sha256": "3c99ff8a6f3a3b019d2a8a82737d9788baa759916681f8cf8083915e1c5b1c8f",
+      "bytes": 204441
+    },
+    "feature_sets.json": {
+      "sha256": "57860e3fdac2e052c0ea203b8b827a45ba40a5db5c54a5dca48265ee5a41621b",
+      "bytes": 9627
+    }
+  },
+  "counts": {
+    "raw_rows": 5329,
+    "all": 5276,
+    "primary": 2694,
+    "compositions": 2694,
+    "outliers": 0,
+    "same_cation": 70,
+    "swap_missing": 42,
+    "per_assignment": {
+      "lower": 2582,
+      "higher": 2582,
+      "single": 112
+    },
+    "per_fold_rows": {
+      "0": 1052,
+      "1": 1060,
+      "2": 1059,
+      "3": 1055,
+      "4": 1050
+    },
+    "per_fold_keys": {
+      "0": 539,
+      "1": 539,
+      "2": 539,
+      "3": 539,
+      "4": 538
+    },
+    "per_fold_primary": {
+      "0": 539,
+      "1": 539,
+      "2": 539,
+      "3": 539,
+      "4": 538
+    },
+    "ox_source": {
+      "emery": 2213,
+      "none": 1546,
+      "pmg_guess": 1517
+    },
+    "tau_defined": 2409,
+    "ox_rule_source": {
+      "rule": 3442,
+      "none": 1764,
+      "same_cation": 70
+    },
+    "tau_sf_defined": 2071,
+    "grid_pairs": 5329,
+    "grid_labelled": 5276
+  },
+  "feature_set_sizes": {
+    "site_full": 56,
+    "site_compact": 23,
+    "composition": 132,
+    "site_magpie_only": 44,
+    "site_full_sf": 56,
+    "site_compact_sf": 23,
+    "site_compact_magpie": 18
+  }
+}

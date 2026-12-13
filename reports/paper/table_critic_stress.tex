@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Critic sensitivity: controlled corruptions of the multi explanations. False positives on the 50 clean explanations: 0\%.}
+\label{tab:table_critic_stress}
+\begin{tabular}{lrrr}
+\toprule
+corruption & expected Critic code & explanations & detected \\
+\midrule
+direction text & DIRECTION\_MISMATCH & 50 & 100\% \\
+direction tag & DIRECTION\_MISMATCH & 50 & 100\% \\
+number & NUMBER\_MISMATCH & 50 & 100\% \\
+causal & CAUSAL\_LANGUAGE & 50 & 100\% \\
+stability & STABILITY\_OVERCLAIM & 50 & 100\% \\
+fake evidence & EVIDENCE\_ID\_UNKNOWN & 50 & 100\% \\
+foreign feature & FEATURE\_NOT\_IN\_EVIDENCE & 50 & 100\% \\
+drop top & TOP3\_COVERAGE & 50 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}

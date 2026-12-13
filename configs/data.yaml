@@ -1,0 +1,83 @@
+# Dataset paths, version, seeds, outlier rule, element groups.
+version: "1.1"
+source:
+  figshare_article: 5334142
+  url: "https://ndownloader.figshare.com/files/9158587"
+  md5: "ade48882c37f80d7d6c75d921afee26a"
+  sha256: "b76df242a92f61c19d9422e002517a12ff524d2aa485d67e0259ec4a0c993749"
+  rows: 5329
+  tmp_cache: "/tmp/emery_data/emery.csv"
+paths:
+  raw: "data/raw/emery.csv"
+  source_md: "data/raw/SOURCE.md"
+  processed_dir: "data/processed"
+  parquet: "data/processed/perovskites_v1.1.parquet"
+  csv: "data/processed/perovskites_v1.1.csv"
+  grid: "data/processed/pair_grid_v1.1.parquet"   # structure-free features for all 5,329 ordered pairs (incl. unlabelled)
+  manifest: "data/processed/MANIFEST.json"
+  data_card: "data/DATA_CARD.md"
+seeds:
+  folds: 0
+n_folds: 5
+outlier:
+  # robust z = |dhf - median| / (1.4826 * MAD) > threshold  -> flagged, not deleted
+  robust_z_threshold: 5.0
+# Shannon radii: V9 asks for CN XII on the A site and CN VI on the B site. Shannon has no CN XII value for most cations, so by
+# default the rule falls back to the nearest available CN (A: XII > XI > X > IX > VIII > VII > VI; B: VI > V > VII > IV > VIII)
+# and flags it (`radius_cn_fallback`). strict_cn: true uses only XII / VI (radius undefined otherwise). Changing it changes the
+# features: rebuild the dataset and retrain.
+strict_cn: false
+physics:
+  r_oxygen: 1.40   # O2- Shannon radius, Angstrom
+  chi_oxygen: 3.44 # Pauling electronegativity of O
+# Forbidden as features: DFT outputs or metadata (leakage guard, enforced by tests).
+forbidden_columns:
+  - "Stability [eV/atom]"
+  - "Magnetic moment [mu_B]"
+  - "Volume per atom [A^3/atom]"
+  - "Band gap [eV]"
+  - "a [ang]"
+  - "b [ang]"
+  - "c [ang]"
+  - "alpha [deg]"
+  - "beta [deg]"
+  - "gamma [deg]"
+  - "Lowest distortion"
+  - "Vacancy energy [eV/O atom]"
+  - "In literature"
+  # curated-column aliases of the same quantities
+  - ehull_ref
+  - in_literature
+  - dhf
+  - delta_swap
+  - assignment
+  - in_primary
+  - is_outlier
+  - fold
+# Columns that come from Emery's grid (valences/radii from a bond-valence analysis that most likely used relaxed
+# structures) or are derived from them. They may appear in diagnostic feature sets only, never in a deployed model.
+# The structure-free replacements carry the suffix _sf and are computed from the element symbols alone.
+emery_derived_columns:
+  - rA
+  - rB
+  - oxA
+  - oxB
+  - t
+  - mu
+  - tau
+  - tau_defined
+  - rA_over_rB
+  - dchi_AB
+  - dchi_OA
+  - dchi_OB
+  - valence_A_emery
+  - valence_B_emery
+  - valence_status
+  - ox_source
+# Same element lists as the feasibility baseline (see the build plan, section 1).
+element_groups:
+  lanthanides: [La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu]
+  actinides: [Ac, Th, Pa, U, Np, Pu]
+  tm3d: [Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn]
+  alkali_alkaline_earth: [Li, Na, K, Rb, Cs, Be, Mg, Ca, Sr, Ba]
+  noble_4d5d: [Ru, Rh, Pd, Ag, Os, Ir, Pt, Au]

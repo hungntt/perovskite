@@ -1,0 +1,468 @@
+# Feature glossary for the explanation module (Phase 3). STATUS: DRAFT, pending approval by the chemists.
+#
+# One entry per deployable feature (all of site_compact_sf, which contains site_compact_magpie). Aliases are the phrases the
+# faithfulness scorer and the Critic match in prose. An alias carries a `sign`:
+#   sign: +1  the alias quantity moves with the stored feature   (e.g. "octahedral factor mu" = rB / 1.40  -> rB_sf, +1)
+#   sign: -1  the alias quantity moves against it                (e.g. "B-O electronegativity difference" = 3.44 - chi_B -> B_Electronegativity, -1)
+# Features dropped as exact duplicates (mu, oxB, dchi_OA, dchi_OB) live on as signed aliases of the feature that was kept.
+# `global_trend` is not stored here: it is merged from global_trends.json, which `perovx xai report` regenerates.
+# `chem_expected_trend` (raises | lowers | none | null) is the usual direction of influence on the formation enthalpy that
+# chemistry expects when the feature INCREASES. The chemists fill it; null = not filled yet. It is separate from the
+# SHAP-derived global_trend, and an explanation is never "corrected" to match it (faithfulness is to the model).
+# English only.
+status: draft
+version: 1
+features:
+- id: A_Electronegativity
+  label_en: Electronegativity of the A-site cation
+  site: A
+  unit: Pauling scale (dimensionless)
+  definition: Pauling electronegativity of the element placed on the A site (Magpie element table).
+  source: Magpie
+  aliases_en:
+  - text: electronegativity of the A-site cation
+    sign: 1
+  - text: A-site electronegativity
+    sign: 1
+  - text: A cation electronegativity
+    sign: 1
+  - text: electronegativity of the A cation
+    sign: 1
+  - text: electronegativity of the A-site element
+    sign: 1
+  - text: O–A electronegativity difference
+    sign: -1
+  - text: A–O electronegativity difference
+    sign: -1
+  - text: electronegativity difference between A and O
+    sign: -1
+  - text: electronegativity gap between oxygen and the A-site cation
+    sign: -1
+  - text: ionicity of the A–O bond
+    sign: -1
+  - text: ionic character of the A–O bond
+    sign: -1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_Electronegativity
+  label_en: Electronegativity of the B-site cation
+  site: B
+  unit: Pauling scale (dimensionless)
+  definition: Pauling electronegativity of the element placed on the B site (Magpie element table).
+  source: Magpie
+  aliases_en:
+  - text: electronegativity of the B-site cation
+    sign: 1
+  - text: B-site electronegativity
+    sign: 1
+  - text: B cation electronegativity
+    sign: 1
+  - text: electronegativity of the B cation
+    sign: 1
+  - text: electronegativity of the B-site element
+    sign: 1
+  - text: O–B electronegativity difference
+    sign: -1
+  - text: B–O electronegativity difference
+    sign: -1
+  - text: electronegativity difference between B and O
+    sign: -1
+  - text: electronegativity gap between oxygen and the B-site cation
+    sign: -1
+  - text: ionicity of the B–O bond
+    sign: -1
+  - text: ionic character of the B–O bond
+    sign: -1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_NValence
+  label_en: Number of valence electrons of the A-site element
+  site: A
+  unit: electrons
+  definition: Total number of valence electrons of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of valence electrons of the A-site element
+    sign: 1
+  - text: A-site valence electron count
+    sign: 1
+  - text: valence electron count of the A cation
+    sign: 1
+  - text: number of valence electrons of the A cation
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_NValence
+  label_en: Number of valence electrons of the B-site element
+  site: B
+  unit: electrons
+  definition: Total number of valence electrons of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of valence electrons of the B-site element
+    sign: 1
+  - text: B-site valence electron count
+    sign: 1
+  - text: valence electron count of the B cation
+    sign: 1
+  - text: number of valence electrons of the B cation
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_NdValence
+  label_en: Number of d valence electrons of the A-site element
+  site: A
+  unit: electrons
+  definition: Number of valence electrons in d orbitals of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of d valence electrons of the A-site element
+    sign: 1
+  - text: A-site d-electron count
+    sign: 1
+  - text: d-electron count of the A cation
+    sign: 1
+  - text: number of d electrons of the A-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_NdValence
+  label_en: Number of d valence electrons of the B-site element
+  site: B
+  unit: electrons
+  definition: Number of valence electrons in d orbitals of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of d valence electrons of the B-site element
+    sign: 1
+  - text: B-site d-electron count
+    sign: 1
+  - text: d-electron count of the B cation
+    sign: 1
+  - text: number of d electrons of the B-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_NfValence
+  label_en: Number of f valence electrons of the A-site element
+  site: A
+  unit: electrons
+  definition: Number of valence electrons in f orbitals of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of f valence electrons of the A-site element
+    sign: 1
+  - text: A-site f-electron count
+    sign: 1
+  - text: f-electron count of the A cation
+    sign: 1
+  - text: number of f electrons of the A-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_NfValence
+  label_en: Number of f valence electrons of the B-site element
+  site: B
+  unit: electrons
+  definition: Number of valence electrons in f orbitals of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of f valence electrons of the B-site element
+    sign: 1
+  - text: B-site f-electron count
+    sign: 1
+  - text: f-electron count of the B cation
+    sign: 1
+  - text: number of f electrons of the B-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_NUnfilled
+  label_en: Number of unfilled valence states of the A-site element
+  site: A
+  unit: electrons
+  definition: Number of unfilled valence orbital states of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of unfilled valence states of the A-site element
+    sign: 1
+  - text: A-site unfilled valence states
+    sign: 1
+  - text: unfilled valence states of the A cation
+    sign: 1
+  - text: number of unfilled states of the A-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_NUnfilled
+  label_en: Number of unfilled valence states of the B-site element
+  site: B
+  unit: electrons
+  definition: Number of unfilled valence orbital states of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: number of unfilled valence states of the B-site element
+    sign: 1
+  - text: B-site unfilled valence states
+    sign: 1
+  - text: unfilled valence states of the B cation
+    sign: 1
+  - text: number of unfilled states of the B-site element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_Row
+  label_en: Periodic-table row of the A-site element
+  site: A
+  unit: row index
+  definition: Row (period) of the periodic table of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: periodic-table row of the A-site element
+    sign: 1
+  - text: A-site period
+    sign: 1
+  - text: period of the A-site element
+    sign: 1
+  - text: row of the A cation in the periodic table
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_Row
+  label_en: Periodic-table row of the B-site element
+  site: B
+  unit: row index
+  definition: Row (period) of the periodic table of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: periodic-table row of the B-site element
+    sign: 1
+  - text: B-site period
+    sign: 1
+  - text: period of the B-site element
+    sign: 1
+  - text: row of the B cation in the periodic table
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_Column
+  label_en: Periodic-table column of the A-site element
+  site: A
+  unit: column index
+  definition: Column (group) of the periodic table of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: periodic-table column of the A-site element
+    sign: 1
+  - text: A-site group
+    sign: 1
+  - text: group of the A-site element
+    sign: 1
+  - text: column of the A cation in the periodic table
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_Column
+  label_en: Periodic-table column of the B-site element
+  site: B
+  unit: column index
+  definition: Column (group) of the periodic table of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: periodic-table column of the B-site element
+    sign: 1
+  - text: B-site group
+    sign: 1
+  - text: group of the B-site element
+    sign: 1
+  - text: column of the B cation in the periodic table
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_MeltingT
+  label_en: Melting temperature of the A-site element
+  site: A
+  unit: K
+  definition: Melting temperature of the elemental solid of the element on the A site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: melting temperature of the A-site element
+    sign: 1
+  - text: A-site melting point
+    sign: 1
+  - text: melting point of the A-site element
+    sign: 1
+  - text: melting temperature of the A cation's element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_MeltingT
+  label_en: Melting temperature of the B-site element
+  site: B
+  unit: K
+  definition: Melting temperature of the elemental solid of the element on the B site (Magpie).
+  source: Magpie
+  aliases_en:
+  - text: melting temperature of the B-site element
+    sign: 1
+  - text: B-site melting point
+    sign: 1
+  - text: melting point of the B-site element
+    sign: 1
+  - text: melting temperature of the B cation's element
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: A_GSvolume_pa
+  label_en: Ground-state volume per atom of the A-site element
+  site: A
+  unit: Å^3/atom
+  definition: Volume per atom of the elemental ground-state crystal of the element on the A site (Magpie, DFT).
+  source: Magpie
+  aliases_en:
+  - text: ground-state volume per atom of the A-site element
+    sign: 1
+  - text: A-site atomic volume
+    sign: 1
+  - text: atomic volume of the A-site element
+    sign: 1
+  - text: elemental volume per atom of the A cation
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: B_GSvolume_pa
+  label_en: Ground-state volume per atom of the B-site element
+  site: B
+  unit: Å^3/atom
+  definition: Volume per atom of the elemental ground-state crystal of the element on the B site (Magpie, DFT).
+  source: Magpie
+  aliases_en:
+  - text: ground-state volume per atom of the B-site element
+    sign: 1
+  - text: B-site atomic volume
+    sign: 1
+  - text: atomic volume of the B-site element
+    sign: 1
+  - text: elemental volume per atom of the B cation
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: rA_sf
+  label_en: Shannon ionic radius of the A-site cation
+  site: A
+  unit: Å
+  definition: Shannon ionic radius of the A cation at the rule-assigned oxidation state, coordination XII where tabulated (fallback XI, X, IX,
+    VIII, VII, VI), high spin.
+  source: Shannon [35]
+  aliases_en:
+  - text: Shannon ionic radius of the A-site cation
+    sign: 1
+  - text: A-site ionic radius
+    sign: 1
+  - text: A cation radius
+    sign: 1
+  - text: radius of the A-site cation
+    sign: 1
+  - text: size of the A-site cation
+    sign: 1
+  - text: A-site cation size
+    sign: 1
+  - text: ionic radius of the A cation
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: rB_sf
+  label_en: Shannon ionic radius of the B-site cation
+  site: B
+  unit: Å
+  definition: Shannon ionic radius of the B cation at the rule-assigned oxidation state, coordination VI where tabulated (fallback V, VII, IV,
+    VIII), high spin.
+  source: Shannon [35]
+  aliases_en:
+  - text: Shannon ionic radius of the B-site cation
+    sign: 1
+  - text: B-site ionic radius
+    sign: 1
+  - text: B cation radius
+    sign: 1
+  - text: radius of the B-site cation
+    sign: 1
+  - text: size of the B-site cation
+    sign: 1
+  - text: B-site cation size
+    sign: 1
+  - text: ionic radius of the B cation
+    sign: 1
+  - text: octahedral factor
+    sign: 1
+  - text: octahedral factor μ
+    sign: 1
+  - text: octahedral factor (μ)
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: t_sf
+  label_en: Goldschmidt tolerance factor t
+  site: both
+  unit: dimensionless
+  definition: t = (rA + rO) / (sqrt(2) (rB + rO)), with Shannon radii from the rule-assigned oxidation states and rO = 1.40 Å.
+  source: derived (Goldschmidt)
+  aliases_en:
+  - text: Goldschmidt tolerance factor
+    sign: 1
+  - text: Goldschmidt tolerance factor t
+    sign: 1
+  - text: tolerance factor t
+    sign: 1
+  - text: tolerance factor (t)
+    sign: 1
+  - text: tolerance factor
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: tau_sf
+  label_en: Bartel tolerance factor τ
+  site: both
+  unit: dimensionless
+  definition: tau = rO/rB - nA (nA - (rA/rB) / ln(rA/rB)), defined only when rA > rB and the A oxidation state is known; NaN otherwise.
+  source: Bartel [2]
+  aliases_en:
+  - text: Bartel tolerance factor
+    sign: 1
+  - text: Bartel tolerance factor τ
+    sign: 1
+  - text: tolerance factor τ
+    sign: 1
+  - text: tolerance factor (τ)
+    sign: 1
+  - text: τ tolerance factor
+    sign: 1
+  - text: tau tolerance factor
+    sign: 1
+  global_trend: null
+  chem_expected_trend: null
+- id: oxA_sf
+  label_en: Oxidation state of the A-site cation
+  site: A
+  unit: charge
+  definition: Oxidation state assigned to the A cation by the structure-free rule (n + m = 6 with the B cation; 3/3 for A2O3).
+  source: derived (rule on pymatgen oxidation-state tables)
+  aliases_en:
+  - text: oxidation state of the A-site cation
+    sign: 1
+  - text: A-site oxidation state
+    sign: 1
+  - text: A cation charge
+    sign: 1
+  - text: formal charge of the A-site cation
+    sign: 1
+  - text: oxidation state of the B-site cation
+    sign: -1
+  - text: B-site oxidation state
+    sign: -1
+  - text: B cation charge
+    sign: -1
+  - text: formal charge of the B-site cation
+    sign: -1
+  global_trend: null
+  chem_expected_trend: null

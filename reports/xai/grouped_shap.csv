@@ -1,0 +1,5 @@
+group,n_features,sum_mean_abs_shap,mean_abs_net_group_shap,features,share
+b_site_electronic,7,0.46560774092811785,0.3729634607694923,"B_MeltingT, B_Column, B_Row, B_NdValence, B_NfValence, B_NValence, B_NUnfilled",0.3152630033983985
+electronegativity,2,0.37259821780363006,0.28438839679166444,"A_Electronegativity, B_Electronegativity",0.25228625488809886
+a_site_electronic,7,0.36879694988259903,0.26536801492295164,"A_MeltingT, A_Column, A_Row, A_NdValence, A_NfValence, A_NValence, A_NUnfilled",0.2497124163623102
+size_geometry,7,0.2698838047299664,0.1735485006811278,"A_GSvolume_pa, B_GSvolume_pa, rA_sf, rB_sf, t_sf, tau_sf, oxA_sf",0.18273832535119244

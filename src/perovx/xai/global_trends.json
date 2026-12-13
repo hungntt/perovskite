@@ -1,0 +1,186 @@
+{
+  "A_Electronegativity": {
+    "spearman_value_vs_shap": 0.8842,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.27538,
+    "rank": 1,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_NdValence": {
+    "spearman_value_vs_shap": 0.737,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.17621,
+    "rank": 2,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_Column": {
+    "spearman_value_vs_shap": 0.712,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.12711,
+    "rank": 3,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_NUnfilled": {
+    "spearman_value_vs_shap": -0.9062,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.11509,
+    "rank": 4,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_Electronegativity": {
+    "spearman_value_vs_shap": 0.6839,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.09722,
+    "rank": 5,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_MeltingT": {
+    "spearman_value_vs_shap": 0.6208,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.06764,
+    "rank": 6,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_GSvolume_pa": {
+    "spearman_value_vs_shap": -0.8569,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.06589,
+    "rank": 7,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "rA_sf": {
+    "spearman_value_vs_shap": -0.8781,
+    "sign": -1,
+    "share_defined": 0.6602,
+    "mean_abs_shap": 0.06312,
+    "rank": 8,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_Column": {
+    "spearman_value_vs_shap": 0.371,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.05849,
+    "rank": 9,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_NUnfilled": {
+    "spearman_value_vs_shap": -0.9014,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.0556,
+    "rank": 10,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_NValence": {
+    "spearman_value_vs_shap": 0.1278,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.05535,
+    "rank": 11,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_NValence": {
+    "spearman_value_vs_shap": 0.1769,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.0501,
+    "rank": 12,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_GSvolume_pa": {
+    "spearman_value_vs_shap": -0.4592,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.04492,
+    "rank": 13,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_MeltingT": {
+    "spearman_value_vs_shap": -0.516,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.04272,
+    "rank": 14,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "t_sf": {
+    "spearman_value_vs_shap": -0.1655,
+    "sign": -1,
+    "share_defined": 0.6602,
+    "mean_abs_shap": 0.03881,
+    "rank": 15,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_NdValence": {
+    "spearman_value_vs_shap": 0.7092,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.03543,
+    "rank": 16,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "tau_sf": {
+    "spearman_value_vs_shap": 0.8391,
+    "sign": 1,
+    "share_defined": 0.3925,
+    "mean_abs_shap": 0.03014,
+    "rank": 17,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "rB_sf": {
+    "spearman_value_vs_shap": -0.5846,
+    "sign": -1,
+    "share_defined": 0.6609,
+    "mean_abs_shap": 0.02314,
+    "rank": 18,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_Row": {
+    "spearman_value_vs_shap": 0.0178,
+    "sign": 0,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.01891,
+    "rank": 19,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_Row": {
+    "spearman_value_vs_shap": -0.363,
+    "sign": -1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.01886,
+    "rank": 20,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "A_NfValence": {
+    "spearman_value_vs_shap": 0.5579,
+    "sign": 1,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.0088,
+    "rank": 21,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "B_NfValence": {
+    "spearman_value_vs_shap": -0.0007,
+    "sign": 0,
+    "share_defined": 1.0,
+    "mean_abs_shap": 0.00409,
+    "rank": 22,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  },
+  "oxA_sf": {
+    "spearman_value_vs_shap": -0.0353,
+    "sign": 0,
+    "share_defined": 0.6657,
+    "mean_abs_shap": 0.00386,
+    "rank": 23,
+    "meaning": "sign of Spearman(feature value, SHAP): +1 = larger values push the predicted dHf up; -1 = down; 0 = weak"
+  }
+}

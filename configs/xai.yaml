@@ -1,0 +1,75 @@
+# Phase 3 (XAI) settings.
+top_k: 5                      # SHAP items handed to the Explainer
+additivity_tolerance: 1.0e-3  # |base + sum(SHAP) - prediction| must stay below this (eV/atom)
+permutation_repeats: 3
+pdp_grid_points: 25
+pdp_sample_rows: 600
+top_features_plotted: 6
+
+# Grouped SHAP (factor analysis for the paper): every feature of site_full_sf belongs to exactly one group, so any
+# deployable feature set is covered. DRAFT: the assignment of Row, Column, MeltingT and the oxidation state is a judgment
+# call for the chemists to confirm.
+#   a_site_electronic / b_site_electronic : element descriptors of the cation on that site
+#   size_geometry                         : ionic and elemental size, tolerance factors, oxidation state used for them
+#   electronegativity                     : electronegativities of A and B and the O-A / O-B / A-B differences
+factor_groups:
+  a_site_electronic:
+    - A_Number
+    - A_MendeleevNumber
+    - A_AtomicWeight
+    - A_MeltingT
+    - A_Column
+    - A_Row
+    - A_NsValence
+    - A_NpValence
+    - A_NdValence
+    - A_NfValence
+    - A_NValence
+    - A_NsUnfilled
+    - A_NpUnfilled
+    - A_NdUnfilled
+    - A_NfUnfilled
+    - A_NUnfilled
+    - A_GSbandgap
+    - A_GSmagmom
+    - A_SpaceGroupNumber
+  b_site_electronic:
+    - B_Number
+    - B_MendeleevNumber
+    - B_AtomicWeight
+    - B_MeltingT
+    - B_Column
+    - B_Row
+    - B_NsValence
+    - B_NpValence
+    - B_NdValence
+    - B_NfValence
+    - B_NValence
+    - B_NsUnfilled
+    - B_NpUnfilled
+    - B_NdUnfilled
+    - B_NfUnfilled
+    - B_NUnfilled
+    - B_GSbandgap
+    - B_GSmagmom
+    - B_SpaceGroupNumber
+  size_geometry:
+    - A_CovalentRadius
+    - B_CovalentRadius
+    - A_GSvolume_pa
+    - B_GSvolume_pa
+    - rA_sf
+    - rB_sf
+    - t_sf
+    - mu_sf
+    - tau_sf
+    - tau_sf_defined
+    - rA_over_rB_sf
+    - oxA_sf
+    - oxB_sf
+  electronegativity:
+    - A_Electronegativity
+    - B_Electronegativity
+    - dchi_AB_sf
+    - dchi_OA_sf
+    - dchi_OB_sf

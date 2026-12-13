@@ -1,0 +1,11 @@
+formula,in_literature,dft,leaveout,leaveout_level,leaveout_trained_on_it,oof,warnings,ad_flags,warning_in_answer,explanation_mentions_warning,faithful,fallback,trace_id,abs_err_leaveout,abs_err_oof
+CeAlO3,True,-3.479,-3.322630753760005,medium,False,-3.438795966300854,"['element_not_in_training', 'knn_far']","['element_not_in_training', 'knn_far']",True,True,True,False,ace4d558e378,0.15636924623999526,0.04020403369914627
+BaPrO3,True,-2.815,-3.393115439148479,medium,False,-2.8910779210508224,['element_not_in_training'],['element_not_in_training'],True,True,True,False,d01e6ef798d9,0.5781154391484788,0.07607792105082245
+DyCoO3,True,-2.532,-1.869655926516679,medium,False,-2.544185366945706,"['element_not_in_training', 'knn_far']","['element_not_in_training', 'knn_far']",True,True,True,False,b9e56826209b,0.662344073483321,0.012185366945705933
+ErCrO3,True,-3.217,-2.7453129268708745,medium,False,-3.192862595741553,"['element_not_in_training', 'knn_far']","['element_not_in_training', 'knn_far']",True,True,True,False,56ef032790cd,0.4716870731291256,0.024137404258447237
+LaCuO3,True,-2.237,-2.2011209199906863,medium,False,-2.22857992392385,['element_not_in_training'],['element_not_in_training'],True,True,True,False,1c13e34c8de1,0.035879080009313835,0.008420076076149918
+EuFeO3,True,-2.417,-2.383169474166035,medium,False,-2.546949333648862,['element_not_in_training'],['element_not_in_training'],True,True,True,False,0a4999546fee,0.03383052583396484,0.1299493336488622
+GdGaO3,True,-2.954,-2.8020451417244443,high,False,-2.8449455125883487,['element_not_in_training'],['element_not_in_training'],True,True,True,False,5ddb07baee2e,0.15195485827555588,0.10905448741165147
+HoMnO3,True,-2.965,-2.3957793639482885,medium,False,-3.0074378232531465,"['element_not_in_training', 'knn_far']","['element_not_in_training', 'knn_far']",True,True,True,False,ae922d274b4b,0.5692206360517114,0.0424378232531466
+NdInO3,True,-2.72,-2.639580705794871,medium,False,-2.5989039347917102,['element_not_in_training'],['element_not_in_training'],True,True,True,False,41a33ff07d58,0.08041929420512917,0.12109606520828997
+LuTiO3,True,-3.482,-3.1756092763979655,medium,False,-3.270214211207507,['element_not_in_training'],['element_not_in_training'],True,True,True,False,c57cf1970200,0.3063907236020347,0.211785788792493

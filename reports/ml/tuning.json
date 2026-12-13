@@ -1,0 +1,82 @@
+[
+  {
+    "outer_fold": 0,
+    "n_trials": 40,
+    "best_inner_mae": 0.11129917956322717,
+    "outer_test_mae": 0.09733124754634967,
+    "best_params": {
+      "n_estimators": 2500,
+      "learning_rate": 0.021563071548553157,
+      "num_leaves": 97,
+      "min_child_samples": 2,
+      "subsample": 0.6030361338901198,
+      "colsample_bytree": 0.3149540182797485,
+      "reg_lambda": 0.741659754023997,
+      "reg_alpha": 0.0022337804908074722
+    }
+  },
+  {
+    "outer_fold": 1,
+    "n_trials": 40,
+    "best_inner_mae": 0.11250611941315491,
+    "outer_test_mae": 0.0876777522747938,
+    "best_params": {
+      "n_estimators": 2250,
+      "learning_rate": 0.017795721014261853,
+      "num_leaves": 61,
+      "min_child_samples": 2,
+      "subsample": 0.6242017101014863,
+      "colsample_bytree": 0.5018938594010861,
+      "reg_lambda": 0.02165441678336539,
+      "reg_alpha": 0.020466236689279032
+    }
+  },
+  {
+    "outer_fold": 2,
+    "n_trials": 40,
+    "best_inner_mae": 0.10706994763043577,
+    "outer_test_mae": 0.1078517568732158,
+    "best_params": {
+      "n_estimators": 2250,
+      "learning_rate": 0.013106597872401439,
+      "num_leaves": 90,
+      "min_child_samples": 2,
+      "subsample": 0.7030669695416263,
+      "colsample_bytree": 0.4141917121182102,
+      "reg_lambda": 0.15275626576689402,
+      "reg_alpha": 0.05260691174664468
+    }
+  },
+  {
+    "outer_fold": 3,
+    "n_trials": 40,
+    "best_inner_mae": 0.10364420216448912,
+    "outer_test_mae": 0.09831257779562531,
+    "best_params": {
+      "n_estimators": 3000,
+      "learning_rate": 0.015126697352860251,
+      "num_leaves": 78,
+      "min_child_samples": 2,
+      "subsample": 0.6383571014796032,
+      "colsample_bytree": 0.3918489937715895,
+      "reg_lambda": 0.011038766264922716,
+      "reg_alpha": 0.09036921274041106
+    }
+  },
+  {
+    "outer_fold": 4,
+    "n_trials": 40,
+    "best_inner_mae": 0.10925596546895906,
+    "outer_test_mae": 0.09892887937205941,
+    "best_params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.028281848076133608,
+      "num_leaves": 59,
+      "min_child_samples": 2,
+      "subsample": 0.7175281680893046,
+      "colsample_bytree": 0.34429934236857734,
+      "reg_lambda": 0.0656809338645521,
+      "reg_alpha": 0.014696681711248591
+    }
+  }
+]

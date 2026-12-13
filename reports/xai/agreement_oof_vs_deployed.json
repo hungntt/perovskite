@@ -1,0 +1,29 @@
+{
+  "spearman_mean_abs_shap": 0.9970355731225298,
+  "top10_overlap": 9,
+  "broadly_agree": true,
+  "top10_oof": [
+    "A_Electronegativity",
+    "B_NdValence",
+    "A_Column",
+    "B_NUnfilled",
+    "B_Electronegativity",
+    "A_MeltingT",
+    "A_GSvolume_pa",
+    "rA_sf",
+    "B_Column",
+    "A_NUnfilled"
+  ],
+  "top10_deployed": [
+    "A_Electronegativity",
+    "B_NdValence",
+    "A_Column",
+    "B_NUnfilled",
+    "B_Electronegativity",
+    "A_GSvolume_pa",
+    "A_MeltingT",
+    "rA_sf",
+    "B_Column",
+    "A_NValence"
+  ]
+}

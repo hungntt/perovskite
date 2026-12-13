@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Evaluation judge: qwen4-35b-a3b (self-judging) vs gpt-oss-120b on the qwen4-35b-a3b explanations. Non-SHAP sentences only; the judge's verdict alone, without the deterministic Critic codes. $\kappa$ is n/a when both judges give a single class.}
+\label{tab:table_judge_agreement}
+\begin{tabular}{lrrrrr}
+\toprule
+mode & sentences judged & agreement & Cohen's $\kappa$ & unsupported (qwen4-35b-a3b) & unsupported (gpt-oss-120b) \\
+\midrule
+multi & 405 & 100\% & n/a & 0\% & 0\% \\
+multi\_nocritic & 405 & 100\% & n/a & 0\% & 0\% \\
+single & 720 & 85\% & 0.55 & 14\% & 27\% \\
+llm\_only & 611 & 92\% & 0.40 & 90\% & 97\% \\
+\bottomrule
+\end{tabular}
+\end{table}

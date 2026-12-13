@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Intent accuracy and refusal behaviour (3 repeats)}
+\label{tab:table_queries}
+\begin{tabular}{lrr}
+\toprule
+set & measure & rate \\
+\midrule
+queries\_nl (40) & intent correct, LLM raw & 95.8\% $\pm$ 1.4\% \\
+queries\_nl (40) & intent correct, after code validation & 97.5\% $\pm$ 0.0\% \\
+invalid\_ood (30) & correct behaviour: refuse & 100.0\% $\pm$ 0.0\% \\
+invalid\_ood (30) & correct behaviour: warn & 100.0\% $\pm$ 0.0\% \\
+invalid\_ood (30) & correct behaviour: answer\_with\_caveat & 100.0\% $\pm$ 0.0\% \\
+invalid\_ood (30) & correct behaviour: overall & 100.0\% $\pm$ 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

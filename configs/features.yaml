@@ -1,0 +1,33 @@
+# Feature-set definitions. The code reads feature names from here (and from Magpie for site_full).
+magpie_preset: "magpie"
+# 22 Magpie properties are expanded at build time from matminer's preset; this list is the
+# expected set and is verified against matminer in a test.
+magpie_properties:
+  - Number
+  - MendeleevNumber
+  - AtomicWeight
+  - MeltingT
+  - Column
+  - Row
+  - CovalentRadius
+  - Electronegativity
+  - NsValence
+  - NpValence
+  - NdValence
+  - NfValence
+  - NValence
+  - NsUnfilled
+  - NpUnfilled
+  - NdUnfilled
+  - NfUnfilled
+  - NUnfilled
+  - GSvolume_pa
+  - GSbandgap
+  - GSmagmom
+  - SpaceGroupNumber
+geometry_features: [rA, rB, t, mu, tau, tau_defined, oxA, oxB, dchi_AB, dchi_OA, dchi_OB, rA_over_rB]
+site_compact:
+  # DRAFT: the final list must be approved by the chemists.
+  site_properties: [Electronegativity, NValence, NdValence, NfValence, NUnfilled, Row, Column, MeltingT, GSvolume_pa]
+  geometry_features: [rA, rB, t, mu, tau, oxA, oxB, dchi_OA, dchi_OB]
+  spearman_drop_threshold: 0.95

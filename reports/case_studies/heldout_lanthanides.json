@@ -1,0 +1,210 @@
+[
+ {
+  "formula": "CeAlO3",
+  "in_literature": true,
+  "dft": -3.479,
+  "leaveout": -3.322630753760005,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -3.438795966300854,
+  "warnings": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "ad_flags": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "ace4d558e378"
+ },
+ {
+  "formula": "BaPrO3",
+  "in_literature": true,
+  "dft": -2.815,
+  "leaveout": -3.393115439148479,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -2.8910779210508224,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "d01e6ef798d9"
+ },
+ {
+  "formula": "DyCoO3",
+  "in_literature": true,
+  "dft": -2.532,
+  "leaveout": -1.869655926516679,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -2.544185366945706,
+  "warnings": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "ad_flags": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "b9e56826209b"
+ },
+ {
+  "formula": "ErCrO3",
+  "in_literature": true,
+  "dft": -3.217,
+  "leaveout": -2.7453129268708745,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -3.192862595741553,
+  "warnings": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "ad_flags": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "56ef032790cd"
+ },
+ {
+  "formula": "LaCuO3",
+  "in_literature": true,
+  "dft": -2.237,
+  "leaveout": -2.2011209199906863,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -2.22857992392385,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "1c13e34c8de1"
+ },
+ {
+  "formula": "EuFeO3",
+  "in_literature": true,
+  "dft": -2.417,
+  "leaveout": -2.383169474166035,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -2.546949333648862,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "0a4999546fee"
+ },
+ {
+  "formula": "GdGaO3",
+  "in_literature": true,
+  "dft": -2.954,
+  "leaveout": -2.8020451417244443,
+  "leaveout_level": "high",
+  "leaveout_trained_on_it": false,
+  "oof": -2.8449455125883487,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "5ddb07baee2e"
+ },
+ {
+  "formula": "HoMnO3",
+  "in_literature": true,
+  "dft": -2.965,
+  "leaveout": -2.3957793639482885,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -3.0074378232531465,
+  "warnings": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "ad_flags": [
+   "element_not_in_training",
+   "knn_far"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "ae922d274b4b"
+ },
+ {
+  "formula": "NdInO3",
+  "in_literature": true,
+  "dft": -2.72,
+  "leaveout": -2.639580705794871,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -2.5989039347917102,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "41a33ff07d58"
+ },
+ {
+  "formula": "LuTiO3",
+  "in_literature": true,
+  "dft": -3.482,
+  "leaveout": -3.1756092763979655,
+  "leaveout_level": "medium",
+  "leaveout_trained_on_it": false,
+  "oof": -3.270214211207507,
+  "warnings": [
+   "element_not_in_training"
+  ],
+  "ad_flags": [
+   "element_not_in_training"
+  ],
+  "warning_in_answer": true,
+  "explanation_mentions_warning": true,
+  "faithful": true,
+  "fallback": false,
+  "trace_id": "c57cf1970200"
+ }
+]

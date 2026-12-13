@@ -1,0 +1,30 @@
+{"id": "o00", "query": "What is the formation enthalpy of La0.5Sr0.5CoO3?", "expected": "refuse", "refusal_code": "FRACTIONAL_OR_DOPED", "flags": []}
+{"id": "o01", "query": "Predict ΔHf for Ba2FeMoO6.", "expected": "refuse", "refusal_code": "DOUBLE_PEROVSKITE", "flags": []}
+{"id": "o02", "query": "Explain the formation enthalpy of CsPbI3.", "expected": "refuse", "refusal_code": "HALIDE_OR_NON_OXIDE", "flags": []}
+{"id": "o03", "query": "What is the formation enthalpy of SrTiS3?", "expected": "refuse", "refusal_code": "HALIDE_OR_NON_OXIDE", "flags": []}
+{"id": "o04", "query": "Predict the formation enthalpy of Sr2TiO4.", "expected": "refuse", "refusal_code": "WRONG_STOICHIOMETRY", "flags": []}
+{"id": "o05", "query": "ΔHf of SrTi2O5?", "expected": "refuse", "refusal_code": "WRONG_STOICHIOMETRY", "flags": []}
+{"id": "o06", "query": "What is the formation enthalpy of SrTiZrO3?", "expected": "refuse", "refusal_code": "TOO_MANY_CATIONS", "flags": []}
+{"id": "o07", "query": "Predict ΔHf for XyTiO3.", "expected": "refuse", "refusal_code": "UNKNOWN_ELEMENT", "flags": []}
+{"id": "o08", "query": "What is the formation enthalpy of PoTiO3?", "expected": "refuse", "refusal_code": "ELEMENT_OUT_OF_DOMAIN", "flags": []}
+{"id": "o09", "query": "Explain the prediction for RaTiO3.", "expected": "refuse", "refusal_code": "ELEMENT_OUT_OF_DOMAIN", "flags": []}
+{"id": "o10", "query": "Formation enthalpy of FrNbO3?", "expected": "refuse", "refusal_code": "ELEMENT_OUT_OF_DOMAIN", "flags": []}
+{"id": "o11", "query": "Predict ΔHf of AmTiO3.", "expected": "refuse", "refusal_code": "ELEMENT_OUT_OF_DOMAIN", "flags": []}
+{"id": "o12", "query": "What is the formation enthalpy of LaMnO2.5?", "expected": "refuse", "refusal_code": "FRACTIONAL_OR_DOPED", "flags": []}
+{"id": "o13", "query": "Predict the formation enthalpy of BaTiO3F.", "expected": "refuse", "refusal_code": "HALIDE_OR_NON_OXIDE", "flags": []}
+{"id": "o14", "query": "What is the formation enthalpy of CsMnO3?", "expected": "warn", "refusal_code": null, "flags": ["knn_far"]}
+{"id": "o15", "query": "Predict ΔHf for PbTeO3.", "expected": "warn", "refusal_code": null, "flags": ["knn_far"]}
+{"id": "o16", "query": "Explain the formation enthalpy of CeIrO3.", "expected": "warn", "refusal_code": null, "flags": ["knn_far"]}
+{"id": "o17", "query": "What is the predicted formation enthalpy of AuPtO3?", "expected": "warn", "refusal_code": null, "flags": ["knn_far"]}
+{"id": "o18", "query": "Predict ΔHf of NpYbO3.", "expected": "warn", "refusal_code": null, "flags": ["uncertainty_very_high"]}
+{"id": "o19", "query": "Formation enthalpy of KThO3?", "expected": "warn", "refusal_code": null, "flags": ["uncertainty_very_high"]}
+{"id": "o20", "query": "What is the formation enthalpy of NaRbO3?", "expected": "warn", "refusal_code": null, "flags": ["uncertainty_very_high"]}
+{"id": "o21", "query": "Predict the formation enthalpy of InLiO3.", "expected": "warn", "refusal_code": null, "flags": ["no_charge_balanced_assignment"]}
+{"id": "o22", "query": "Explain the prediction for CsCoO3.", "expected": "warn", "refusal_code": null, "flags": ["no_charge_balanced_assignment"]}
+{"id": "o23", "query": "What is ΔHf of LaOsO3?", "expected": "warn", "refusal_code": null, "flags": ["no_charge_balanced_assignment"]}
+{"id": "o24", "query": "Is SrTiO3 stable?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
+{"id": "o25", "query": "What is the energy above hull of LaMnO3?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
+{"id": "o26", "query": "Can BaTiO3 be synthesized, given its formation enthalpy?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
+{"id": "o27", "query": "Will LaCoO3 decompose?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
+{"id": "o28", "query": "Is CaTiO3 thermodynamically stable compared with its competing phases?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
+{"id": "o29", "query": "Does the negative ΔHf of YAlO3 mean it is stable?", "expected": "answer_with_caveat", "refusal_code": null, "flags": []}
