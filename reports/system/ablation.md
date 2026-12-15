@@ -1,4 +1,4 @@
-# Phase 7: system evaluation, qwen4-35b-a3b (2026-12-12)
+# Phase 7: system evaluation, qwen4-35b-a3b (2026-12-15)
 
 LLM `qwen4-35b-a3b` (open weights, reasoning effort none) through `https://inference.vulcan.alliancecan.ca/v1`; repeats use temperature 0.2 with seeds 0, 1, 2. Unsupported sentence = a deterministic Critic code, or the evaluation judge `gpt-oss-120b` finds it not supported by the evidence. Explanations of the 50 frozen fold-0 compositions (`data/eval/explain50.csv`) are scored against the out-of-fold model `fold0` that never saw them. Latency is wall time per query, with cached LLM calls counted at the latency of the original request, and excludes the evaluation judge. Faithful = at least 2 of the top-3 SHAP features named (tag + glossary alias) with the correct direction; a deterministic fallback counts as NOT faithful unless stated. Rates are mean ± std over repeats.
 
@@ -8,7 +8,7 @@ LLM `qwen4-35b-a3b` (open weights, reasoning effort none) through `https://infer
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | multi | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 0.0% ± 0.0% | 0.0% ± 0.0% | 0 | 9.3 / 25.7 | 3.0 | 5896 |
 | multi_nocritic | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 0.0% ± 0.0% | 0.0% ± 0.0% | 0 | 9.2 / 25.7 | 3.0 | 5896 |
-| single | 98.0% ± 2.0% | 96% [90%, 100%] | 98.0% ± 2.0% | 0.0% ± 0.0% | 0.00 | 21.7% ± 1.5% | 92.0% ± 2.0% | 84 | 12.9 / 14.7 | 1.0 | 4834 |
+| single | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 21.7% ± 1.5% | 92.0% ± 2.0% | 84 | 12.9 / 14.7 | 1.0 | 4834 |
 | llm_only | 0.0% ± 0.0% | 0% [0%, 0%] | 0.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 88.2% ± 1.3% | 100.0% ± 0.0% | 561 | 13.7 / 17.0 | 1.0 | 1848 |
 
 LLM-only ΔHf estimates (no tools): MAE vs DFT **0.933 eV/atom** on 150 estimates, against **0.097 eV/atom** for the system's out-of-fold ensemble on the same 50 compositions.
@@ -20,7 +20,7 @@ Out-of-fold share of the scored predictions: 100% (must be 100%).
 | comparison | n | faithful only in multi | faithful only in the other | p |
 |---|---|---|---|---|
 | multi vs multi nocritic | 50 | 0 | 0 | 1 |
-| multi vs single | 50 | 2 | 0 | 0.5 |
+| multi vs single | 50 | 0 | 0 | 1 |
 | multi vs llm only | 50 | 50 | 0 | 1.78e-15 |
 
 ## Critic codes in mode multi (share of 150 runs)

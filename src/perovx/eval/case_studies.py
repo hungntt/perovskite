@@ -42,11 +42,13 @@ def warning_codes(tools: ToolOutputs) -> list[str]:
 
 def _faithful(item, tools) -> tuple[bool, int] | tuple[None, None]:
     from perovx.agents.evidence import build_pack
-    from perovx.eval.faithfulness import score, top_from_pack
+    from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
 
     if item.explanation is None:
         return None, None
-    f = score(item.explanation, top_from_pack(build_pack(tools)), k=agents_config().top_scored, need=agents_config().min_top3_named)
+    pack = build_pack(tools)
+    f = score(item.explanation, top_from_pack(pack), k=agents_config().top_scored, need=agents_config().min_top3_named,
+              sites=sites_from_pack(pack))
     return (f.faithful and not item.fallback), f.n_correct
 
 

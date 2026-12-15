@@ -1,4 +1,4 @@
-# Phase 7: system evaluation, gemma-4-26b-a4b (2026-12-12)
+# Phase 7: system evaluation, gemma-4-26b-a4b (2026-12-15)
 
 LLM `gemma-4-26b-a4b` (open weights, reasoning effort none) through `https://inference.vulcan.alliancecan.ca/v1`; repeats use temperature 0.2 with seeds 0, 1, 2. Unsupported sentence = a deterministic Critic code, or the evaluation judge `gpt-oss-120b` finds it not supported by the evidence. Explanations of the 50 frozen fold-0 compositions (`data/eval/explain50.csv`) are scored against the out-of-fold model `fold0` that never saw them. Latency is wall time per query, with cached LLM calls counted at the latency of the original request, and excludes the evaluation judge. Faithful = at least 2 of the top-3 SHAP features named (tag + glossary alias) with the correct direction; a deterministic fallback counts as NOT faithful unless stated. Rates are mean ± std over repeats.
 

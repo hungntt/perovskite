@@ -8,7 +8,7 @@ Contents (addendum 4 §5, V9 products 2.1 and 2.2):
     LICENSE                Apache-2.0, for the code
     perovx-<v>.tar.gz      pip-installable source distribution (no trained models: `perovx ml train` rebuilds them)
     USAGE.md               installation, the LLM server, `perovx predict` / `perovx ask` examples, the hardware
-    reproduction/          LLM cache and Phase 7 run rows, so `perovx eval all --offline` reproduces the tables without the server
+    reproduction/          LLM cache, Phase 7 run rows and judge-panel ratings, so `perovx eval all --offline` reproduces the tables without the server
     SHA256SUMS
 """
 from __future__ import annotations
@@ -147,11 +147,13 @@ perovx ask "Explain DyCoO3" --variant leaveout_lanthanides  # out-of-domain warn
 
 ## Reproduce the evaluation without the LLM server
 
-`reproduction/llm_cache.sqlite` holds every LLM response of the reported runs, and `reproduction/runs/` the run rows:
+`reproduction/llm_cache.sqlite` holds every LLM response of the reported runs, `reproduction/runs/` the run rows and
+`reproduction/jury/` the judge panel's ratings:
 
 ```bash
-mkdir -p .cache reports/system && cp reproduction/llm_cache.sqlite .cache/ && cp -r reproduction/runs reports/system/
+mkdir -p .cache reports/system && cp reproduction/llm_cache.sqlite .cache/ && cp -r reproduction/runs reproduction/jury reports/system/
 perovx eval report          # the Phase 7 tables from the run rows
+perovx eval jury --offline  # the judge-panel report; replays any missing rating from the cache
 perovx eval all --offline   # replays any missing run from the cache; fails instead of calling the server
 perovx paper                # every paper table and figure -> reports/paper/
 ```
@@ -192,6 +194,9 @@ def build_release(include_reproduction: bool = True) -> Path:
         runs = root / "reports" / "system" / "runs"
         if runs.exists():
             shutil.copytree(runs, rep / "runs")
+        jury = root / "reports" / "system" / "jury"
+        if jury.exists():
+            shutil.copytree(jury, rep / "jury")
     sums = []
     for p in sorted(out.rglob("*")):
         if p.is_file() and p.name != "SHA256SUMS":

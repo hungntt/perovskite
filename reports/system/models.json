@@ -1,10 +1,10 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-15",
  "judge": "gpt-oss-120b",
  "judge_reasoning_effort": "medium",
  "models": {
   "qwen4-35b-a3b": {
-   "date": "2026-12-12",
+   "date": "2026-12-15",
    "model": "qwen4-35b-a3b",
    "reasoning_effort": "none",
    "base_url": "https://inference.vulcan.alliancecan.ca/v1",
@@ -65,13 +65,13 @@
      "mode": "single",
      "n_per_repeat": 50,
      "repeats": 3,
-     "faithful": "98.0% \u00b1 2.0%",
-     "faithful_r0": 0.96,
+     "faithful": "100.0% \u00b1 0.0%",
+     "faithful_r0": 1.0,
      "faithful_r0_ci": [
-      0.9,
+      1.0,
       1.0
      ],
-     "faithful_incl_fallback": "98.0% \u00b1 2.0%",
+     "faithful_incl_fallback": "100.0% \u00b1 0.0%",
      "fallback_rate": "0.0% \u00b1 0.0%",
      "mean_revisions": 0.0,
      "unsupported_sentence_rate": "21.7% \u00b1 1.5%",
@@ -123,9 +123,9 @@
     },
     "multi_vs_single": {
      "n": 50,
-     "multi_only": 2,
+     "multi_only": 0,
      "other_only": 0,
-     "p_value": 0.5
+     "p_value": 1.0
     },
     "multi_vs_llm_only": {
      "n": 50,
@@ -264,7 +264,7 @@
    }
   },
   "gpt-oss-20b": {
-   "date": "2026-12-12",
+   "date": "2026-12-15",
    "model": "gpt-oss-20b",
    "reasoning_effort": "low",
    "base_url": "https://inference.vulcan.alliancecan.ca/v1",
@@ -325,13 +325,13 @@
      "mode": "single",
      "n_per_repeat": 50,
      "repeats": 3,
-     "faithful": "42.7% \u00b1 7.0%",
-     "faithful_r0": 0.36,
+     "faithful": "97.3% \u00b1 1.2%",
+     "faithful_r0": 0.98,
      "faithful_r0_ci": [
-      0.22,
-      0.5
+      0.94,
+      1.0
      ],
-     "faithful_incl_fallback": "42.7% \u00b1 7.0%",
+     "faithful_incl_fallback": "97.3% \u00b1 1.2%",
      "fallback_rate": "0.0% \u00b1 0.0%",
      "mean_revisions": 0.0,
      "unsupported_sentence_rate": "6.8% \u00b1 0.9%",
@@ -383,9 +383,9 @@
     },
     "multi_vs_single": {
      "n": 50,
-     "multi_only": 32,
+     "multi_only": 1,
      "other_only": 0,
-     "p_value": 4.656612873077393e-10
+     "p_value": 1.0
     },
     "multi_vs_llm_only": {
      "n": 50,
@@ -541,7 +541,7 @@
    }
   },
   "gemma-4-26b-a4b": {
-   "date": "2026-12-12",
+   "date": "2026-12-15",
    "model": "gemma-4-26b-a4b",
    "reasoning_effort": "none",
    "base_url": "https://inference.vulcan.alliancecan.ca/v1",

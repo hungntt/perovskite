@@ -263,6 +263,61 @@ def table_critic_stress() -> str | None:
                   f"False positives on the {s['n_explanations']} clean explanations: {s['false_positive_rate']:.0%}.")
 
 
+def _pc(x) -> str:
+    return "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.0%}"
+
+
+def table_jury() -> str | None:
+    p = project_root() / "reports" / "system" / "jury.json"
+    if not p.exists():
+        return None
+    j = json.loads(p.read_text())
+    rows = [{"model": r["model"], "panel": ", ".join(r["panel_judges"]), "mode": r["mode"], "n": r["n"], "faithful (panel)": _pc(r["faithful"]),
+             "faithful (automatic)": _pc(r["auto_faithful"]), "with unsupported (panel)": _pc(r["any_unsupported"]),
+             "with unsupported (automatic)": _pc(r["auto_any_unsupported"]), "with chemistry error (panel)": _pc(r["any_chem_error"])}
+            for r in j["panel"]]
+    judges = ", ".join(f"{k} ({v})" for k, v in j["judges"].items())
+    return _write("table_jury", pd.DataFrame(rows), "LLM judge panel vs the automatic metrics (repeat 0 of explain50)",
+                  f"Judges: {judges}. Each generator is scored by the judges from the other model families that passed the "
+                  "seeded-error test (majority vote). "
+                  "Automatic: rule-based faithfulness; Critic codes plus the fixed evaluation judge for unsupported sentences.")
+
+
+def table_jury_seeded() -> str | None:
+    p = project_root() / "reports" / "system" / "jury.json"
+    if not p.exists():
+        return None
+    j = json.loads(p.read_text())
+    s = j.get("seeded")
+    if not s:
+        return None
+    pa = (j.get("persona_ablation") or {}).get("by_corruption", {})
+    rows = []
+    for kind, r in s["table"].items():
+        if kind == "clean":
+            continue
+        row = {"seeded error": kind.replace("_", " "), "explanations": r["applicable"]}
+        row.update({jd: _pc(r[jd]["detected"]) for jd in s["judges"]})
+        row["panel"] = _pc(r.get("panel", {}).get("detected"))
+        if "panel_qualified" in r:
+            row["panel (qualified)"] = _pc(r["panel_qualified"]["detected"])
+        if pa:
+            row[f"{j['persona_ablation']['judge']} without persona"] = _pc(pa.get(kind, {}).get("no_persona"))
+        rows.append(row)
+    cl = s["table"]["clean"]
+    clean = {"seeded error": "none (clean): with unsupported", "explanations": rows[0]["explanations"] if rows else ""}
+    clean.update({jd: _pc(cl[jd]["any_unsupported"]) for jd in s["judges"]})
+    clean["panel"] = _pc(cl.get("panel", {}).get("any_unsupported"))
+    if "panel_qualified" in cl:
+        clean["panel (qualified)"] = _pc(cl["panel_qualified"].get("any_unsupported"))
+    if pa:
+        clean[f"{j['persona_ablation']['judge']} without persona"] = _pc(pa.get("clean_any_unsupported", {}).get("no_persona"))
+    rows.append(clean)
+    return _write("table_jury_seeded", pd.DataFrame(rows), f"LLM judges on seeded errors ({s['model']} multi explanations)",
+                  "Detection rate of the label each error should change. For true chemistry (a correct statement, the control) the "
+                  "rate is how often it is wrongly called a chemistry error.")
+
+
 def table_heldout() -> str | None:
     p = project_root() / "reports" / "case_studies" / "heldout_lanthanides.csv"
     if not p.exists():
@@ -336,6 +391,8 @@ def write_paper() -> Path:
                      (table_models, "model comparison (`perovx eval run --models all`, then `perovx eval report`)"),
                      (table_judge_agreement, "judge agreement (`perovx eval rescore --online` after a judge change)"),
                      (table_critic_stress, "Critic sensitivity test (`perovx eval critic-stress`)"),
+                     (table_jury, "LLM judge panel (`perovx eval jury`)"),
+                     (table_jury_seeded, "LLM judges on seeded errors (`perovx eval jury`)"),
                      (table_ratings, "rater agreement (collect the two rating sheets, then `perovx eval ratings-import`)"),
                      (table_heldout, "held-out demo (`perovx case-study`)")):
         name = fn()

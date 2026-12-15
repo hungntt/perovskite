@@ -147,7 +147,7 @@ def test_ratings_round_trip(tmp_path, monkeypatch):
     monkeypatch.setattr(ratings, "ratings_dir", lambda: tmp_path)
     monkeypatch.setattr(ratings, "project_root", lambda: tmp_path)
     df = _runs()
-    paths = ratings.export_sheets(df)
+    paths = ratings.export_sheets(df, evidence={f: f"Evidence for {f}" for f in df["formula"].dropna()})
     assert [p.name for p in paths] == ["rater_1.xlsx", "rater_2.xlsx"]
     key = pd.read_csv(tmp_path / "key.csv")
     assert len(key) == 150 and sorted(key["mode"].unique()) == ["multi", "multi_nocritic", "single"]
@@ -156,6 +156,8 @@ def test_ratings_round_trip(tmp_path, monkeypatch):
     assert "mode" not in s1.columns and set(s1.item_code) == set(key.item_code)
     assert list(s1.item_code) != list(s2.item_code)                   # shuffled per rater
     assert s1.loc[0, "top1_direction"].endswith("the predicted ΔHf")
+    assert s1.loc[0, "evidence"].startswith("Evidence for ") and s1.loc[0, "explanation"].startswith("[1] Sentence 0")
+    assert "[4] Caveat: Not a stability claim." in s1.loc[0, "explanation"] and "n_chem_errors" in s1.columns
 
     auto = key.set_index("item_code")["auto_faithful"]
     flip = set(key.item_code[:6])                                     # rater 2 disagrees on 6 items
@@ -169,7 +171,12 @@ def test_ratings_round_trip(tmp_path, monkeypatch):
 
     fill(paths[0], s1, set())
     fill(paths[1], s2, flip)
+    # the judge panel's verdicts on the same items (written by `perovx eval jury-report`)
+    pd.DataFrame({"item_code": key.item_code, "faithful": key.auto_faithful.astype(int), "n_top3_named": 3,
+                  "n_direction_correct": key.auto_faithful.map(lambda f: 3 if f else 1), "n_unsupported_sentences": 0,
+                  "n_chem_errors": 0}).to_csv(tmp_path / "jury_panel.csv", index=False)
     out = ratings.import_ratings()
+    assert out["jury_vs_human"]["kappa_jury_vs_rater_1"] == 1.0 and out["jury_vs_human"]["agreement_jury_vs_consensus"] == 1.0
     assert out["rated_by_both"] == 150 and out["disagreements"] == 6 and out["adjudicated"] == 0
     assert 0.5 < out["kappa_faithful"] < 1.0 and out["percent_agreement_faithful"] == pytest.approx(144 / 150)
     assert out["auto_vs_human"]["kappa_auto_vs_rater_1"] == 1.0

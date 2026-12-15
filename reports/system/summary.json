@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-15",
  "model": "qwen4-35b-a3b",
  "reasoning_effort": "none",
  "base_url": "https://inference.vulcan.alliancecan.ca/v1",
@@ -60,13 +60,13 @@
    "mode": "single",
    "n_per_repeat": 50,
    "repeats": 3,
-   "faithful": "98.0% \u00b1 2.0%",
-   "faithful_r0": 0.96,
+   "faithful": "100.0% \u00b1 0.0%",
+   "faithful_r0": 1.0,
    "faithful_r0_ci": [
-    0.9,
+    1.0,
     1.0
    ],
-   "faithful_incl_fallback": "98.0% \u00b1 2.0%",
+   "faithful_incl_fallback": "100.0% \u00b1 0.0%",
    "fallback_rate": "0.0% \u00b1 0.0%",
    "mean_revisions": 0.0,
    "unsupported_sentence_rate": "21.7% \u00b1 1.5%",
@@ -118,9 +118,9 @@
   },
   "multi_vs_single": {
    "n": 50,
-   "multi_only": 2,
+   "multi_only": 0,
    "other_only": 0,
-   "p_value": 0.5
+   "p_value": 1.0
   },
   "multi_vs_llm_only": {
    "n": 50,

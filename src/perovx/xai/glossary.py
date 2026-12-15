@@ -5,6 +5,13 @@ Alias sign
     ``sign = -1``  q moves against it                                      (q = -a*f + c, a > 0)
     e.g. "octahedral factor mu" = rB/1.40 -> rB_sf (+1);  "B-O electronegativity difference" = 3.44 - chi_B -> B_Electronegativity (-1).
 
+Property phrases (``property_en``)
+    Site-free phrases ("electronegativity", "d valence electrons", "melting point") that name a site-specific feature only when
+    the sentence binds them to that site's element or to a site word: "the electronegativity of Au", "Ni's 8 d-valence
+    electrons", "Bi has a high electronegativity", "the number of unfilled valence states on the B-site (Pa)". The element
+    decides the site, so a sentence that names the other site's element is read as the other site's feature
+    (``Glossary.find_bound``). Without the composition's elements only the aliases are matched.
+
 Direction semantics (``to_feature_direction``)
     kind="trend"         "a larger <alias> raises/lowers dHf": a statement about increasing the alias quantity. Mapped to
                          the stored feature it FLIPS when sign = -1.
@@ -47,12 +54,14 @@ class GlossaryEntry(BaseModel):
     definition: str
     source: str
     aliases_en: list[Alias]
+    # site-free phrases that name this feature when bound to the site's element or site word (see the module docstring)
+    property_en: list[Alias] = []
     global_trend: dict | None = None
     # usual direction of influence on dHf when the feature INCREASES, written by the chemists; None = not filled yet.
     # Separate from global_trend (SHAP-derived). Never used to change a SHAP direction.
     chem_expected_trend: ChemTrend | None = None
 
-    @field_validator("aliases_en", mode="before")
+    @field_validator("aliases_en", "property_en", mode="before")
     @classmethod
     def _plain_strings_are_positive(cls, v):
         return [{"text": a, "sign": 1} if isinstance(a, str) else a for a in v]
@@ -70,11 +79,36 @@ class Hit:
     end: int
 
 
-def normalise(text: str) -> str:
-    """Lower-case NFKC text with dash variants unified and whitespace collapsed (for alias matching)."""
-    t = unicodedata.normalize("NFKC", text).lower()
-    t = re.sub(r"[‐-―−]", "-", t)
+def _normalise_keep_case(text: str) -> str:
+    t = unicodedata.normalize("NFKC", text)
+    t = re.sub(r"[‐-―−]", "-", t).replace("’", "'")
     return re.sub(r"\s+", " ", t).strip()
+
+
+def normalise(text: str) -> str:
+    """Lower-case NFKC text with dash variants unified, curly apostrophes straightened and whitespace collapsed (for alias
+    matching). Same length as ``_normalise_keep_case``, so positions agree."""
+    return _normalise_keep_case(text).lower()
+
+
+def _phrase_pattern(phrase: str) -> str:
+    """A space or a hyphen in a phrase matches either ("d valence electrons" = "d-valence electrons")."""
+    return r"(?<!\w)" + r"[ -]".join(re.escape(w) for w in re.split(r"[ -]", normalise(phrase))) + r"(?!\w)"
+
+
+_WORDS_BETWEEN = r"(?:[^\s;:]+ ){0,%d}"
+_AFTER = r"(?: ?\([^()]{0,25}\))?,? (?:of|for|on|at|in) (?:the )?(?:[a-z][\w-]* )?"   # "<phrase> of the trivalent <El>"
+
+
+def _site_token(site: str, element: str | None, name: str | None) -> str:
+    """Regex for how a sentence points at a site: its element symbol (case-sensitive, optional charge), the element's name, or a
+    site word ("B-site", "B-site cation", "A cation")."""
+    alts = [rf"{site}[ -]site(?:[ -](?:cation|element|ion|atom)s?)?", rf"{site} (?:cation|element)s?"]
+    if element:
+        alts.append(rf"(?<![A-Za-z]){re.escape(element)}(?![a-z])(?![ -]site)(?:\d?\+)?(?: (?:cation|ion|atom|element)s?)?")
+    if name:
+        alts.append(rf"(?i:(?<![a-z]){re.escape(name)}(?![a-z]))(?: (?:cation|ion|atom|element)s?)?")
+    return "(?:" + "|".join(alts) + ")"
 
 
 def flip(direction: Direction) -> Direction:
@@ -98,10 +132,16 @@ class Glossary:
         self._patterns: list[tuple[re.Pattern, str, int, str]] = []
         for e in entries:
             for a in e.aliases_en:
-                pat = re.compile(r"(?<!\w)" + re.escape(normalise(a.text)) + r"(?!\w)")
+                pat = re.compile(_phrase_pattern(a.text))
                 self._patterns.append((pat, e.id, a.sign, a.text))
         # longest alias first so "bartel tolerance factor" wins over the bare "tolerance factor"
         self._patterns.sort(key=lambda p: -len(p[3]))
+        # property phrase -> {site: (feature_id, sign)}
+        props: dict[str, dict[str, tuple[str, int]]] = {}
+        for e in entries:
+            for a in e.property_en:
+                props.setdefault(normalise(a.text), {})[e.site] = (e.id, a.sign)
+        self._props = sorted(((re.compile(_phrase_pattern(ph)), by_site, ph) for ph, by_site in props.items()), key=lambda p: -len(p[2]))
 
     # ------------------------------------------------------------------ lookup
     def get(self, feature_id: str) -> GlossaryEntry:
@@ -129,6 +169,53 @@ class Glossary:
 
     def mentions(self, text: str) -> set[str]:
         return {h.feature_id for h in self.find(text)}
+
+    def find_bound(self, text: str, sites: dict[str, str]) -> list[Hit]:
+        """Property phrases bound to one site by its element or a site word (module docstring), as hits of that site's feature.
+
+        ``sites`` = {"A": "Au", "B": "Ni"}. A phrase bound to both sites ("the electronegativity of Au and of Ni") is skipped,
+        unless both sites hold the same element. Positions are in ``normalise(text)``, as for ``find``."""
+        cs = _normalise_keep_case(text)
+        low = cs.lower()
+        tok = {s: _site_token(s, el, element_name(el)) for s, el in sites.items() if s in ("A", "B")}
+        after = {s: re.compile(_AFTER + t) for s, t in tok.items()}
+        paren = {s: re.compile(r" ?\( ?" + t) for s, t in tok.items()}
+        before = {s: re.compile("(?:" + "|".join((
+            t + r"'s? " + _WORDS_BETWEEN % 4,                                          # "Ni's 8 d-valence electrons"
+            t + " ",                                                                   # "Au electronegativity"
+            t + r"\)? (?:also |only |still )?(?:has|have|had|with|shows|possesses|carries) " + _WORDS_BETWEEN % 3,
+                                                                                       # "Bi has a high electronegativity"
+            t + r" (?:also )?(?:is in|lies in|sits in|resides in|belongs to|occupies) (?:the )?",  # "Cd is in group 12"
+        )) + ")$") for s, t in tok.items()}
+        taken: list[tuple[int, int]] = []
+        hits: list[Hit] = []
+        for pat, by_site, phrase in self._props:
+            for m in pat.finditer(low):
+                if any(m.start() < e and s < m.end() for s, e in taken):
+                    continue
+                head = cs[max(0, m.start() - 80):m.start()]
+                bound = {s for s in tok if after[s].match(cs, m.end()) or paren[s].match(cs, m.end()) or before[s].search(head)}
+                if len(bound) > 1 and len({sites[s] for s in bound}) > 1:
+                    continue
+                found = [by_site[s] for s in sorted(bound) if s in by_site]
+                if not found:
+                    continue
+                taken.append((m.start(), m.end()))
+                hits += [Hit(fid, sign, phrase, m.start(), m.end()) for fid, sign in found]
+        return sorted(hits, key=lambda h: h.start)
+
+
+@lru_cache(maxsize=None)
+def element_name(symbol: str | None) -> str | None:
+    """English name of an element symbol ("Au" -> "gold"), or None."""
+    if not symbol:
+        return None
+    try:
+        from pymatgen.core import Element
+
+        return Element(symbol).long_name.lower()
+    except (ValueError, KeyError, ImportError):
+        return None
 
 
 @lru_cache(maxsize=1)

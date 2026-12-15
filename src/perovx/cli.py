@@ -89,6 +89,34 @@ def xai_report() -> None:
     run_xai_report()
 
 
+@xai_app.command("chem-trends")
+def xai_chem_trends() -> None:
+    """The draft expected chemical trends (for the chemists): report -> reports/xai/chem_trends_draft.md, review sheet ->
+    ratings/chem_trends_review.xlsx. Nothing is used by the system until `perovx xai chem-adopt`."""
+    from perovx.xai.chem_trends import draft_report, export_review_sheet
+
+    out = draft_report()
+    typer.echo(f"[chem] {out['n_features']} features: {out['n_with_trend']} with a proposed trend; agree with the model's global "
+               f"trend: {out['agree_with_model']}; would-be conflicts in explain50 top-3: {out['would_be_conflicts']['items_with_conflict']}")
+    typer.echo(f"wrote {export_review_sheet()}")
+
+
+@xai_app.command("chem-adopt")
+def xai_chem_adopt(
+    sheet: str = typer.Option("ratings/chem_trends_review.xlsx", help="The review sheet filled by the chemists"),
+    dry_run: bool = typer.Option(False, help="Show what would change without writing the glossary"),
+) -> None:
+    """Copy the trends the chemists confirmed (agree = y, or a corrected trend) into feature_glossary.yaml chem_expected_trend."""
+    from perovx.config import project_root
+    from perovx.xai.chem_trends import adopt
+
+    changes = adopt(project_root() / sheet, dry_run=dry_run)
+    for c in changes:
+        typer.echo(f"  {c['feature_id']}: {c['old']} -> {c['new']} ({c['reviewer']})")
+    typer.echo(f"[chem] {len(changes)} trends {'would be' if dry_run else ''} adopted. The evidence packs change: rerun the evaluation "
+               "(`perovx eval run`) before comparing with earlier results.")
+
+
 @llm_app.command("check")
 def llm_check(
     models: str = typer.Option(None, help='Models to check: "all" (every benchmark model and the judge), "a,b", '
@@ -268,6 +296,35 @@ def eval_ratings_import() -> None:
     typer.echo((project_root() / "reports" / "system" / "ratings.md").read_text(encoding="utf-8"))
 
 
+@eval_app.command("jury")
+def eval_jury(
+    models: str = typer.Option("all", help='Generators whose explanations are rated: "all", "a,b", or "" for the deliverable model'),
+    judges: str = typer.Option("", help="Comma-separated judges (default: every configs/llm.yaml jury.judges entry)"),
+    runs: str = typer.Option("main,repeat,seeded,seeded_nopersona", help="Rating runs to make"),
+    workers: int = typer.Option(12, help="Concurrent judge requests"),
+    offline: bool = typer.Option(False, help="Cache only: no new LLM calls"),
+) -> None:
+    """LLM judge panel on the human-sheet items, plus self-consistency, seeded errors and a persona ablation (resumable)
+    -> reports/system/jury/<judge>/*.jsonl, then reports/system/jury.md."""
+    from perovx.eval.jury import report, run_jury
+    from perovx.eval.run_system import resolve_models
+
+    js = [j.strip() for j in judges.split(",") if j.strip()] or None
+    res = run_jury(resolve_models(models), js, tuple(r.strip() for r in runs.split(",") if r.strip()), workers=workers, offline=offline)
+    typer.echo(f"[jury] {res['done']} ratings made in {res['minutes']:.1f} min, {len(res['errors'])} errors")
+    report()
+
+
+@eval_app.command("jury-report")
+def eval_jury_report() -> None:
+    """Judge-panel tables from reports/system/jury/ -> reports/system/jury.{md,json}, ratings/jury_panel.csv."""
+    from perovx.config import project_root
+    from perovx.eval.jury import report
+
+    report()
+    typer.echo((project_root() / "reports" / "system" / "jury.md").read_text(encoding="utf-8"))
+
+
 @eval_app.command("all")
 def eval_all(offline: bool = typer.Option(True, help="Regenerate from the cache only (default)")) -> None:
     """Regenerate every Phase 7 table from cache: runs of every model (offline) -> rescore -> report -> Critic stress test -> rating sheets."""
@@ -283,7 +340,11 @@ def eval_all(offline: bool = typer.Option(True, help="Regenerate from the cache 
     write_report()
     run_stress()
     export_sheets()
-    typer.echo("[eval] reports/system/ablation.md, summary.json, critic_stress.md, ratings/rater_*.xlsx regenerated")
+    from perovx.eval.jury import jury_dir, report as jury_report
+
+    if any(jury_dir().glob("*/*.jsonl")):
+        jury_report()
+    typer.echo("[eval] reports/system/ablation.md, summary.json, critic_stress.md, jury.md, ratings/rater_*.xlsx regenerated")
 
 
 if __name__ == "__main__":

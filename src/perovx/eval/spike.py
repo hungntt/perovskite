@@ -18,7 +18,7 @@ from perovx.agents import explain_loop
 from perovx.agents.evidence import build_pack
 from perovx.agents.llm import LLMClient, summarise
 from perovx.config import llm_config, project_root
-from perovx.eval.faithfulness import score, top_from_pack
+from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
 from perovx.eval.sets import load_set
 from perovx.runtime import SystemContext
 
@@ -36,12 +36,13 @@ def _one(ctx, llm, row, use_critic, effort):
     final = out.explanation
     first_issues = [] if out.first_draft is None else critic_mod.deterministic_checks(out.first_draft, pack)
     final_issues = critic_mod.deterministic_checks(final, pack)
-    faithful = score(final, top).faithful and not out.fallback
+    sites = sites_from_pack(pack)
+    faithful = score(final, top, sites=sites).faithful and not out.fallback
     return {
         "composition_key": row.composition_key, "formula": row.formula, "use_critic": use_critic, "effort": effort,
         "json_valid": out.llm_error is None, "fallback": out.fallback, "fallback_reason": out.fallback_reason,
         "revisions": out.revisions, "faithful": faithful,
-        "first_draft_faithful": out.first_draft is not None and score(out.first_draft, top).faithful,
+        "first_draft_faithful": out.first_draft is not None and score(out.first_draft, top, sites=sites).faithful,
         "first_codes": sorted({i.code for i in first_issues}), "final_codes": sorted({i.code for i in final_issues}),
         "round_codes": [r.codes for r in out.rounds],
         "latency_s": sum(r.latency_s for r in recs), "wall_s": wall, "llm_calls": len(recs),

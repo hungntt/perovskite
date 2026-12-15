@@ -22,7 +22,7 @@ from perovx.agents.prompts import load_prompt
 from perovx.agents.prose import (contains_any, direction_for_mention, lexicon_hits, number_supported, numbers_in_prose)
 from perovx.agents.schemas import CriticIssue, CriticJudgement, CriticReport, Explanation
 from perovx.config import agents_config
-from perovx.eval.faithfulness import score, top_from_pack
+from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
 from perovx.xai.chem_rules import text_flags_conflict
 from perovx.xai.glossary import load_glossary
 
@@ -83,7 +83,7 @@ def deterministic_checks(expl: Explanation, pack: EvidencePack) -> list[CriticIs
         for i, h in stab:
             if h:
                 add(i, "STABILITY_OVERCLAIM", f"stability wording {h} without the caveat that ΔHf is not thermodynamic stability")
-    res = score(expl, top_from_pack(pack), gl, k=cfg.top_scored, need=cfg.min_top3_named)
+    res = score(expl, top_from_pack(pack), gl, k=cfg.top_scored, need=cfg.min_top3_named, sites=sites_from_pack(pack))
     if not res.faithful:
         missing = [c.feature_id for c in res.credits if not c.credited]
         add(-1, "TOP3_COVERAGE", f"name at least {cfg.min_top3_named} of the top-{cfg.top_scored} SHAP features with their label and "

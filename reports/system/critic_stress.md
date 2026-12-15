@@ -1,4 +1,4 @@
-# Critic sensitivity test (2026-12-12)
+# Critic sensitivity test (2026-12-15)
 
 The repeat-0 `multi` explanations of explain50 (50) were corrupted one way at a time and checked by the deterministic Critic (`critic.deterministic_checks`, no LLM). Detected = the expected code fires. False positives on the clean originals: **0%**.
 

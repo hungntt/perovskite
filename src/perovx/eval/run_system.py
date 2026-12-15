@@ -20,7 +20,7 @@ from perovx.agents.llm import DiskCache, LLMClient, Tracer
 from perovx.agents.prose import numbers_in_prose
 from perovx.config import agents_config, benchmark_models, judge_config, llm_config, llm_config_for, project_root
 from perovx.eval import hallucination
-from perovx.eval.faithfulness import score, top_from_pack
+from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
 from perovx.eval.sets import load_jsonl, load_set
 from perovx.runtime import SystemContext
 from perovx.tools.policy import MESSAGES
@@ -110,7 +110,7 @@ def explain_item(agents: Agents, judge: LLMClient, ctx: SystemContext, row, mode
         out.update({"explanation": None, "faithful": False, "faithful_incl_fallback": False, "fallback": bool(item and item.fallback),
                     "n_correct": 0, "n_named": 0, "revisions": 0, "hallucination": None, "number_mismatch_final": None})
         return out
-    f = score(expl, top, k=agents_config().top_scored, need=agents_config().min_top3_named)
+    f = score(expl, top, k=agents_config().top_scored, need=agents_config().min_top3_named, sites=sites_from_pack(pack))
     hal, jrecs = hallucination.evaluate(expl, pack, judge)
     nm = sum("NUMBER_MISMATCH" in s.codes for s in hal.sentences)
     out.update({
@@ -275,7 +275,7 @@ def rescore_explain(models: list[str] | None = None, online: bool = False, worke
     def one(row: dict, model: str) -> bool:
         pack, top = pack_for(row["formula"])
         expl = Explanation.model_validate(row["explanation"])
-        f = score(expl, top, k=agents_config().top_scored, need=agents_config().min_top3_named)
+        f = score(expl, top, k=agents_config().top_scored, need=agents_config().min_top3_named, sites=sites_from_pack(pack))
         hal, _ = hallucination.evaluate(expl, pack, judge)
         if hal.judge_error:
             raise RuntimeError(f"judge failed on {model} {row['mode']} r{row['repeat']} {row['formula']}: {hal.judge_error}")

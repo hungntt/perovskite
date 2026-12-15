@@ -1,0 +1,143 @@
+# DRAFT expected chemical trends for `chem_expected_trend` in feature_glossary.yaml, for the chemists to confirm or correct.
+#
+# STATUS: proposed by an AI assistant (Claude) on 2026-12-15 from the references below. NOT confirmed by a chemist. The system does
+# not read this file: a trend is used only after a chemist confirms it in ratings/chem_trends_review.xlsx and
+# `perovx xai chem-adopt` copies it into feature_glossary.yaml.
+# Bias warning: whoever wrote this draft had seen the model's SHAP-derived global trends (global_trends.json). Every directional row
+# happens to agree with them, so independent confirmation by the chemists matters.
+#
+# trend      the usual direction of influence on the formation enthalpy from the ELEMENTS (ΔHf, the dataset's label) when the
+#            feature increases, other things equal: raises (ΔHf less negative) | lowers (more negative) | none (no single
+#            monotone expectation). The Critic's check (xai/chem_rules.py) compares a value with the dataset median, so it can only
+#            use a monotone trend; features with competing effects or no clear trend are `none`.
+# confidence high | medium | low
+# basis      why, in one or two sentences
+# refs       keys into `references`
+status: draft
+date: "2026-12-15"
+references:
+  pauling1932: "L. Pauling, The nature of the chemical bond. IV. The energy of single bonds and the relative electronegativity of atoms. J. Am. Chem. Soc. 54, 3570-3582 (1932). doi:10.1021/ja01348a011"
+  ellingham1944: "H. J. T. Ellingham, Reducibility of oxides and sulphides in metallurgical processes. J. Soc. Chem. Ind. 63, 125-133 (1944). doi:10.1002/jctb.5000630501"
+  goldschmidt1926: "V. M. Goldschmidt, Die Gesetze der Krystallochemie. Naturwissenschaften 14, 477-485 (1926). doi:10.1007/BF01507527"
+  shannon1976: "R. D. Shannon, Revised effective ionic radii and systematic studies of interatomic distances in halides and chalcogenides. Acta Crystallogr. A 32, 751-767 (1976). doi:10.1107/S0567739476001551"
+  takayama1988: "E. Takayama-Muromachi and A. Navrotsky, Energetics of compounds (A2+B4+O3) with the perovskite structure. J. Solid State Chem. 72, 244-256 (1988). doi:10.1016/0022-4596(88)90028-X"
+  bartel2019: "C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, New tolerance factor to predict the stability of perovskite oxides and halides. Sci. Adv. 5, eaav0693 (2019). doi:10.1126/sciadv.aav0693"
+# Checks made on 2026-12-15: the bibliographic details of takayama1988 and ellingham1944 were found online; the others are standard
+# references given from memory. The FINDINGS attributed to each reference were not re-read in the original papers: the chemists
+# should check them.
+features:
+- id: A_Electronegativity
+  trend: raises
+  confidence: high
+  basis: A more electronegative cation has a smaller electronegativity difference with oxygen, so its bonds to oxygen release less energy (Pauling's relation between bond energy and electronegativity difference) and ΔHf is less negative.
+  refs: [pauling1932]
+- id: B_Electronegativity
+  trend: raises
+  confidence: high
+  basis: Same argument as for the A site.
+  refs: [pauling1932]
+- id: A_NValence
+  trend: none
+  confidence: low
+  basis: Mixes s-, p-, d- and f-block elements. Across the d block more valence electrons go with less stable oxides, but across the s and p blocks the relation is not monotone.
+  refs: [ellingham1944]
+- id: B_NValence
+  trend: none
+  confidence: low
+  basis: Same as for the A site.
+  refs: [ellingham1944]
+- id: A_NdValence
+  trend: raises
+  confidence: medium
+  basis: Across a transition-metal series, oxide formation becomes less exothermic as the d shell fills (early transition metals form the most stable oxides, late ones such as Ni, Cu and the noble metals the least stable). Main-group elements have 0 or 10 d electrons, which weakens the trend for them.
+  refs: [ellingham1944]
+- id: B_NdValence
+  trend: raises
+  confidence: medium
+  basis: Same as for the A site.
+  refs: [ellingham1944]
+- id: A_NfValence
+  trend: none
+  confidence: low
+  basis: 4f electrons are core-like and take little part in bonding; the lanthanide oxides have similar formation enthalpies across the series. Standard lanthanide chemistry; no reference attached.
+  refs: []
+- id: B_NfValence
+  trend: none
+  confidence: low
+  basis: Same as for the A site.
+  refs: []
+- id: A_NUnfilled
+  trend: lowers
+  confidence: low
+  basis: For transition metals, more unfilled valence states mean fewer d electrons, that is an earlier transition metal with a more stable oxide (the mirror of NdValence). For main-group and f elements the count mixes s, p, d and f states, so the expectation is weak.
+  refs: [ellingham1944]
+- id: B_NUnfilled
+  trend: lowers
+  confidence: low
+  basis: Same as for the A site.
+  refs: [ellingham1944]
+- id: A_Row
+  trend: none
+  confidence: low
+  basis: Down a group, oxide stability rises for the early transition metals (Ti, Zr, Hf), falls for late ones (Ni, Pd, Pt) and is not monotone for the alkaline earths (Mg to Ba). No single expectation.
+  refs: [ellingham1944]
+- id: B_Row
+  trend: none
+  confidence: low
+  basis: Same as for the A site.
+  refs: [ellingham1944]
+- id: A_Column
+  trend: raises
+  confidence: low
+  basis: Across a period the group number tracks electronegativity; from the alkaline earths through the transition metals to the p block, cations become more electronegative and their oxides less stable. The step from group 1 to group 2 goes the other way, so the expectation is weak.
+  refs: [pauling1932, ellingham1944]
+- id: B_Column
+  trend: raises
+  confidence: low
+  basis: Same as for the A site.
+  refs: [pauling1932, ellingham1944]
+- id: A_MeltingT
+  trend: none
+  confidence: low
+  basis: Two effects compete. A high melting temperature signals a large cohesive energy of the element, which has to be paid to form the oxide (less negative ΔHf), but refractory early transition metals (Zr, Hf, Nb, Ta) also form very stable oxides.
+  refs: [ellingham1944]
+- id: B_MeltingT
+  trend: none
+  confidence: low
+  basis: Same as for the A site.
+  refs: [ellingham1944]
+- id: A_GSvolume_pa
+  trend: lowers
+  confidence: medium
+  basis: The largest atomic volumes belong to the alkali, alkaline-earth and rare-earth metals, the most electropositive elements, which form the most stable oxides. A larger volume per atom therefore goes with a more negative ΔHf.
+  refs: [pauling1932]
+- id: B_GSvolume_pa
+  trend: lowers
+  confidence: medium
+  basis: Same as for the A site.
+  refs: [pauling1932]
+- id: rA_sf
+  trend: lowers
+  confidence: medium
+  basis: Large A cations are the most electropositive ones (alkaline earths, rare earths), and a larger A cation raises the tolerance factor toward 1, where perovskites are most stable relative to their binary oxides. Above t = 1 (5% of the labelled rows where t is defined) the size effect on t reverses.
+  refs: [goldschmidt1926, takayama1988, shannon1976]
+- id: rB_sf
+  trend: none
+  confidence: low
+  basis: Two effects compete. A larger B cation lowers the tolerance factor (less exothermic formation from the binary oxides), but among the transition metals the larger B cations are often the more electropositive ones (for example Zr4+ against Ti4+), with more stable oxides.
+  refs: [goldschmidt1926, takayama1988, shannon1976]
+- id: t_sf
+  trend: lowers
+  confidence: medium
+  basis: Perovskites are most stable relative to their binary oxides when t is close to 1, and the enthalpy of formation from the oxides becomes more exothermic as t rises toward 1. 95% of the labelled rows where t is defined (3,483 of 5,276) have t < 1, so over the dataset the expectation is close to monotone; above 1 it reverses. The binary-oxide energies dominate ΔHf from the elements, so t is a secondary effect.
+  refs: [goldschmidt1926, takayama1988]
+- id: tau_sf
+  trend: raises
+  confidence: low
+  basis: The probability that a composition forms a perovskite decreases as τ increases (perovskite expected for τ < 4.18). τ was built to classify perovskite stability, not to predict ΔHf, so the expectation is indirect.
+  refs: [bartel2019]
+- id: oxA_sf
+  trend: none
+  confidence: low
+  basis: The A oxidation state fixes the B oxidation state (they add up to +6). There is no general expectation for ΔHf from the elements.
+  refs: []

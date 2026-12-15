@@ -14,7 +14,8 @@ from perovx.agents.prose import numbers_in_prose
 from perovx.agents.schemas import (CriticJudgement, DirectionTag, Explanation, ExplanationSentence, Intent, LLMOnlyAnswer,
                                    PredictorNote)
 from perovx.config import project_root
-from perovx.eval.faithfulness import score, top_from_pack
+from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
+from perovx.xai.glossary import load_glossary
 
 needs_bundles = pytest.mark.skipif(not (project_root() / "models" / "fold4" / "metadata.json").exists(), reason="run `perovx ml train`")
 
@@ -152,6 +153,37 @@ def test_faithfulness_needs_tag_alias_and_both_directions():
     two_right = Explanation(sentences=GOOD[:2] + [_s(GOOD[2].text.replace("raises", "lowers"), "B_NdValence", "lowers")], caveats=[])
     r = score(two_right, top)
     assert r.faithful and r.n_correct == 2 and r.n_named == 3
+
+
+def test_faithfulness_reads_element_wording_for_the_right_site_only():
+    """'the electronegativity of Sr' names A_Electronegativity when Sr is on the A site; naming the B element does not."""
+    pack = _pack()
+    top, sites = top_from_pack(pack), sites_from_pack(pack)
+    assert sites == {"A": "Sr", "B": "Ti"}
+    by_element = Explanation(sentences=[
+        _s("The low electronegativity of Sr (0.95) lowers the predicted ΔHf by 0.363 eV/atom.", "A_Electronegativity", "lowers"),
+        _s("Ti’s unfilled valence states (8) push the predicted ΔHf down by 0.227 eV/atom.", "B_NUnfilled", "lowers"),
+        _s("Ti has 2 d‑valence electrons; this raises the predicted ΔHf by 0.190 eV/atom.", "B_NdValence", "raises")], caveats=[])
+    r = score(by_element, top, sites=sites)
+    assert r.faithful and r.n_correct == 3
+    assert not score(by_element, top).faithful                      # without the elements only the aliases count
+    assert "TOP3_COVERAGE" not in _codes(by_element, pack)          # the Critic reads the same way
+    wrong_site = Explanation(sentences=[
+        _s("The low electronegativity of Ti lowers the predicted ΔHf by 0.363 eV/atom.", "A_Electronegativity", "lowers"),
+        _s("Sr’s unfilled valence states (8) push the predicted ΔHf down by 0.227 eV/atom.", "B_NUnfilled", "lowers"),
+        GOOD[2]], caveats=[])
+    r = score(wrong_site, top, sites=sites)
+    assert not r.faithful and r.n_correct == 1
+    gl = load_glossary()
+    assert [h.feature_id for h in gl.find_bound("The electronegativity of Sr and Ti lowers ΔHf.", sites)] == ["A_Electronegativity"]
+    assert gl.find_bound("In this compound the electronegativity of oxygen is high.", {"A": "In", "B": "Ti"}) == []
+    assert [h.feature_id for h in gl.find_bound("The melting point of strontium lowers it.", sites)] == ["A_MeltingT"]
+
+
+def test_alias_matching_treats_hyphen_and_space_alike():
+    gl = load_glossary()
+    assert gl.mentions("The number of d‑valence electrons of the B‑site element lowers ΔHf.") == {"B_NdValence"}
+    assert gl.mentions("The Goldschmidt tolerance-factor t is 1.002.") == {"t_sf"}
 
 
 def test_signed_alias_is_not_flipped_for_a_contribution_claim():

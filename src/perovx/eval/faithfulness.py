@@ -2,18 +2,22 @@
 with the correct direction.
 
 A top-3 feature f counts as named with the correct direction when one sentence of kind ``shap`` or ``descriptor``
-  (a) tags f in ``feature_ids`` AND mentions f through a glossary alias in its text, and
+  (a) tags f in ``feature_ids`` AND mentions f in its text, through a glossary alias ("electronegativity of the A-site
+      cation") or, given the composition's elements, a property phrase bound to f's site by its element or a site word ("the
+      electronegativity of Au" with Au on the A site; ``Glossary.find_bound``), and
   (b) its direction tag for f equals the instance SHAP direction, AND the direction phrase the text states for that mention
       (the first one after the alias, else the last one before it) equals the SHAP direction.
 Directions are judged on this compound's contribution, so a signed alias is NOT flipped (glossary docstring; addendum 2).
 """
 from __future__ import annotations
 
+import re
+
 from pydantic import BaseModel
 
 from perovx.agents.prose import direction_for_mention
 from perovx.agents.schemas import Explanation
-from perovx.xai.glossary import Glossary, load_glossary
+from perovx.xai.glossary import Glossary, Hit, load_glossary
 
 SCORED_KINDS = ("shap", "descriptor")
 
@@ -38,9 +42,23 @@ class FaithfulnessResult(BaseModel):
     credits: list[FeatureCredit]
 
 
+def mentions(text: str, gl: Glossary, sites: dict[str, str] | None = None) -> list[Hit]:
+    """Alias hits, plus element-bound property phrases that do not overlap an alias when ``sites`` is given."""
+    hits = gl.find(text)
+    if sites:
+        hits += [b for b in gl.find_bound(text, sites) if not any(b.start < h.end and h.start < b.end for h in hits)]
+    return sorted(hits, key=lambda h: h.start)
+
+
+def sites_from_pack(pack) -> dict[str, str]:
+    """{"A": "Sr", "B": "Ti"} from the pack's reported order ("A=Sr, B=Ti")."""
+    return dict(re.findall(r"\b([AB])=([A-Z][a-z]?)\b", pack.reported_order))
+
+
 def score(explanation: Explanation, top: list[tuple[str, str]], glossary: Glossary | None = None, k: int = 3,
-          need: int = 2) -> FaithfulnessResult:
-    """``top`` = [(feature_id, shap_direction), ...] in rank order (only the first k are scored)."""
+          need: int = 2, sites: dict[str, str] | None = None) -> FaithfulnessResult:
+    """``top`` = [(feature_id, shap_direction), ...] in rank order (only the first k are scored). ``sites`` = the composition's
+    elements by site (``sites_from_pack``); without it, only glossary aliases name a feature."""
     gl = glossary or load_glossary()
     credits = []
     for fid, sdir in top[:k]:
@@ -49,7 +67,7 @@ def score(explanation: Explanation, top: list[tuple[str, str]], glossary: Glossa
         for i, s in enumerate(explanation.sentences):
             if s.kind not in SCORED_KINDS or fid not in s.feature_ids:
                 continue
-            hits = [h for h in gl.find(s.text) if h.feature_id == fid]
+            hits = [h for h in mentions(s.text, gl, sites) if h.feature_id == fid]
             if not hits:
                 continue
             tags = [t.direction for t in s.directions if t.feature_id == fid]

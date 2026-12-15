@@ -1,0 +1,352 @@
+{
+ "date": "2026-12-15",
+ "draft_status": "draft",
+ "draft_date": "2026-12-15",
+ "n_features": 23,
+ "n_with_trend": 13,
+ "agree_with_model": "13 of 13",
+ "rows": [
+  {
+   "feature_id": "A_Electronegativity",
+   "label": "Electronegativity of the A-site cation",
+   "proposed": "raises",
+   "confidence": "high",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "A more electronegative cation has a smaller electronegativity difference with oxygen, so its bonds to oxygen release less energy (Pauling's relation between bond energy and electronegativity difference) and ΔHf is less negative.",
+   "refs": [
+    "pauling1932"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_Electronegativity",
+   "label": "Electronegativity of the B-site cation",
+   "proposed": "raises",
+   "confidence": "high",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "Same argument as for the A site.",
+   "refs": [
+    "pauling1932"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_NValence",
+   "label": "Number of valence electrons of the A-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": null,
+   "basis": "Mixes s-, p-, d- and f-block elements. Across the d block more valence electrons go with less stable oxides, but across the s and p blocks the relation is not monotone.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_NValence",
+   "label": "Number of valence electrons of the B-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": null,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_NdValence",
+   "label": "Number of d valence electrons of the A-site element",
+   "proposed": "raises",
+   "confidence": "medium",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "Across a transition-metal series, oxide formation becomes less exothermic as the d shell fills (early transition metals form the most stable oxides, late ones such as Ni, Cu and the noble metals the least stable). Main-group elements have 0 or 10 d electrons, which weakens the trend for them.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_NdValence",
+   "label": "Number of d valence electrons of the B-site element",
+   "proposed": "raises",
+   "confidence": "medium",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_NfValence",
+   "label": "Number of f valence electrons of the A-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": null,
+   "basis": "4f electrons are core-like and take little part in bonding; the lanthanide oxides have similar formation enthalpies across the series. Standard lanthanide chemistry; no reference attached.",
+   "refs": [],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_NfValence",
+   "label": "Number of f valence electrons of the B-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "none",
+   "agrees_with_model": null,
+   "basis": "Same as for the A site.",
+   "refs": [],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_NUnfilled",
+   "label": "Number of unfilled valence states of the A-site element",
+   "proposed": "lowers",
+   "confidence": "low",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "For transition metals, more unfilled valence states mean fewer d electrons, that is an earlier transition metal with a more stable oxide (the mirror of NdValence). For main-group and f elements the count mixes s, p, d and f states, so the expectation is weak.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_NUnfilled",
+   "label": "Number of unfilled valence states of the B-site element",
+   "proposed": "lowers",
+   "confidence": "low",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_Row",
+   "label": "Periodic-table row of the A-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "lowers",
+   "agrees_with_model": null,
+   "basis": "Down a group, oxide stability rises for the early transition metals (Ti, Zr, Hf), falls for late ones (Ni, Pd, Pt) and is not monotone for the alkaline earths (Mg to Ba). No single expectation.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_Row",
+   "label": "Periodic-table row of the B-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "none",
+   "agrees_with_model": null,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_Column",
+   "label": "Periodic-table column of the A-site element",
+   "proposed": "raises",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "Across a period the group number tracks electronegativity; from the alkaline earths through the transition metals to the p block, cations become more electronegative and their oxides less stable. The step from group 1 to group 2 goes the other way, so the expectation is weak.",
+   "refs": [
+    "pauling1932",
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_Column",
+   "label": "Periodic-table column of the B-site element",
+   "proposed": "raises",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "pauling1932",
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_MeltingT",
+   "label": "Melting temperature of the A-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": null,
+   "basis": "Two effects compete. A high melting temperature signals a large cohesive energy of the element, which has to be paid to form the oxide (less negative ΔHf), but refractory early transition metals (Zr, Hf, Nb, Ta) also form very stable oxides.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_MeltingT",
+   "label": "Melting temperature of the B-site element",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "lowers",
+   "agrees_with_model": null,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "ellingham1944"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "A_GSvolume_pa",
+   "label": "Ground-state volume per atom of the A-site element",
+   "proposed": "lowers",
+   "confidence": "medium",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "The largest atomic volumes belong to the alkali, alkaline-earth and rare-earth metals, the most electropositive elements, which form the most stable oxides. A larger volume per atom therefore goes with a more negative ΔHf.",
+   "refs": [
+    "pauling1932"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "B_GSvolume_pa",
+   "label": "Ground-state volume per atom of the B-site element",
+   "proposed": "lowers",
+   "confidence": "medium",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "Same as for the A site.",
+   "refs": [
+    "pauling1932"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "rA_sf",
+   "label": "Shannon ionic radius of the A-site cation",
+   "proposed": "lowers",
+   "confidence": "medium",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "Large A cations are the most electropositive ones (alkaline earths, rare earths), and a larger A cation raises the tolerance factor toward 1, where perovskites are most stable relative to their binary oxides. Above t = 1 (5% of the labelled rows where t is defined) the size effect on t reverses.",
+   "refs": [
+    "goldschmidt1926",
+    "takayama1988",
+    "shannon1976"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "rB_sf",
+   "label": "Shannon ionic radius of the B-site cation",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "lowers",
+   "agrees_with_model": null,
+   "basis": "Two effects compete. A larger B cation lowers the tolerance factor (less exothermic formation from the binary oxides), but among the transition metals the larger B cations are often the more electropositive ones (for example Zr4+ against Ti4+), with more stable oxides.",
+   "refs": [
+    "goldschmidt1926",
+    "takayama1988",
+    "shannon1976"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "t_sf",
+   "label": "Goldschmidt tolerance factor t",
+   "proposed": "lowers",
+   "confidence": "medium",
+   "model_global_trend": "lowers",
+   "agrees_with_model": true,
+   "basis": "Perovskites are most stable relative to their binary oxides when t is close to 1, and the enthalpy of formation from the oxides becomes more exothermic as t rises toward 1. 95% of the labelled rows where t is defined (3,483 of 5,276) have t < 1, so over the dataset the expectation is close to monotone; above 1 it reverses. The binary-oxide energies dominate ΔHf from the elements, so t is a secondary effect.",
+   "refs": [
+    "goldschmidt1926",
+    "takayama1988"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "tau_sf",
+   "label": "Bartel tolerance factor τ",
+   "proposed": "raises",
+   "confidence": "low",
+   "model_global_trend": "raises",
+   "agrees_with_model": true,
+   "basis": "The probability that a composition forms a perovskite decreases as τ increases (perovskite expected for τ < 4.18). τ was built to classify perovskite stability, not to predict ΔHf, so the expectation is indirect.",
+   "refs": [
+    "bartel2019"
+   ],
+   "current_glossary_value": null
+  },
+  {
+   "feature_id": "oxA_sf",
+   "label": "Oxidation state of the A-site cation",
+   "proposed": "none",
+   "confidence": "low",
+   "model_global_trend": "none",
+   "agrees_with_model": null,
+   "basis": "The A oxidation state fixes the B oxidation state (they add up to +6). There is no general expectation for ΔHf from the elements.",
+   "refs": [],
+   "current_glossary_value": null
+  }
+ ],
+ "references": {
+  "pauling1932": "L. Pauling, The nature of the chemical bond. IV. The energy of single bonds and the relative electronegativity of atoms. J. Am. Chem. Soc. 54, 3570-3582 (1932). doi:10.1021/ja01348a011",
+  "ellingham1944": "H. J. T. Ellingham, Reducibility of oxides and sulphides in metallurgical processes. J. Soc. Chem. Ind. 63, 125-133 (1944). doi:10.1002/jctb.5000630501",
+  "goldschmidt1926": "V. M. Goldschmidt, Die Gesetze der Krystallochemie. Naturwissenschaften 14, 477-485 (1926). doi:10.1007/BF01507527",
+  "shannon1976": "R. D. Shannon, Revised effective ionic radii and systematic studies of interatomic distances in halides and chalcogenides. Acta Crystallogr. A 32, 751-767 (1976). doi:10.1107/S0567739476001551",
+  "takayama1988": "E. Takayama-Muromachi and A. Navrotsky, Energetics of compounds (A2+B4+O3) with the perovskite structure. J. Solid State Chem. 72, 244-256 (1988). doi:10.1016/0022-4596(88)90028-X",
+  "bartel2019": "C. J. Bartel, C. Sutton, B. R. Goldsmith, R. Ouyang, C. B. Musgrave, L. M. Ghiringhelli and M. Scheffler, New tolerance factor to predict the stability of perovskite oxides and halides. Sci. Adv. 5, eaav0693 (2019). doi:10.1126/sciadv.aav0693"
+ },
+ "would_be_conflicts": {
+  "compositions": 50,
+  "items_with_conflict": 4,
+  "per_feature": {
+   "A_Electronegativity": {
+    "checked": 44,
+    "conflicts": 0
+   },
+   "B_NUnfilled": {
+    "checked": 18,
+    "conflicts": 0
+   },
+   "B_NdValence": {
+    "checked": 35,
+    "conflicts": 3
+   },
+   "A_Column": {
+    "checked": 21,
+    "conflicts": 0
+   },
+   "B_Electronegativity": {
+    "checked": 18,
+    "conflicts": 1
+   },
+   "A_GSvolume_pa": {
+    "checked": 1,
+    "conflicts": 0
+   },
+   "B_GSvolume_pa": {
+    "checked": 3,
+    "conflicts": 0
+   }
+  }
+ }
+}

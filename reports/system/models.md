@@ -1,4 +1,4 @@
-# Phase 7: model comparison (2026-12-12)
+# Phase 7: model comparison (2026-12-15)
 
 The same evaluation (`perovx eval run --models all`) with each open-weight model on the Aleph gateway. The tools, evidence, prompts, schemas, Critic and scoring are identical; only the LLM changes. Reasoning is set as low as each model allows. The evaluation judge for the unsupported-sentence metric is `gpt-oss-120b` (reasoning effort medium) for every model, so no model judges its own explanations. Faithful = at least 2 of the top-3 SHAP features named with the correct direction; a fallback counts as not faithful. Rates are mean ± std over 3 repeats; latency is per query, without the judge. Full per-model reports: `reports/system/models/<model>.md`.
 
@@ -8,11 +8,11 @@ The same evaluation (`perovx eval run --models all`) with each open-weight model
 |---|---|---|---|---|---|---|---|---|---|
 | qwen4-35b-a3b | multi | 100.0% ± 0.0% | 0.0% ± 0.0% | 0% | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 9.3 |
 | qwen4-35b-a3b | multi_nocritic | 100.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 9.2 |
-| qwen4-35b-a3b | single | 98.0% ± 2.0% | 0.0% ± 0.0% | n/a | 0.00 | 92.0% ± 2.0% | 84 | 0.00 | 12.9 |
+| qwen4-35b-a3b | single | 100.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 92.0% ± 2.0% | 84 | 0.00 | 12.9 |
 | qwen4-35b-a3b | llm_only | 0.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 100.0% ± 0.0% | 561 | 0.01 | 13.7 |
 | gpt-oss-20b | multi | 100.0% ± 0.0% | 0.0% ± 0.0% | 0% | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 7.0 |
 | gpt-oss-20b | multi_nocritic | 100.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 7.0 |
-| gpt-oss-20b | single | 42.7% ± 7.0% | 0.0% ± 0.0% | n/a | 0.00 | 37.3% ± 6.1% | 4 | 0.00 | 6.0 |
+| gpt-oss-20b | single | 97.3% ± 1.2% | 0.0% ± 0.0% | n/a | 0.00 | 37.3% ± 6.1% | 4 | 0.00 | 6.0 |
 | gpt-oss-20b | llm_only | 0.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 100.0% ± 0.0% | 188 | 0.00 | 5.3 |
 | gemma-4-26b-a4b | multi | 100.0% ± 0.0% | 0.0% ± 0.0% | 0% | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 29.6 |
 | gemma-4-26b-a4b | multi_nocritic | 100.0% ± 0.0% | 0.0% ± 0.0% | n/a | 0.00 | 0.0% ± 0.0% | 0 | 0.00 | 27.8 |
@@ -25,8 +25,8 @@ Faithful: faithful yes/no. Clean: no unsupported sentence. The cells give the p 
 
 | model | multi vs multi_nocritic: faithful | clean | multi vs single: faithful | clean | multi vs llm_only: faithful | clean |
 |---|---|---|---|---|---|---|
-| qwen4-35b-a3b | 1 (0/0) | 1 (0/0) | 0.5 (2/0) | 5.7e-14 (45/0) | 1.8e-15 (50/0) | 1.8e-15 (50/0) |
-| gpt-oss-20b | 1 (0/0) | 1 (0/0) | 4.7e-10 (32/0) | 4.8e-07 (22/0) | 1.8e-15 (50/0) | 1.8e-15 (50/0) |
+| qwen4-35b-a3b | 1 (0/0) | 1 (0/0) | 1 (0/0) | 5.7e-14 (45/0) | 1.8e-15 (50/0) | 1.8e-15 (50/0) |
+| gpt-oss-20b | 1 (0/0) | 1 (0/0) | 1 (1/0) | 4.8e-07 (22/0) | 1.8e-15 (50/0) | 1.8e-15 (50/0) |
 | gemma-4-26b-a4b | 1 (0/0) | 1 (0/0) | 1 (0/0) | 1 (0/0) | 1.8e-15 (50/0) | 1.8e-15 (50/0) |
 
 ## Queries and inputs (multi mode)

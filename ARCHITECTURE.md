@@ -46,6 +46,7 @@ next section lists the five layers that enforce it.
 | Key | `ALEPH_API_KEY` from the environment or a git-ignored `.env`. On Vulcan, jobs read `TYK_KEY` from `~/.aleph_tyk.env`. The key is never logged; `perovx llm check` prints where the key came from, not the key |
 | Evaluation judge | `judge`: `gpt-oss-120b` (OpenAI gpt-oss-120b, open weights, 117B MoE, about 5.1B active), reasoning effort medium. It decides whether a non-SHAP sentence is supported by the evidence for the unsupported-sentence metric. It is held fixed for every model compared and is not one of them, so no model judges its own explanations |
 | Model comparison | `benchmark_models`: `qwen4-35b-a3b` (reasoning none), `gpt-oss-20b` (low, its minimum; it always reasons) and `gemma-4-26b-a4b` (none). `llm_config_for(model)` applies the per-model settings; everything else is shared |
+| Judge panel | `jury.judges`: `gpt-oss-120b` (gpt-oss family, effort medium), `qwen35-122b` (Qwen3.5-122B-A10B, qwen, no thinking), `gemma-4-31b` (Gemma 4 31B dense, gemma, no thinking) and `openbiollm-70b` (Llama-3-70B biomedical fine-tune, llama). `jury.families` names each generator's family. With thinking on, the Qwen and Gemma judges took 1–5 minutes per item, so it is off for them |
 
 Any OpenAI-compatible server that supports `json_schema` response formats works: change `base_url`, `model` and
 `api_key_env`. A local vLLM server is one example.
@@ -135,7 +136,11 @@ Any code triggers a revision, up to `max_revisions: 2`, and then the fallback.
 **Faithfulness** (`eval/faithfulness.py`) counts an explanation as faithful when at least 2 of the top-3 SHAP features are
 named, each with:
 - a `feature_ids` tag;
-- a glossary alias in the text;
+- a mention in the text: a glossary alias ("electronegativity of the A-site cation"), or a site-free property phrase bound to
+  the feature's site by its element or a site word ("the electronegativity of Au" with Au on A, "Ni's 8 d-valence electrons",
+  "on the B-site (Pa)"; `Glossary.find_bound`). The element decides the site, so naming the other site's element fails.
+  Hyphens and spaces match alike. The element binding was added on 2026-12-15 after the LLM judge panel showed that the
+  alias-only rule scored gpt-oss-20b's single-mode explanations 43% faithful when they named the features through the element;
 - the correct tag direction;
 - the correct text direction.
 
@@ -187,7 +192,16 @@ SHAP is TreeSHAP of the ensemble mean (LightGBM `pred_contrib`), computed with t
 **The glossary** (`xai/feature_glossary.yaml`) gives each of the 23 deployed features:
 - a label, a definition, a unit and a source;
 - English aliases, with a sign for exact-duplicate features (`mu`, `oxB`, `dchi_OA`, `dchi_OB`);
+- `property_en`: site-free phrases ("electronegativity", "melting point") that count only when bound to the site's element;
 - `chem_expected_trend`, which the chemists fill in.
+
+**Draft expected trends** (`xai/chem_trends_draft.yaml`). To save the chemists work, an AI assistant drafted a trend for every
+feature, with a confidence, a short basis and references (Pauling, Ellingham, Goldschmidt, Shannon, Takayama-Muromachi and
+Navrotsky, Bartel et al.). The system does not read the draft. `perovx xai chem-trends` writes a report (each row next to the
+model's global trend, and the chemistry conflicts adopting it would create in explain50) and a review sheet
+(`ratings/chem_trends_review.xlsx`). `perovx xai chem-adopt` copies the rows a chemist confirmed into the glossary, keeping its
+layout and comments. Adopting changes the evidence packs, so the evaluation has to be rerun afterwards. The draft's author had
+seen the model's global trends, so its agreement with them is not independent evidence.
 
 **Global trends.** Global SHAP is out-of-fold. `perovx xai report` lists every feature whose global trend differs from the
 chemists' expected trend.
@@ -223,7 +237,39 @@ unsupported sentences, NUMBER_MISMATCH, format retries and latency for each mode
 the fixed judge and the model's own earlier verdicts.
 
 **Human rating.** `perovx eval ratings-export` / `ratings-import` run the blinded two-rater round trip: Cohen's κ, adjudication
-and consensus faithfulness.
+and consensus faithfulness. Each item shows the evidence the explanation may use (`ratings.evidence_text`: everything in the
+evidence pack, that is the prediction, SHAP contributions with values, descriptors, glossary entries with the model's global
+trend, DFT reference and warnings) and the numbered sentences. The form asks for the top-3
+features named, their direction, faithful (y/n), unsupported sentences, and chemistry errors (sentences wrong as general
+chemistry). When the judge panel has run, the import also reports the agreement between the panel and each rater.
+
+**LLM judge panel** (`eval/jury.py`, `perovx eval jury`). Each judge fills in the human form for an item and sees exactly what a
+rater sees. Its output is per feature (quote, named, direction correct) and per sentence (supported, chemistry error, reason);
+code derives the counts and faithful. Prompts: `jury_persona.md` (one sentence) and `jury_rubric.md`.
+- **Panel.** A generator's explanations are scored by the judges from the other families that pass the seeded-error test
+  (`jury.qualification`, thresholds set before any seeded result was seen: mean detection ≥ 0.8, correct-chemistry control
+  called an error ≤ 0.2, clean explanations flagged ≤ 0.2). Faithful is a majority vote per item, and "unsupported" and
+  "chemistry error" are majority votes per sentence. A tie counts as flagged, so a two-judge panel flags a sentence when either
+  judge does.
+- **Items.** Repeat-0 explain50 explanations of multi, multi_nocritic and single for every model: 450 items, 150 per model.
+  For the deliverable model these are the items of the human sheet.
+- **Runs.** `main` (temperature 0), `repeat` (temperature 0.7, seed 1; self-consistency on the deliverable model's items),
+  `seeded` and `seeded_nopersona` (below). They are resumable JSONL files in `reports/system/jury/<judge>/`.
+- **Seeded errors.** Each multi explanation of the deliverable model is corrupted in one of nine ways, one at a time. Four change
+  or remove the sentence about the top-1 feature: flip its direction, drop it, swap A-site and B-site in it, change its |SHAP|
+  by 0.1. Four append a sentence: a causal claim, an invented mechanism, a stability claim, or a false general-chemistry
+  statement on the top-1 feature's topic. The ninth appends the true counterpart of that statement, a control that must not be
+  called a chemistry error. Detection is the label the error should change. The rate at which the same label was flagged on the
+  clean original is reported next to it.
+- **Self-preference.** The same-family judge also rates each generator's items; the report compares it with the panel
+  (McNemar) and computes a difference in differences: the judge's rate minus its peers' on its own family's explanations, minus
+  the same on the other families', which separates leniency toward its own family from general leniency.
+- **Revision.** The first run (`reports/system/jury_v1/`, kept with a README) showed that the evidence text lacked the glossary
+  entries and that a judge flagged correct caveats. Both were fixed and everything was rerun; the thresholds did not change.
+- **Persona ablation.** `jury.persona_ablation_judge` rates the seeded set again without the persona sentence.
+- **Report.** `jury.md`/`jury.json`: panel verdicts vs the automatic metrics, Fleiss' κ among the judges (item and sentence
+  level), self-consistency, self-preference, seeded-error detection per judge and for the panel, and the persona ablation. It
+  also writes `ratings/jury_panel.csv`, the panel's verdicts by item code, for the comparison with the human raters.
 
 **Phase 7 job.** It ran on an Alliance Vulcan CPU node (`scripts/alliance/eval_vulcan.sh`), next to the gateway.
 
@@ -236,8 +282,8 @@ and consensus faithfulness.
 | `data/eval/` | frozen evaluation sets and their manifest |
 | `models/{deployed, fold0..fold4, leaveout_<group>}/` | ensemble, applicability domain, `metadata.json` (training keys, thresholds, git commit) |
 | `src/perovx/xai/feature_glossary.yaml` | glossary, awaiting chemist approval |
-| `src/perovx/agents/prompts/en/` | the prompts of every agent, the single-agent baseline, the LLM-only baseline and the evaluation judge |
+| `src/perovx/agents/prompts/en/` | the prompts of every agent, the single-agent baseline, the LLM-only baseline, the evaluation judge and the judge panel |
 | `reports/ml/`, `reports/xai/` | benchmark and SHAP reports |
-| `reports/system/` | Phase 6a spike, Phase 7 runs (`runs/<model>/`), ablation tables, model comparison (`models.md`), ratings |
+| `reports/system/` | Phase 6a spike, Phase 7 runs (`runs/<model>/`), ablation tables, model comparison (`models.md`), ratings, judge panel (`jury/`, `jury.md`) |
 | `reports/case_studies/` | four case studies and the held-out-lanthanides demo |
 | `.cache/llm_cache.sqlite`, `traces/` | LLM cache (offline replay) and call traces |

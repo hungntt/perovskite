@@ -189,6 +189,7 @@ class LLMConfig(_Cfg):
     trace_dir: str
     judge: dict[str, Any] = Field(default_factory=dict)
     benchmark_models: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    jury: dict[str, Any] = Field(default_factory=dict)
 
 
 class AgentsConfig(_Cfg):
@@ -236,6 +237,30 @@ def judge_config() -> LLMConfig:
     if bad:
         raise ValueError(f"judge: unsupported keys {sorted(bad)}")
     return cfg.model_copy(update=dict(cfg.judge))
+
+
+def jury_judges() -> dict[str, str]:
+    """Judge model -> family, in config order (``jury.judges`` in configs/llm.yaml)."""
+    return {m: v["family"] for m, v in llm_config().jury.get("judges", {}).items()}
+
+
+def jury_judge_config(model: str) -> LLMConfig:
+    """Settings of one jury judge: the main settings with the judge's overrides (``family`` is not an LLM setting)."""
+    cfg = llm_config()
+    judges = cfg.jury.get("judges", {})
+    if model not in judges:
+        raise ValueError(f"{model!r} is not a jury judge in configs/llm.yaml ({', '.join(judges)})")
+    over = {k: v for k, v in judges[model].items() if k != "family"}
+    bad = set(over) - _PER_MODEL_KEYS
+    if bad:
+        raise ValueError(f"jury.judges.{model}: unsupported keys {sorted(bad)}")
+    return cfg.model_copy(update={"model": model, **over})
+
+
+def model_family(model: str) -> str | None:
+    """Family of a generator (``jury.families``) or of a judge (``jury.judges``)."""
+    jury = llm_config().jury
+    return jury.get("families", {}).get(model) or jury.get("judges", {}).get(model, {}).get("family")
 
 
 def benchmark_models() -> list[str]:

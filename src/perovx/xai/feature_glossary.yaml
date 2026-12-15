@@ -5,6 +5,8 @@
 #   sign: +1  the alias quantity moves with the stored feature   (e.g. "octahedral factor mu" = rB / 1.40  -> rB_sf, +1)
 #   sign: -1  the alias quantity moves against it                (e.g. "B-O electronegativity difference" = 3.44 - chi_B -> B_Electronegativity, -1)
 # Features dropped as exact duplicates (mu, oxB, dchi_OA, dchi_OB) live on as signed aliases of the feature that was kept.
+# `property_en` lists site-free phrases ("electronegativity", "melting point") that name the feature only when a sentence
+# binds them to the site's element or a site word ("the electronegativity of Au", "Ni's 8 d-valence electrons").
 # `global_trend` is not stored here: it is merged from global_trends.json, which `perovx xai report` regenerates.
 # `chem_expected_trend` (raises | lowers | none | null) is the usual direction of influence on the formation enthalpy that
 # chemistry expects when the feature INCREASES. The chemists fill it; null = not filled yet. It is separate from the
@@ -42,6 +44,15 @@ features:
     sign: -1
   - text: ionic character of the A–O bond
     sign: -1
+  property_en:
+  - text: electronegativity
+    sign: 1
+  - text: Pauling electronegativity
+    sign: 1
+  - text: electronegativity difference with oxygen
+    sign: -1
+  - text: electronegativity gap with oxygen
+    sign: -1
   global_trend: null
   chem_expected_trend: null
 - id: B_Electronegativity
@@ -73,6 +84,15 @@ features:
     sign: -1
   - text: ionic character of the B–O bond
     sign: -1
+  property_en:
+  - text: electronegativity
+    sign: 1
+  - text: Pauling electronegativity
+    sign: 1
+  - text: electronegativity difference with oxygen
+    sign: -1
+  - text: electronegativity gap with oxygen
+    sign: -1
   global_trend: null
   chem_expected_trend: null
 - id: A_NValence
@@ -89,6 +109,17 @@ features:
   - text: valence electron count of the A cation
     sign: 1
   - text: number of valence electrons of the A cation
+    sign: 1
+  property_en:
+  - text: valence electrons
+    sign: 1
+  - text: number of valence electrons
+    sign: 1
+  - text: valence-electron count
+    sign: 1
+  - text: valence electron
+    sign: 1
+  - text: valence count
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -107,6 +138,17 @@ features:
     sign: 1
   - text: number of valence electrons of the B cation
     sign: 1
+  property_en:
+  - text: valence electrons
+    sign: 1
+  - text: number of valence electrons
+    sign: 1
+  - text: valence-electron count
+    sign: 1
+  - text: valence electron
+    sign: 1
+  - text: valence count
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_NdValence
@@ -123,6 +165,25 @@ features:
   - text: d-electron count of the A cation
     sign: 1
   - text: number of d electrons of the A-site element
+    sign: 1
+  property_en:
+  - text: d valence electrons
+    sign: 1
+  - text: number of d valence electrons
+    sign: 1
+  - text: d electrons
+    sign: 1
+  - text: number of d electrons
+    sign: 1
+  - text: d-electron count
+    sign: 1
+  - text: d valence electron
+    sign: 1
+  - text: d valence count
+    sign: 1
+  - text: d valence electron count
+    sign: 1
+  - text: d electron
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -141,6 +202,25 @@ features:
     sign: 1
   - text: number of d electrons of the B-site element
     sign: 1
+  property_en:
+  - text: d valence electrons
+    sign: 1
+  - text: number of d valence electrons
+    sign: 1
+  - text: d electrons
+    sign: 1
+  - text: number of d electrons
+    sign: 1
+  - text: d-electron count
+    sign: 1
+  - text: d valence electron
+    sign: 1
+  - text: d valence count
+    sign: 1
+  - text: d valence electron count
+    sign: 1
+  - text: d electron
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_NfValence
@@ -157,6 +237,25 @@ features:
   - text: f-electron count of the A cation
     sign: 1
   - text: number of f electrons of the A-site element
+    sign: 1
+  property_en:
+  - text: f valence electrons
+    sign: 1
+  - text: number of f valence electrons
+    sign: 1
+  - text: f electrons
+    sign: 1
+  - text: number of f electrons
+    sign: 1
+  - text: f-electron count
+    sign: 1
+  - text: f valence electron
+    sign: 1
+  - text: f valence count
+    sign: 1
+  - text: f valence electron count
+    sign: 1
+  - text: f electron
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -175,6 +274,25 @@ features:
     sign: 1
   - text: number of f electrons of the B-site element
     sign: 1
+  property_en:
+  - text: f valence electrons
+    sign: 1
+  - text: number of f valence electrons
+    sign: 1
+  - text: f electrons
+    sign: 1
+  - text: number of f electrons
+    sign: 1
+  - text: f-electron count
+    sign: 1
+  - text: f valence electron
+    sign: 1
+  - text: f valence count
+    sign: 1
+  - text: f valence electron count
+    sign: 1
+  - text: f electron
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_NUnfilled
@@ -191,6 +309,23 @@ features:
   - text: unfilled valence states of the A cation
     sign: 1
   - text: number of unfilled states of the A-site element
+    sign: 1
+  property_en:
+  - text: unfilled valence states
+    sign: 1
+  - text: number of unfilled valence states
+    sign: 1
+  - text: unfilled states
+    sign: 1
+  - text: number of unfilled states
+    sign: 1
+  - text: empty valence states
+    sign: 1
+  - text: unfilled d states
+    sign: 1
+  - text: unfilled valence state
+    sign: 1
+  - text: unfilled state
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -209,6 +344,23 @@ features:
     sign: 1
   - text: number of unfilled states of the B-site element
     sign: 1
+  property_en:
+  - text: unfilled valence states
+    sign: 1
+  - text: number of unfilled valence states
+    sign: 1
+  - text: unfilled states
+    sign: 1
+  - text: number of unfilled states
+    sign: 1
+  - text: empty valence states
+    sign: 1
+  - text: unfilled d states
+    sign: 1
+  - text: unfilled valence state
+    sign: 1
+  - text: unfilled state
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_Row
@@ -225,6 +377,17 @@ features:
   - text: period of the A-site element
     sign: 1
   - text: row of the A cation in the periodic table
+    sign: 1
+  property_en:
+  - text: periodic-table row
+    sign: 1
+  - text: row in the periodic table
+    sign: 1
+  - text: row of the periodic table
+    sign: 1
+  - text: row
+    sign: 1
+  - text: period
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -243,6 +406,17 @@ features:
     sign: 1
   - text: row of the B cation in the periodic table
     sign: 1
+  property_en:
+  - text: periodic-table row
+    sign: 1
+  - text: row in the periodic table
+    sign: 1
+  - text: row of the periodic table
+    sign: 1
+  - text: row
+    sign: 1
+  - text: period
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_Column
@@ -259,6 +433,19 @@ features:
   - text: group of the A-site element
     sign: 1
   - text: column of the A cation in the periodic table
+    sign: 1
+  property_en:
+  - text: periodic-table column
+    sign: 1
+  - text: column in the periodic table
+    sign: 1
+  - text: column of the periodic table
+    sign: 1
+  - text: column
+    sign: 1
+  - text: group
+    sign: 1
+  - text: group number
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -277,6 +464,19 @@ features:
     sign: 1
   - text: column of the B cation in the periodic table
     sign: 1
+  property_en:
+  - text: periodic-table column
+    sign: 1
+  - text: column in the periodic table
+    sign: 1
+  - text: column of the periodic table
+    sign: 1
+  - text: column
+    sign: 1
+  - text: group
+    sign: 1
+  - text: group number
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_MeltingT
@@ -293,6 +493,11 @@ features:
   - text: melting point of the A-site element
     sign: 1
   - text: melting temperature of the A cation's element
+    sign: 1
+  property_en:
+  - text: melting temperature
+    sign: 1
+  - text: melting point
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -311,6 +516,11 @@ features:
     sign: 1
   - text: melting temperature of the B cation's element
     sign: 1
+  property_en:
+  - text: melting temperature
+    sign: 1
+  - text: melting point
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: A_GSvolume_pa
@@ -328,6 +538,17 @@ features:
     sign: 1
   - text: elemental volume per atom of the A cation
     sign: 1
+  property_en:
+  - text: ground-state volume per atom
+    sign: 1
+  - text: ground-state volume
+    sign: 1
+  - text: volume per atom
+    sign: 1
+  - text: atomic volume
+    sign: 1
+  - text: elemental volume
+    sign: 1
   global_trend: null
   chem_expected_trend: null
 - id: B_GSvolume_pa
@@ -344,6 +565,17 @@ features:
   - text: atomic volume of the B-site element
     sign: 1
   - text: elemental volume per atom of the B cation
+    sign: 1
+  property_en:
+  - text: ground-state volume per atom
+    sign: 1
+  - text: ground-state volume
+    sign: 1
+  - text: volume per atom
+    sign: 1
+  - text: atomic volume
+    sign: 1
+  - text: elemental volume
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -368,6 +600,19 @@ features:
   - text: A-site cation size
     sign: 1
   - text: ionic radius of the A cation
+    sign: 1
+  property_en:
+  - text: Shannon ionic radius
+    sign: 1
+  - text: ionic radius
+    sign: 1
+  - text: Shannon radius
+    sign: 1
+  - text: radius
+    sign: 1
+  - text: ionic size
+    sign: 1
+  - text: size
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -398,6 +643,19 @@ features:
   - text: octahedral factor μ
     sign: 1
   - text: octahedral factor (μ)
+    sign: 1
+  property_en:
+  - text: Shannon ionic radius
+    sign: 1
+  - text: ionic radius
+    sign: 1
+  - text: Shannon radius
+    sign: 1
+  - text: radius
+    sign: 1
+  - text: ionic size
+    sign: 1
+  - text: size
     sign: 1
   global_trend: null
   chem_expected_trend: null
@@ -464,5 +722,10 @@ features:
     sign: -1
   - text: formal charge of the B-site cation
     sign: -1
+  property_en:
+  - text: oxidation state
+    sign: 1
+  - text: formal charge
+    sign: 1
   global_trend: null
   chem_expected_trend: null
