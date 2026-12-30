@@ -4,12 +4,12 @@ import json
 import pandas as pd
 import pytest
 
-from perovx.config import project_root
-from perovx.data.features import forbidden_columns
+from perox.config import project_root
+from perox.data.features import forbidden_columns
 
 REP = project_root() / "reports" / "ml"
-needs_report = pytest.mark.skipif(not (REP / "benchmark_summary.csv").exists(), reason="run `perovx ml benchmark`")
-needs_models = pytest.mark.skipif(not (project_root() / "models" / "deployed" / "metadata.json").exists(), reason="run `perovx ml train`")
+needs_report = pytest.mark.skipif(not (REP / "benchmark_summary.csv").exists(), reason="run `perox ml benchmark`")
+needs_models = pytest.mark.skipif(not (project_root() / "models" / "deployed" / "metadata.json").exists(), reason="run `perox ml train`")
 
 
 def _row(s, proto, fs, model="lightgbm"):
@@ -19,11 +19,11 @@ def _row(s, proto, fs, model="lightgbm"):
 @needs_report
 def test_headline_targets_and_plan_reproduction():
     s = pd.read_csv(REP / "benchmark_summary.csv")
-    for proto, plan in (("P1", 0.102), ("P2", 0.096), ("P4", 0.175)):
+    for proto, ref in (("P1", 0.102), ("P2", 0.096), ("P4", 0.175)):
         r = _row(s, proto, "site_full")
-        assert abs(r.mae - plan) <= 0.02, (proto, r.mae)
+        assert abs(r.mae - ref) <= 0.02, (proto, r.mae)
     p2 = _row(s, "P2", "site_full")
-    assert p2.mae <= 0.15 and p2.r2 >= 0.90  # proposal target on the headline protocol
+    assert p2.mae <= 0.15 and p2.r2 >= 0.90  # target on the headline protocol
     assert _row(s, "P1", "site_full").mae <= 0.15
 
 
@@ -40,8 +40,8 @@ def test_all_reports_written_and_thresholds_sane():
 
 @needs_models
 def test_exported_models_metadata_and_holdout():
-    from perovx.data.build import dataset_sha256, load_dataset
-    from perovx.models.export import load_bundle
+    from perox.data.build import dataset_sha256, load_dataset
+    from perox.models.export import load_bundle
 
     df = load_dataset()
     for name in ("deployed", "eval_fold0"):
@@ -59,8 +59,8 @@ def test_exported_models_metadata_and_holdout():
 
 @needs_report
 def test_deployed_choice_meets_the_phase_2b_acceptance_rules():
-    """Addendum 1: a deployable (structure-free) set, never an Emery-geometry set, deployed P2 MAE <= 0.11."""
-    from perovx.data.features import DEPLOYABLE_SETS, emery_derived_columns, load_feature_sets
+    """A deployable (structure-free) set, never an Emery-geometry set, deployed P2 MAE <= 0.11."""
+    from perox.data.features import DEPLOYABLE_SETS, emery_derived_columns, load_feature_sets
 
     d = json.loads((REP / "deployed_choice.json").read_text())
     assert d["feature_set"] in DEPLOYABLE_SETS and d["emery_geometry_deployed"] is False
@@ -86,7 +86,7 @@ def test_paired_statistics_are_reported_for_the_three_required_comparisons():
 
 @needs_models
 def test_deployed_bundle_has_no_emery_dependency_and_records_git():
-    from perovx.data.features import emery_derived_columns
+    from perox.data.features import emery_derived_columns
 
     m = json.loads((project_root() / "models" / "deployed" / "metadata.json").read_text())
     assert not emery_derived_columns() & set(m["features"])

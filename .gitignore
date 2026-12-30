@@ -3,7 +3,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
-models/**/*.joblib
+/models/
 .cache/
 cache/
 *.sqlite
@@ -13,4 +13,3 @@ reports/**/*.png
 ratings/
 reports/ml*/_cache/
 .env
-release/

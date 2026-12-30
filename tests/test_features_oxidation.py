@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.config import data_config, features_config
-from perovx.data.features import (
+from perox.config import data_config, features_config
+from perox.data.features import (
     _comp_labels,
     compact_candidates,
     compute_composition_features,
@@ -13,7 +13,7 @@ from perovx.data.features import (
     prune_correlated,
     site_full_columns,
 )
-from perovx.data.oxidation import assign_oxidation_one, pmg_oxidation_guess
+from perox.data.oxidation import assign_oxidation_one, pmg_oxidation_guess
 
 
 def _one(a, b, ra, rb, oxa, oxb):

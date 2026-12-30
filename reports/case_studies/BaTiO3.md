@@ -37,4 +37,4 @@ The electronegativity of the A-site cation (value 0.89) lowers the predicted ΔH
 
 Faithful (automatic score): **yes** (3 of the top-3 SHAP features named with the correct direction). Critic rounds: [[]]; revisions 0; fallback no.
 
-Trace `6b12090a604c`: 3 LLM calls, 7.2 s LLM time, 5961 tokens; `vllm-0.1.dev26393+gf247de72b-tp2-8d57014d` on L40S.
+Trace `f818c60c6cee`: 4 LLM calls, 41.5 s LLM time, 9355 tokens; `vllm-0.1.dev26393+gf247de72b-tp2-8d57014d` on L40S.

@@ -9,10 +9,6 @@
       "sha256": "0c2e5a30255a39284e93a6f4a50b7d066c40cb9e414de494369cad82b809e0e1",
       "bytes": 923046
     },
-    "perovskites_v1.1.csv": {
-      "sha256": "56303a6d8c4ff658403cc86c58be291166991e4fcc6dd2878ed6dc63cb6a8e5b",
-      "bytes": 7353549
-    },
     "pair_grid_v1.1.parquet": {
       "sha256": "3c99ff8a6f3a3b019d2a8a82737d9788baa759916681f8cf8083915e1c5b1c8f",
       "bytes": 204441

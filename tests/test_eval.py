@@ -1,4 +1,4 @@
-"""Phase 7 harness: frozen eval sets, report tables from synthetic runs, the rating round trip, CN fallback flag."""
+"""harness: frozen eval sets, report tables from synthetic runs, the rating round trip, CN fallback flag."""
 from __future__ import annotations
 
 import math
@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.config import project_root
+from perox.config import project_root
 
-has_sets = pytest.mark.skipif(not (project_root() / "data" / "eval" / "MANIFEST.json").exists(), reason="run `perovx eval make-sets`")
+has_sets = pytest.mark.skipif(not (project_root() / "data" / "eval" / "MANIFEST.json").exists(), reason="run `perox eval make-sets`")
 has_data = pytest.mark.skipif(not (project_root() / "data" / "processed" / "pair_grid_v1.1.parquet").exists(),
-                              reason="run `perovx data build`")
+                              reason="run `perox data build`")
 
 TOP3 = [["A_Electronegativity", "lowers"], ["B_NUnfilled", "lowers"], ["B_NdValence", "raises"]]
 
@@ -19,8 +19,8 @@ TOP3 = [["A_Electronegativity", "lowers"], ["B_NUnfilled", "lowers"], ["B_NdVale
 # ------------------------------------------------------------------ frozen sets
 @has_sets
 def test_eval_sets_are_frozen_and_out_of_fold():
-    from perovx.eval.sets import load_jsonl, load_set
-    from perovx.models.router import ModelRouter
+    from perox.eval.sets import load_jsonl, load_set
+    from perox.models.router import ModelRouter
 
     router = ModelRouter()
     e50, dev = load_set("explain50"), load_set("dev20")
@@ -65,7 +65,7 @@ def _runs(seed: int = 0) -> pd.DataFrame:
 
 
 def test_report_tables_from_synthetic_runs():
-    from perovx.eval.report import critic_codes, explain_tables, query_tables, render
+    from perox.eval.report import critic_codes, explain_tables, query_tables, render
 
     df = _runs()
     rows, tests = explain_tables(df)
@@ -90,8 +90,8 @@ def test_report_tables_from_synthetic_runs():
 
 
 def test_model_comparison_and_judge_agreement():
-    from perovx.config import benchmark_models, judge_config, llm_config, llm_config_for
-    from perovx.eval.report import _kappa, explain_tables, judge_agreement, query_tables, render_models
+    from perox.config import benchmark_models, judge_config, llm_config, llm_config_for
+    from perox.eval.report import _kappa, explain_tables, judge_agreement, query_tables, render_models
 
     # the judge is fixed and is not one of the models it judges; every benchmark model resolves, the deliverable model first
     models = benchmark_models()
@@ -129,7 +129,7 @@ def test_model_comparison_and_judge_agreement():
 
 
 def test_mcnemar_and_bootstrap():
-    from perovx.eval.report import bootstrap_ci, mcnemar
+    from perox.eval.report import bootstrap_ci, mcnemar
 
     a = pd.Series([1] * 10 + [0] * 0, index=range(10))
     b = pd.Series([0] * 10, index=range(10))
@@ -142,7 +142,7 @@ def test_mcnemar_and_bootstrap():
 
 # ------------------------------------------------------------------ rating round trip
 def test_ratings_round_trip(tmp_path, monkeypatch):
-    from perovx.eval import ratings
+    from perox.eval import ratings
 
     monkeypatch.setattr(ratings, "ratings_dir", lambda: tmp_path)
     monkeypatch.setattr(ratings, "project_root", lambda: tmp_path)
@@ -171,7 +171,7 @@ def test_ratings_round_trip(tmp_path, monkeypatch):
 
     fill(paths[0], s1, set())
     fill(paths[1], s2, flip)
-    # the judge panel's verdicts on the same items (written by `perovx eval jury-report`)
+    # the judge panel's verdicts on the same items (written by `perox eval jury-report`)
     pd.DataFrame({"item_code": key.item_code, "faithful": key.auto_faithful.astype(int), "n_top3_named": 3,
                   "n_direction_correct": key.auto_faithful.map(lambda f: 3 if f else 1), "n_unsupported_sentences": 0,
                   "n_chem_errors": 0}).to_csv(tmp_path / "jury_panel.csv", index=False)
@@ -192,10 +192,10 @@ def test_ratings_round_trip(tmp_path, monkeypatch):
     assert (tmp_path / "reports" / "system" / "ratings.md").read_text(encoding="utf-8").startswith("# Human rating")
 
 
-# ------------------------------------------------------------------ CN fallback flag (V9 wording)
+# ------------------------------------------------------------------ CN fallback flag
 def test_radius_cn_fallback_flag():
-    from perovx.data.geometry_rules import CN_CHAIN, CN_CHAIN_FALLBACK, NOMINAL_CN, radius_cn_fallback
-    from perovx.config import data_config
+    from perox.data.geometry_rules import CN_CHAIN, CN_CHAIN_FALLBACK, NOMINAL_CN, radius_cn_fallback
+    from perox.config import data_config
 
     assert NOMINAL_CN == {"A": 12, "B": 6}
     assert not radius_cn_fallback(12, 6) and radius_cn_fallback(9, 6) and radius_cn_fallback(12, 4)
@@ -208,51 +208,10 @@ def test_radius_cn_fallback_flag():
 
 @has_data
 def test_cn_fallback_share_matches_data_card():
-    from perovx.data.geometry_rules import radius_cn_fallback
+    from perox.data.geometry_rules import radius_cn_fallback
 
     df = pd.read_parquet(project_root() / "data" / "processed" / "pair_grid_v1.1.parquet", columns=["rA_cn", "rB_cn"])
     a = df.rA_cn.notna() & (df.rA_cn != 12)
     card = (project_root() / "data" / "DATA_CARD.md").read_text(encoding="utf-8")
     assert f"A site **{int(a.sum())} of {int(df.rA_cn.notna().sum())} " in card
     assert df.apply(lambda r: radius_cn_fallback(r.rA_cn, r.rB_cn), axis=1).sum() >= a.sum()
-
-
-# ------------------------------------------------------------------ release and paper helpers
-def test_tex_escape_and_tables():
-    from perovx.paper import md_table, tex_table
-
-    df = pd.DataFrame({"name": ["a_b | c"], "value": ["0.1 ± 0.2 (95%)"], "ΔHf": ["-3.4"]})
-    tex = tex_table(df, "MAE of ΔHf", "tab:x")
-    assert r"a\_b $|$ c" in tex and r"0.1 $\pm$ 0.2 (95\%)" in tex and r"$\Delta H_f$" in tex and r"\toprule" in tex
-    assert "a_b \\| c" in md_table(df)
-
-
-@has_data
-def test_release_csv_has_cn_fallback_flag(tmp_path):
-    from perovx.release import dataset_csv
-
-    n = dataset_csv(tmp_path / "d.csv")
-    d = pd.read_csv(tmp_path / "d.csv")
-    cols = list(d.columns)
-    assert len(d) == n and cols[cols.index("rB_cn") + 1] == "radius_cn_fallback"
-    a_fb = d.rA_cn.notna() & (d.rA_cn != 12)
-    assert d.radius_cn_fallback[a_fb].all() and not d.radius_cn_fallback[(d.rA_cn == 12) & (d.rB_cn == 6)].any()
-
-
-def test_release_cache_key_check(tmp_path, monkeypatch):
-    import sqlite3
-
-    from perovx import release
-    from perovx.agents import llm
-
-    db = tmp_path / "c.sqlite"
-    con = sqlite3.connect(db)
-    con.execute("CREATE TABLE calls (key TEXT PRIMARY KEY, response TEXT NOT NULL, created TEXT NOT NULL)")
-    con.execute("INSERT INTO calls VALUES ('k1', '{\"content\": \"fine\"}', 'now')")
-    con.commit()
-    monkeypatch.setattr(llm, "load_api_key", lambda env: ("sk-test-123", "env"))
-    assert release._key_free(db)
-    con.execute("INSERT INTO calls VALUES ('k2', '{\"echo\": \"sk-test-123\"}', 'now')")
-    con.commit()
-    con.close()
-    assert not release._key_free(db)

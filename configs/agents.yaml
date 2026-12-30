@@ -1,4 +1,4 @@
-# Agents (Phase 6). English only.
+# Agents. English only.
 top_k: 5                       # SHAP items in the evidence pack
 top_scored: 3                  # faithfulness: >= min_top3_named of the top_scored features with the right direction
 min_top3_named: 2
@@ -22,7 +22,8 @@ direction_phrases:
     - "decreases the predicted ΔHf"
     - "makes the predicted ΔHf more negative"
 
-# Critic lexicons (draft; chemists to review). Matched case-insensitively on word boundaries.
+# Critic lexicons (draft; chemists to review). Matched case-insensitively on word boundaries. Only asserted uses count: a caveat such
+# as "not physical causes" or "does not guarantee stability" passes (agents/prose.py, asserted_hits).
 causal_lexicon:
   - "causes"
   - "caused by"
@@ -51,14 +52,6 @@ stability_lexicon:
   - "decomposition"
   - "energy above hull"
   - "convex hull"
-stability_caveats:             # any of these in the same explanation makes a stability mention acceptable
-  - "not thermodynamic stability"
-  - "not a measure of stability"
-  - "does not indicate stability"
-  - "says nothing about stability"
-  - "is not stability"
-  - "does not imply stability"
-  - "not the same as stability"
 ood_keywords:                  # a warning flag must be echoed in the explanation's caveats with one of these
   knn_far: ["far from the training", "outside the training", "unlike the training", "extrapolat", "out of domain", "out-of-domain"]
   element_not_in_training: ["not in the training", "absent from the training", "unseen", "extrapolat", "out of domain", "out-of-domain", "not seen"]

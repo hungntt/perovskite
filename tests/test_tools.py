@@ -1,4 +1,4 @@
-"""Phase 4 deterministic tools. Lookup/validate/policy need no models; predict/explain/CLI skip until bundles exist."""
+"""Deterministic tools. Lookup/validate/policy need no models; predict/explain/CLI skip until bundles exist."""
 import json
 
 import numpy as np
@@ -6,12 +6,12 @@ import pandas as pd
 import pytest
 from typer.testing import CliRunner
 
-from perovx.config import project_root
-from perovx.tools import formula, lookup, policy, render, validate
+from perox.config import project_root
+from perox.tools import formula, lookup, policy, render, validate
 
 MODELS = project_root() / "models"
 REP = project_root() / "reports" / "ml"
-needs_bundles = pytest.mark.skipif(not (MODELS / "fold4" / "metadata.json").exists(), reason="run `perovx ml train`")
+needs_bundles = pytest.mark.skipif(not (MODELS / "fold4" / "metadata.json").exists(), reason="run `perox ml train`")
 
 
 # ------------------------------------------------------------------ lookup
@@ -33,7 +33,7 @@ def test_lookup_unlabelled_composition_says_so_without_guessing_why(dataset):
 
 
 def test_lookup_one_order_missing(dataset):
-    from perovx.data.build import load_grid
+    from perox.data.build import load_grid
 
     g = load_grid()
     half = g[~g.labelled].composition_key.value_counts()
@@ -82,14 +82,14 @@ def test_refusal_text_has_a_code_and_no_energy():
 # ------------------------------------------------------------------ predict / explain (need bundles)
 @pytest.fixture(scope="module")
 def router():
-    from perovx.models.router import ModelRouter
+    from perox.models.router import ModelRouter
 
     return ModelRouter(max_cached=3)
 
 
 @needs_bundles
 def test_predict_labelled_composition_is_out_of_fold_and_matches_the_benchmark_row(dataset, router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     p = predict(formula.parse("SrTiO3"), router=router)
     assert p.prediction_kind == "out_of_fold" and p.trained_on_this_composition is False and p.bundle.startswith("fold")
@@ -105,7 +105,7 @@ def test_predict_labelled_composition_is_out_of_fold_and_matches_the_benchmark_r
 
 @needs_bundles
 def test_ab_and_ba_written_either_way_give_identical_numbers(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     a, b = predict(formula.parse("SrTiO3"), router=router), predict(formula.parse("TiSrO3"), router=router)
     assert a.dhf_pred == b.dhf_pred and a.chosen == b.chosen and a.composition_key == b.composition_key
@@ -114,7 +114,7 @@ def test_ab_and_ba_written_either_way_give_identical_numbers(router):
 
 @needs_bundles
 def test_explicit_sites_report_the_users_order_and_still_show_the_other(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     p = predict(formula.parse("LaMnO3 with A=Mn, B=La"), router=router)
     assert p.chosen == ("Mn", "La") and p.chosen_by == "user" and len(p.orders) == 2
@@ -125,7 +125,7 @@ def test_explicit_sites_report_the_users_order_and_still_show_the_other(router):
 
 @needs_bundles
 def test_unlabelled_composition_uses_the_deployed_model_and_a2o3_has_one_order(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     p = predict(formula.parse("Ca2O3"), router=router)
     assert (p.prediction_kind, p.bundle, p.chosen_by, len(p.orders)) == ("deployed", "deployed", "single", 1)
@@ -136,7 +136,7 @@ def test_unlabelled_composition_uses_the_deployed_model_and_a2o3_has_one_order(r
 
 @needs_bundles
 def test_leaveout_variant_flags_the_held_out_element(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     p = predict(formula.parse("LaMnO3"), router=router, variant="leaveout_lanthanides")
     assert p.prediction_kind == "leaveout_lanthanides" and p.trained_on_this_composition is False
@@ -147,8 +147,8 @@ def test_leaveout_variant_flags_the_held_out_element(router):
 
 @needs_bundles
 def test_shap_evidence_comes_from_the_same_bundle_and_is_additive(router):
-    from perovx.tools.explain import shap_top
-    from perovx.tools.predict import predict
+    from perox.tools.explain import shap_top
+    from perox.tools.predict import predict
 
     p = predict(formula.parse("LaCoO3"), router=router)
     ev = shap_top(p, k=5, router=router)
@@ -162,8 +162,8 @@ def test_shap_evidence_comes_from_the_same_bundle_and_is_additive(router):
 
 @needs_bundles
 def test_rendered_text_follows_the_dataset_template_and_passes_numbers_through_exactly(router):
-    from perovx.tools import explain
-    from perovx.tools.predict import predict
+    from perox.tools import explain
+    from perox.tools.predict import predict
 
     parsed = formula.parse("SrTiO3")
     p = predict(parsed, router=router)
@@ -173,7 +173,7 @@ def test_rendered_text_follows_the_dataset_template_and_passes_numbers_through_e
     assert "DFT ΔHf (Emery & Wolverton 2017)" in text and "-3.354" in text
     assert (f"Predicted formation enthalpy (ΔHf): {p.dhf_pred:.3f} eV/atom" in text
             and "model prediction made without this compound in training" in text and f"Uncertainty: {p.uncertainty_level}" in text)
-    assert text.count(f"{p.dhf_pred:.3f}") == 1                   # the value is printed once (addendum 2, Phase 4.1)
+    assert text.count(f"{p.dhf_pred:.3f}") == 1                   # the value is printed once
     assert "not thermodynamic stability" not in text
     # unlabelled composition: the template says there is no DFT value
     p2 = predict(formula.parse("Ca2O3"), router=router)
@@ -183,7 +183,7 @@ def test_rendered_text_follows_the_dataset_template_and_passes_numbers_through_e
 
 @needs_bundles
 def test_stability_question_gives_the_note_and_only_a_reference_ehull(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     parsed = formula.parse("SrTiO3")
     p = predict(parsed, router=router)
@@ -194,7 +194,7 @@ def test_stability_question_gives_the_note_and_only_a_reference_ehull(router):
 # ------------------------------------------------------------------ CLI
 @needs_bundles
 def test_cli_predict_and_refusal():
-    from perovx.cli import app
+    from perox.cli import app
 
     r = CliRunner().invoke(app, ["predict", "SrTiO3"])
     assert r.exit_code == 0 and "Predicted formation enthalpy (ΔHf)" in r.output and "eV/atom" in r.output and "Emery & Wolverton 2017" in r.output
@@ -208,17 +208,6 @@ def test_cli_predict_and_refusal():
 
 
 # ------------------------------------------------------------------ documentation stays in sync with the code
-def test_architecture_policy_table_lists_every_refusal_code_and_the_policy_rows():
-    text = (project_root() / "ARCHITECTURE.md").read_text(encoding="utf-8")
-    for code in formula.REFUSAL_CODES:
-        assert f"`{code}`" in text, code
-    for needle in ("## Response policy", "Never estimate Ehull", "ELEMENT_OUT_OF_DOMAIN", "no DFT value in the dataset",
-                   "made without this compound in training", "element_not_in_training"):
-        assert needle in text, needle
-    doc = (project_root() / "src" / "perovx" / "tools" / "policy.py").read_text(encoding="utf-8")
-    assert "NEVER estimate Ehull" in doc and "ELEMENT_OUT_OF_DOMAIN" in doc
-
-
 def test_validate_note_uses_observed_states_not_the_short_common_list():
     """LaMnO3 (La3+, Mn3+) is ordinary chemistry: no note, even though pymatgen's common states for Mn omit 3+."""
     ok = validate.validate(formula.parse("LaMnO3"))
@@ -229,7 +218,7 @@ def test_validate_note_uses_observed_states_not_the_short_common_list():
 
 @needs_bundles
 def test_cli_stability_question_option():
-    from perovx.cli import app
+    from perox.cli import app
 
     r = CliRunner().invoke(app, ["predict", "LaMnO3", "--question", "Is LaMnO3 stable?", "--no-explain"])
     assert r.exit_code == 0 and "not thermodynamic stability" in r.output and "Reference only (not predicted)" in r.output
@@ -239,7 +228,7 @@ def test_cli_stability_question_option():
 
 @needs_bundles
 def test_rendered_wording_details(router):
-    from perovx.tools.predict import predict
+    from perox.tools.predict import predict
 
     parsed = formula.parse("LaMnO3")
     p = predict(parsed, router=router, variant="leaveout_lanthanides")

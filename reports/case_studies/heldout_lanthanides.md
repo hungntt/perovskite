@@ -1,4 +1,4 @@
-# Held-out-element demo: lanthanides (2026-12-12)
+# Held-out-element demo: lanthanides (2026-12-30)
 
 The P5 ensemble `leaveout_lanthanides` was trained with every compound containing a lanthanide removed. It is run here, through the full system (mode `multi`, `qwen4-35b-a3b`), on 10 labelled lanthanide compounds, those reported in the literature first. The out-of-fold model (which did see other compounds of these elements) is listed for comparison.
 
@@ -62,5 +62,5 @@ The electronegativity of the A-site cation (value 1.12) lowers the predicted ΔH
 
 Faithful (automatic score): **yes** (3 of the top-3 SHAP features named with the correct direction). Critic rounds: [[]]; revisions 0; fallback no.
 
-Trace `ace4d558e378`: 3 LLM calls, 47.5 s LLM time, 5982 tokens; `vllm-0.1.dev26393+gf247de72b-tp2-8d57014d` on L40S.
+Trace `7cd1e8e88e26`: 4 LLM calls, 71.9 s LLM time, 9316 tokens; `vllm-0.1.dev26393+gf247de72b-tp2-8d57014d` on L40S.
 

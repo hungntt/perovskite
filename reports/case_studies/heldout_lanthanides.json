@@ -19,7 +19,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "ace4d558e378"
+  "trace_id": "7cd1e8e88e26"
  },
  {
   "formula": "BaPrO3",
@@ -39,7 +39,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "d01e6ef798d9"
+  "trace_id": "98db9bf51e6e"
  },
  {
   "formula": "DyCoO3",
@@ -61,7 +61,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "b9e56826209b"
+  "trace_id": "db9913d64b89"
  },
  {
   "formula": "ErCrO3",
@@ -83,7 +83,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "56ef032790cd"
+  "trace_id": "acbb51d6f476"
  },
  {
   "formula": "LaCuO3",
@@ -103,7 +103,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "1c13e34c8de1"
+  "trace_id": "4bdb254f7d25"
  },
  {
   "formula": "EuFeO3",
@@ -123,7 +123,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "0a4999546fee"
+  "trace_id": "0ca6c2ad2dfa"
  },
  {
   "formula": "GdGaO3",
@@ -143,7 +143,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "5ddb07baee2e"
+  "trace_id": "42121237bf98"
  },
  {
   "formula": "HoMnO3",
@@ -165,7 +165,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "ae922d274b4b"
+  "trace_id": "3ffe7504f577"
  },
  {
   "formula": "NdInO3",
@@ -185,7 +185,7 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "41a33ff07d58"
+  "trace_id": "7cc999cbd2a5"
  },
  {
   "formula": "LuTiO3",
@@ -205,6 +205,6 @@
   "explanation_mentions_warning": true,
   "faithful": true,
   "fallback": false,
-  "trace_id": "c57cf1970200"
+  "trace_id": "b656711558a6"
  }
 ]

@@ -1,15 +1,15 @@
-# Phase 7: system evaluation, qwen4-35b-a3b (2026-12-15)
+# system evaluation, qwen4-35b-a3b (2026-12-30)
 
-LLM `qwen4-35b-a3b` (open weights, reasoning effort none) through `https://inference.vulcan.alliancecan.ca/v1`; repeats use temperature 0.2 with seeds 0, 1, 2. Unsupported sentence = a deterministic Critic code, or the evaluation judge `gpt-oss-120b` finds it not supported by the evidence. Explanations of the 50 frozen fold-0 compositions (`data/eval/explain50.csv`) are scored against the out-of-fold model `fold0` that never saw them. Latency is wall time per query, with cached LLM calls counted at the latency of the original request, and excludes the evaluation judge. Faithful = at least 2 of the top-3 SHAP features named (tag + glossary alias) with the correct direction; a deterministic fallback counts as NOT faithful unless stated. Rates are mean ± std over repeats.
+LLM `qwen4-35b-a3b` (open weights, reasoning effort none) through `https://inference.vulcan.alliancecan.ca/v1`; repeats use temperature 0.2 with seeds 0, 1, 2. Unsupported sentence = a deterministic Critic code, or the evaluation judge `gpt-oss-120b` finds it not supported by the evidence. Explanations of the 50 frozen fold-0 compositions (`data/eval/explain50.csv`) are scored against the out-of-fold model `fold0` that never saw them. Latency is wall time per query on the shared gateway, so it depends on the load of the day (the Critic's review calls ran on a congested gateway; compare tokens instead), with cached LLM calls counted at the latency of the original request, and excludes the evaluation judge. Faithful = at least 2 of the top-3 SHAP features named (tag + glossary alias) with the correct direction; a deterministic fallback counts as NOT faithful unless stated. Rates are mean ± std over repeats.
 
 ## Ablation on explain50
 
 | mode | faithful | faithful, repeat 0 [95% CI] | faithful incl. fallback | fallback | mean revisions | unsupported sentences | explanations with ≥1 unsupported | NUMBER_MISMATCH sentences | latency median / p90 (s) | LLM calls / query | tokens / query |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| multi | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 0.0% ± 0.0% | 0.0% ± 0.0% | 0 | 9.3 / 25.7 | 3.0 | 5896 |
+| multi | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 0.0% ± 0.0% | 0.0% ± 0.0% | 0 | 66.0 / 157.0 | 4.0 | 9207 |
 | multi_nocritic | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 0.0% ± 0.0% | 0.0% ± 0.0% | 0 | 9.2 / 25.7 | 3.0 | 5896 |
-| single | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 21.7% ± 1.5% | 92.0% ± 2.0% | 84 | 12.9 / 14.7 | 1.0 | 4834 |
-| llm_only | 0.0% ± 0.0% | 0% [0%, 0%] | 0.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 88.2% ± 1.3% | 100.0% ± 0.0% | 561 | 13.7 / 17.0 | 1.0 | 1848 |
+| single | 100.0% ± 0.0% | 100% [100%, 100%] | 100.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 19.5% ± 2.3% | 91.3% ± 2.3% | 84 | 12.9 / 14.7 | 1.0 | 4834 |
+| llm_only | 0.0% ± 0.0% | 0% [0%, 0%] | 0.0% ± 0.0% | 0.0% ± 0.0% | 0.00 | 88.1% ± 1.2% | 100.0% ± 0.0% | 561 | 13.7 / 17.0 | 1.0 | 1848 |
 
 LLM-only ΔHf estimates (no tools): MAE vs DFT **0.933 eV/atom** on 150 estimates, against **0.097 eV/atom** for the system's out-of-fold ensemble on the same 50 compositions.
 

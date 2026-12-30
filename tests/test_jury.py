@@ -22,8 +22,8 @@ def _expl():
 
 
 def _item(key="La|As", model="qwen4-35b-a3b", mode="multi"):
-    from perovx.eval.jury import JuryItem
-    from perovx.eval.ratings import item_sentences
+    from perox.eval.jury import JuryItem
+    from perox.eval.ratings import item_sentences
 
     e = _expl()
     return JuryItem(item_id=f"{model}|{mode}|{key}", model=model, mode=mode, composition_key=key, formula="LaAsO3", top3=list(TOP3),
@@ -31,9 +31,9 @@ def _item(key="La|As", model="qwen4-35b-a3b", mode="multi"):
 
 
 def test_jury_config_and_schema():
-    from perovx.agents.llm import schema_problems, strict_schema
-    from perovx.config import benchmark_models, jury_judge_config, jury_judges, model_family
-    from perovx.eval.jury import JuryRating, out_of_family
+    from perox.agents.llm import schema_problems, strict_schema
+    from perox.config import benchmark_models, jury_judge_config, jury_judges, model_family
+    from perox.eval.jury import JuryRating, out_of_family
 
     judges = jury_judges()
     assert len(judges) >= 3 and all(judges.values())
@@ -51,8 +51,8 @@ def test_jury_config_and_schema():
 
 
 def test_seeded_corruptions():
-    from perovx.eval.jury import CHEM_PAIRS, SEEDED, chem_topic, corrupt
-    from perovx.xai.glossary import load_glossary
+    from perox.eval.jury import CHEM_PAIRS, SEEDED, chem_topic, corrupt
+    from perox.xai.glossary import load_glossary
 
     it = _item()
     n_expl = 4
@@ -73,7 +73,7 @@ def test_seeded_corruptions():
 
 
 def _rating(named=(1, 1, 1), correct=(1, 1, 1), unsupported=(), chem=(), n=5, skip=()):
-    from perovx.eval.jury import JuryFeature, JuryRating, JurySentence
+    from perox.eval.jury import JuryFeature, JuryRating, JurySentence
 
     f = [JuryFeature(quote="q" if a else "", named=bool(a), direction_correct=bool(b)) for a, b in zip(named, correct)]
     s = [JurySentence(idx=k, reason="r", supported=k not in unsupported, chem_error=k in chem) for k in range(1, n + 1) if k not in skip]
@@ -81,7 +81,7 @@ def _rating(named=(1, 1, 1), correct=(1, 1, 1), unsupported=(), chem=(), n=5, sk
 
 
 def test_derive_panel_and_detection():
-    from perovx.eval.jury import _majority, derive, detected, panel
+    from perox.eval.jury import _majority, derive, detected, panel
 
     d = derive(_rating(named=(1, 1, 0), correct=(1, 0, 0), unsupported=(2,), chem=(2,), skip=(5,)), 5)
     assert d["n_top3_named"] == 2 and d["n_direction_correct"] == 1 and d["faithful"] is False
@@ -105,7 +105,7 @@ def test_derive_panel_and_detection():
 
 
 def test_kappas_and_mcnemar():
-    from perovx.eval.jury import cohen_kappa, fleiss_kappa, mcnemar_exact
+    from perox.eval.jury import cohen_kappa, fleiss_kappa, mcnemar_exact
 
     assert cohen_kappa([1, 0, 1, 0], [1, 0, 1, 0]) == 1.0 and cohen_kappa([1, 1], [1, 1]) is None
     assert fleiss_kappa(np.array([[1, 1, 1], [0, 0, 0], [1, 1, 1], [0, 0, 0]])) == pytest.approx(1.0)
@@ -115,9 +115,9 @@ def test_kappas_and_mcnemar():
 
 
 def test_report_from_synthetic_ratings(tmp_path, monkeypatch):
-    from perovx.config import jury_judges, llm_config, model_family
-    from perovx.eval import jury, report as rep
-    from perovx.eval.jury import SEEDED, corrupt, derive, out_of_family
+    from perox.config import jury_judges, llm_config, model_family
+    from perox.eval import jury, report as rep
+    from perox.eval.jury import SEEDED, corrupt, derive, out_of_family
 
     monkeypatch.setattr(jury, "jury_dir", lambda: tmp_path / "jury")
     monkeypatch.setattr(jury, "project_root", lambda: tmp_path)
@@ -192,7 +192,7 @@ def test_report_from_synthetic_ratings(tmp_path, monkeypatch):
 def test_evidence_text_has_everything_the_explainer_saw():
     from types import SimpleNamespace as NS
 
-    from perovx.eval.ratings import evidence_text
+    from perox.eval.ratings import evidence_text
 
     pack = NS(composition="SrTiO3", reported_order="A=Sr, B=Ti", how_order_was_chosen="the lower of the two predicted orders",
               prediction_kind="out-of-fold", predicted_dhf="-3.500", unit="eV/atom", uncertainty_level="low",

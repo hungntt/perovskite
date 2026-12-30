@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from perovx.config import data_config
-from perovx.data.build import _sha256
-from perovx.data.features import forbidden_columns
+from perox.config import data_config
+from perox.data.build import _sha256
+from perox.data.features import forbidden_columns
 
 
 def test_counts(dataset):
@@ -42,7 +42,7 @@ def test_folds_group_by_composition(dataset):
 
 def test_feature_sets_disjoint_from_forbidden_and_present(dataset, feature_sets):
     banned = forbidden_columns()
-    from perovx.data.features import ALL_SETS
+    from perox.data.features import ALL_SETS
 
     for name in ALL_SETS:
         cols = feature_sets[name]

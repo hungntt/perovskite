@@ -1,7 +1,7 @@
 """Deterministic formula parsing: accepted forms, coded refusals, and that written order never decides the sites."""
 import pytest
 
-from perovx.tools.formula import REFUSAL_CODES, parse
+from perox.tools.formula import REFUSAL_CODES, parse
 
 
 @pytest.mark.parametrize("text,key,formula", [
@@ -84,14 +84,14 @@ def test_refusals_carry_a_code_and_no_composition(text, code):
 
 
 def test_out_of_domain_is_a_refusal_not_a_warning():
-    """Addendum 1: any element outside the 73 of the grid is refused (ELEMENT_OUT_OF_DOMAIN), including non-metals as cations."""
+    """Any element outside the 73 of the grid is refused (ELEMENT_OUT_OF_DOMAIN), including non-metals as cations."""
     for text in ("RaTiO3", "PoSrO3", "XeTiO3", "HeSrO3"):
         p = parse(text)
         assert not p.ok and p.refusal_code in ("ELEMENT_OUT_OF_DOMAIN", "HALIDE_OR_NON_OXIDE")
 
 
 def test_every_domain_pair_parses():
-    from perovx.tools.formula import domain_elements
+    from perox.tools.formula import domain_elements
 
     els = sorted(domain_elements())
     assert len(els) == 73
@@ -108,7 +108,7 @@ def test_orders_are_canonical_whatever_the_written_order():
     assert (parse("A=Ti, B=Sr").user_A, parse("A=Sr, B=Ti").user_A) == ("Ti", "Sr")
 
 
-# ------------------------------------------------------------------ element pairs (addendum 4, item 4.1)
+# ------------------------------------------------------------------ element pairs
 @pytest.mark.parametrize("text", ["Sr, Ti", "Sr Ti", "Sr-Ti", "Ti, Sr"])
 def test_unordered_element_pair_predicts_both_orders(text):
     r = parse(text)

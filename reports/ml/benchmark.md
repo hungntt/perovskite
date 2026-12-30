@@ -2,7 +2,7 @@
 
 Dataset v1.1, parquet sha256 `0c2e5a30255a39284e93a6f4a50b7d066c40cb9e414de494369cad82b809e0e1`. 5-fold CV, folds grouped by composition and stored in the dataset. Mean ± std over the 5 folds, eV/atom. Per-fold numbers: `benchmark.csv`.
 
-## Phase 2b: structure-free geometry (dataset v1.1)
+## structure-free geometry (dataset v1.1)
 
 Every input of `site_compact_sf` and `site_compact_magpie` is computed from the two element symbols and their site (`features_from_symbols`). `site_compact` carries Emery's radii and valences, which most likely derive from relaxed structures, so it is a diagnostic and is never deployed. LightGBM, composition-grouped 5-fold CV.
 
@@ -41,9 +41,9 @@ Candidates compared on the P2 chosen order (the order the system reports). Terti
 
 Decision: composition-bootstrap ensemble beats the seed ensemble by +0.108 Spearman on the P2 chosen order (margin 0.02).
 
-## Target check (proposal §12.2(2))
+## Target check
 
-Target: MAE ≤ 0.15 eV/atom and R² ≥ 0.9 on 5-fold, composition-grouped CV of the primary subset. P2 is the leak-free headline; P1 is the literal reading of the proposal (the A/B order is chosen by the label).
+Target: MAE ≤ 0.15 eV/atom and R² ≥ 0.9 on 5-fold, composition-grouped CV of the primary subset. P2 is the leak-free headline; P1 is the row-level protocol (the A/B order is chosen by the label).
 
 | protocol | feature set | model | MAE | R² | target |
 |---|---|---|---|---|---|
@@ -391,18 +391,18 @@ Train on rows with no element of the group, test on rows containing at least one
 | alkali_alkaline_earth | 1334 | 0.811 | -0.16 | 0.730 | -0.35 |
 | noble_4d5d | 1100 | 0.376 | 0.60 | 0.252 | 0.79 |
 
-## Reproduction check against the plan's Section 1 (LightGBM, site-resolved)
+## Reproduction check against the feasibility study (LightGBM, site-resolved)
 
 Acceptance: |difference in MAE| ≤ 0.02 eV/atom. The folds differ from the baseline's (composition keys use `|` as separator, so the seeded permutation orders them differently) and `site_full` has 22 Magpie properties per site instead of 18 plus tau, oxidation states and dchi.
 
-| quantity | plan MAE | measured MAE | diff | plan R² | measured R² | within ±0.02 |
+| quantity | earlier MAE | measured MAE | diff | earlier R² | measured R² | within ±0.02 |
 |---|---|---|---|---|---|---|
 | P1 primary subset, A/B order as given (order chosen by the label) | 0.102 | 0.109 | +0.007 | 0.969 | 0.966 | yes |
 | P2 primary subset, min over both orders (headline, leak-free) | 0.096 | 0.098 | +0.002 | 0.971 | 0.970 | yes |
 | P3 primary subset, P1 model, order by size rule (larger rA on A) | 0.133 | 0.127 | -0.006 | 0.937 | 0.949 | yes |
 | P4 full set, scored per row | 0.175 | 0.165 | -0.010 | 0.911 | 0.910 | yes |
-| composition-only Magpie, full set, **random 80/20 split** (the plan's protocol; 76% of test rows have their swapped partner in training) | 0.47 | 0.479 | +0.009 | 0.57 | 0.539 | yes |
-| composition-only Magpie, full set, composition-grouped CV (P4) | - | 0.352 | - | - | 0.768 | n/a: different protocol (the plan's figure used a random split, which lets the label-different swapped partner leak into training) |
+| composition-only Magpie, full set, **random 80/20 split** (the feasibility study's protocol; 76% of test rows have their swapped partner in training) | 0.47 | 0.479 | +0.009 | 0.57 | 0.539 | yes |
+| composition-only Magpie, full set, composition-grouped CV (P4) | - | 0.352 | - | - | 0.768 | n/a: different protocol (the earlier figure used a random split, which lets the label-different swapped partner leak into training) |
 | P5 per row, leave out lanthanides | 0.33 | 0.323 | -0.007 |  | 0.68 | yes |
 | P5 per row, leave out actinides | 0.4 | 0.406 | +0.006 |  | 0.35 | yes |
 | P5 per row, leave out tm3d | 0.33 | 0.337 | +0.007 |  | 0.77 | yes |
@@ -464,4 +464,4 @@ TPE, 40 trials per outer fold, inner 3-fold GroupKFold by composition_key on the
 
 ## Figures
 
-`parity_p2.png`, `error_vs_std.png`, `p5_group_leaveout.png` (PNG files are git-ignored; regenerate with `perovx ml benchmark`).
+`parity_p2.png`, `error_vs_std.png`, `p5_group_leaveout.png` (PNG files are git-ignored; regenerate with `perox ml benchmark`).

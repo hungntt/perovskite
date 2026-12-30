@@ -22,7 +22,7 @@ n_folds: 5
 outlier:
   # robust z = |dhf - median| / (1.4826 * MAD) > threshold  -> flagged, not deleted
   robust_z_threshold: 5.0
-# Shannon radii: V9 asks for CN XII on the A site and CN VI on the B site. Shannon has no CN XII value for most cations, so by
+# Shannon radii: The convention is CN XII on the A site and CN VI on the B site. Shannon has no CN XII value for most cations, so by
 # default the rule falls back to the nearest available CN (A: XII > XI > X > IX > VIII > VII > VI; B: VI > V > VII > IV > VIII)
 # and flags it (`radius_cn_fallback`). strict_cn: true uses only XII / VI (radius undefined otherwise). Changing it changes the
 # features: rebuild the dataset and retrain.
@@ -74,7 +74,7 @@ emery_derived_columns:
   - valence_B_emery
   - valence_status
   - ox_source
-# Same element lists as the feasibility baseline (see the build plan, section 1).
+# Same element lists as the feasibility baseline (see the feasibility baseline section 1).
 element_groups:
   lanthanides: [La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu]
   actinides: [Ac, Th, Pa, U, Np, Pu]

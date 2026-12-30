@@ -1,20 +1,20 @@
-"""Phase 2c: out-of-fold model routing. Tests that need exported bundles skip until `perovx ml train` has run."""
+"""out-of-fold model routing. Tests that need exported bundles skip until `perox ml train` has run."""
 import json
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.config import data_config, project_root
-from perovx.data.features import DEPLOYABLE_SETS, emery_derived_columns
-from perovx.models.router import ModelRouter, normalise_key
+from perox.config import data_config, project_root
+from perox.data.features import DEPLOYABLE_SETS, emery_derived_columns
+from perox.models.router import ModelRouter, normalise_key
 
 MODELS = project_root() / "models"
 REP = project_root() / "reports" / "ml"
-needs_bundles = pytest.mark.skipif(not (MODELS / "fold4" / "metadata.json").exists(), reason="run `perovx ml train`")
+needs_bundles = pytest.mark.skipif(not (MODELS / "fold4" / "metadata.json").exists(), reason="run `perox ml train`")
 needs_all = pytest.mark.skipif(
     not ((MODELS / "fold4" / "metadata.json").exists() and (REP / "uncertainty_levels.json").exists()),
-    reason="run `perovx ml benchmark` and `perovx ml train`")
+    reason="run `perox ml benchmark` and `perox ml train`")
 
 
 def test_normalise_key():
@@ -39,7 +39,7 @@ def test_leaveout_and_forced_deployed_routing_need_no_models(dataset):
 
 
 def test_every_labelled_composition_routes_to_its_own_fold_and_unlabelled_to_deployed(dataset):
-    from perovx.data.build import load_grid
+    from perox.data.build import load_grid
 
     r = ModelRouter()
     for key, fold in dataset.drop_duplicates("composition_key").set_index("composition_key").fold.items():
@@ -113,7 +113,7 @@ def test_bundle_metadata_contract():
 @needs_all
 def test_router_p2_mae_equals_the_oof_benchmark_number(dataset):
     """P2 recomputed through the router (each fold predicted by its own bundle) == the benchmark's OOF P2 MAE."""
-    from perovx.models.evaluate import metrics, min_of_two
+    from perox.models.evaluate import metrics, min_of_two
 
     r = ModelRouter(max_cached=1)
     clean = dataset[~dataset.is_outlier]

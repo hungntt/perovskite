@@ -1,4 +1,4 @@
-"""Warm-path latency of the deterministic tool chain (addendum 2 Phase 4.1; addendum 4: '< 1 s per A-B combination').
+"""Warm-path latency of the deterministic tool chain.
 
 Usage: .venv/bin/python scripts/measure_warm_latency.py [n]   Loads every bundle once, then times parse + validate + predict
 (both orders) + DFT lookup + policy + SHAP top-5 for n labelled compositions spread over all folds, and prints median / p90 / max.
@@ -8,8 +8,8 @@ import statistics
 import sys
 import time
 
-from perovx.data.build import load_dataset
-from perovx.runtime import SystemContext
+from perox.data.build import load_dataset
+from perox.runtime import SystemContext
 
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 200
 ctx = SystemContext(max_cached=12)

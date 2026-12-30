@@ -1,6 +1,6 @@
 """Cross-machine reproduction check of the trained bundles.
 
-predict <out.csv>        predictions (both A/B orders) of 300 fixed compositions with the models under PEROVX_ROOT: routed
+predict <out.csv>        predictions (both A/B orders) of 300 fixed compositions with the models under PEROX_ROOT: routed
                          out-of-fold (covers fold0..fold4), deployed, and every leaveout_<group>
 compare <a.csv> <b.csv>  max / median absolute difference per model -> stdout and repro.md next to <a.csv>
 """
@@ -15,8 +15,8 @@ VARIANTS = ["routed_oof", "deployed", "leaveout_lanthanides", "leaveout_actinide
 
 
 def predict(out: str) -> None:
-    from perovx.data.build import load_dataset
-    from perovx.runtime import SystemContext
+    from perox.data.build import load_dataset
+    from perox.runtime import SystemContext
 
     keys = load_dataset().composition_key.drop_duplicates().sample(300, random_state=0).tolist()
     ctx = SystemContext(max_cached=6)

@@ -3,10 +3,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.models import evaluate as ev
-from perovx.models.applicability import ApplicabilityDomain, ad_flags, uncertainty_level
-from perovx.models.ensemble import LGBEnsemble
-from perovx.models.train import make_model
+from perox.models import evaluate as ev
+from perox.models.applicability import ApplicabilityDomain, ad_flags, uncertainty_level
+from perox.models.ensemble import LGBEnsemble
+from perox.models.train import make_model
 
 
 # ------------------------------------------------------------------ pure helpers
@@ -88,7 +88,7 @@ def test_p2_trains_on_both_orders_and_scores_one_row_per_primary_composition(dat
 
 def test_p5_never_trains_on_group_elements_and_tests_only_on_them(dataset, feature_sets, stub_fit):
     ev.run_group_leaveout(dataset, "lightgbm", "site_full", feature_sets["site_full"])
-    from perovx.config import data_config
+    from perox.config import data_config
 
     for g, train_idx in zip(data_config().element_groups, stub_fit):
         rows = dataset.loc[sorted(train_idx)]

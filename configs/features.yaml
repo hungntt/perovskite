@@ -27,7 +27,7 @@ magpie_properties:
   - SpaceGroupNumber
 geometry_features: [rA, rB, t, mu, tau, tau_defined, oxA, oxB, dchi_AB, dchi_OA, dchi_OB, rA_over_rB]
 site_compact:
-  # DRAFT: the final list must be approved by the chemists.
+  # The deployed set is site_compact_sf.
   site_properties: [Electronegativity, NValence, NdValence, NfValence, NUnfilled, Row, Column, MeltingT, GSvolume_pa]
   geometry_features: [rA, rB, t, mu, tau, oxA, oxB, dchi_OA, dchi_OB]
   spearman_drop_threshold: 0.95

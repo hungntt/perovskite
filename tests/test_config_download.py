@@ -1,7 +1,7 @@
 import json
 
-from perovx.config import data_config, features_config, models_config
-from perovx.data.download import download, file_hashes, hashes_ok
+from perox.config import data_config, features_config, models_config
+from perox.data.download import download, file_hashes, hashes_ok
 
 
 def test_configs_load_and_validate():

@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.data.curate import curate, robust_z, valence_status
-from perovx.data.splits import assign_folds
+from perox.data.curate import curate, robust_z, valence_status
+from perox.data.splits import assign_folds
 
 
 def _raw(rows):

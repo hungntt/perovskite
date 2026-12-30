@@ -1,4 +1,4 @@
-# Phase 3 (XAI) settings.
+# XAI settings.
 top_k: 5                      # SHAP items handed to the Explainer
 additivity_tolerance: 1.0e-3  # |base + sum(SHAP) - prediction| must stay below this (eV/atom)
 permutation_repeats: 3
@@ -7,8 +7,8 @@ pdp_sample_rows: 600
 top_features_plotted: 6
 
 # Grouped SHAP (factor analysis for the paper): every feature of site_full_sf belongs to exactly one group, so any
-# deployable feature set is covered. DRAFT: the assignment of Row, Column, MeltingT and the oxidation state is a judgment
-# call for the chemists to confirm.
+# deployable feature set is covered. The assignment of Row, Column, MeltingT and the oxidation state
+# is a judgment call.
 #   a_site_electronic / b_site_electronic : element descriptors of the cation on that site
 #   size_geometry                         : ionic and elemental size, tolerance factors, oxidation state used for them
 #   electronegativity                     : electronegativities of A and B and the O-A / O-B / A-B differences

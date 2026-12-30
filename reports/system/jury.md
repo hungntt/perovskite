@@ -1,4 +1,4 @@
-# LLM judge panel (2026-12-15)
+# LLM judge panel (2026-12-30)
 
 Judges: `gpt-oss-120b` (gpt-oss), `qwen35-122b` (qwen), `gemma-4-31b` (gemma), `openbiollm-70b` (llama). Each explanation is scored by the judges from the other model families (majority vote; a tie counts as flagged). The judges see what a human rater sees (`ratings/rater_*.xlsx`): the evidence, the top-3 SHAP features and the numbered sentences, and use the human rubric plus one chemistry item. Faithful = at least 2 of the top-3 named with the correct direction. 4750 ratings; complete sentence coverage in 100%; 0 format retries.
 

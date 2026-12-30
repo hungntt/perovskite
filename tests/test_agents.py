@@ -1,23 +1,23 @@
-"""Phase 6: schemas, Critic checks, faithfulness scorer, orchestrator validation, and the graph with a fake LLM."""
+"""schemas, Critic checks, faithfulness scorer, orchestrator validation, and the graph with a fake LLM."""
 from __future__ import annotations
 
 import re
 
 import pytest
 
-from perovx.agents.critic import deterministic_checks
-from perovx.agents.evidence import (DescriptorEvidence, DFTEvidence, EvidencePack, GlossaryEvidence, ShapEvidence, WarningEvidence,
+from perox.agents.critic import deterministic_checks
+from perox.agents.evidence import (DescriptorEvidence, DFTEvidence, EvidencePack, GlossaryEvidence, ShapEvidence, WarningEvidence,
                                     ChemConflictEvidence)
-from perovx.agents.llm import CallRecord, DiskCache, LLMClient, LLMError, schema_problems, strict_schema
-from perovx.agents.orchestrator import candidates, validate_intent
-from perovx.agents.prose import numbers_in_prose
-from perovx.agents.schemas import (CriticJudgement, DirectionTag, Explanation, ExplanationSentence, Intent, LLMOnlyAnswer,
-                                   PredictorNote)
-from perovx.config import project_root
-from perovx.eval.faithfulness import score, sites_from_pack, top_from_pack
-from perovx.xai.glossary import load_glossary
+from perox.agents.llm import CallRecord, DiskCache, LLMClient, LLMError, schema_problems, strict_schema
+from perox.agents.orchestrator import candidates, validate_intent
+from perox.agents.prose import numbers_in_prose
+from perox.agents.schemas import (CriticJudgement, DirectionTag, Explanation, ExplanationSentence, Intent, LLMOnlyAnswer,
+                                   PredictorNote, Revision, SentenceEdit)
+from perox.config import project_root
+from perox.eval.faithfulness import score, sites_from_pack, top_from_pack
+from perox.xai.glossary import load_glossary
 
-needs_bundles = pytest.mark.skipif(not (project_root() / "models" / "fold4" / "metadata.json").exists(), reason="run `perovx ml train`")
+needs_bundles = pytest.mark.skipif(not (project_root() / "models" / "fold4" / "metadata.json").exists(), reason="run `perox ml train`")
 
 
 # ------------------------------------------------------------------ fixtures
@@ -63,7 +63,7 @@ def _codes(expl, pack=None):
 
 
 # ------------------------------------------------------------------ schemas
-@pytest.mark.parametrize("schema", [Explanation, Intent, CriticJudgement, PredictorNote, LLMOnlyAnswer])
+@pytest.mark.parametrize("schema", [Explanation, Intent, CriticJudgement, PredictorNote, LLMOnlyAnswer, Revision])
 def test_every_llm_schema_is_strict(schema):
     assert schema_problems(strict_schema(schema)) == []
 
@@ -110,7 +110,7 @@ def test_each_bad_sentence_is_caught(bad, code):
 def test_descriptor_tagged_by_its_own_name_is_in_evidence():
     """A descriptor explained by another glossary feature (oxB_sf -> oxA_sf, mu_sf -> rB_sf) may be tagged by its own name.
 
-    Found in the Phase 7 model comparison: Gemma and gpt-oss tag "The oxidation state of the B-site cation is 5." with oxB_sf,
+    Found in the model comparison: Gemma and gpt-oss tag "The oxidation state of the B-site cation is 5." with oxB_sf,
     which is in the pack as descriptor:oxB_sf; the Critic used to flag it as FEATURE_NOT_IN_EVIDENCE (a false positive).
     """
     pack = _pack()
@@ -123,9 +123,54 @@ def test_descriptor_tagged_by_its_own_name_is_in_evidence():
     assert "FEATURE_NOT_IN_EVIDENCE" in _codes(Explanation(sentences=GOOD + [foreign], caveats=[]), pack)
 
 
-def test_stability_wording_with_the_caveat_is_accepted():
-    e = Explanation(sentences=GOOD, caveats=["ΔHf is not thermodynamic stability, so this value says nothing about whether it is stable."])
-    assert "STABILITY_OVERCLAIM" not in _codes(e)
+@pytest.mark.parametrize("caveat", [
+    "ΔHf is not thermodynamic stability, so this value says nothing about whether it is stable.",
+    "SHAP values describe the model's prediction, not physical causes.",
+    "They do not represent physical or chemical causes of stability.",
+    "A negative ΔHf does not by itself guarantee thermodynamic stability against all possible decomposition products.",
+    "A negative ΔHf indicates exothermic formation, but it doesn't guarantee that the compound is synthesizable or stable.",
+])
+def test_caveats_are_not_claims(caveat):
+    assert _codes(Explanation(sentences=GOOD, caveats=[caveat])) == []
+
+
+@pytest.mark.parametrize("claim,code", [
+    ("SrTiO3 is not unstable.", "STABILITY_OVERCLAIM"),
+    ("SrTiO3 is not thermodynamically stable.", "STABILITY_OVERCLAIM"),
+    ("SrTiO3 does not decompose.", "STABILITY_OVERCLAIM"),
+    ("The value is not high, so the compound is stable.", "STABILITY_OVERCLAIM"),
+    ("ΔHf is not only low but shows that the phase is stable.", "STABILITY_OVERCLAIM"),
+    ("The A site is not dominant, but the B site determines ΔHf.", "CAUSAL_LANGUAGE"),
+    ("SHAP values are not physical causes; the A-site cation drives the prediction.", "CAUSAL_LANGUAGE"),
+])
+def test_a_claim_is_flagged_despite_a_negation_or_a_caveat_elsewhere(claim, code):
+    e = Explanation(sentences=GOOD + [_s(claim, kind="context")], caveats=["ΔHf is not thermodynamic stability."])
+    assert _codes(e) == [code]
+
+
+def test_global_trend_clause_is_not_read_as_this_compound_and_is_checked_against_the_glossary():
+    pack = _pack()
+    for g in pack.glossary:
+        g.model_global_trend = "across the dataset, larger values tend to push the predicted ΔHf up"
+    base = GOOD[0].text[:-1]
+
+    def codes(tail):
+        return _codes(Explanation(sentences=[_s(base + tail, "A_Electronegativity", "lowers"), *GOOD[1:]], caveats=[]), pack)
+
+    assert codes("; across the dataset, larger A-site electronegativity tends to push ΔHf up.") == []
+    assert codes(", in line with the global trend that smaller A-site electronegativity pushes ΔHf down.") == []
+    assert codes("; globally, larger values raise ΔHf, so the low value here contributes to a lower ΔHf.") == []
+    assert codes("; across the dataset, larger A-site electronegativity tends to push ΔHf down.") == ["DIRECTION_MISMATCH"]
+    # a wrong direction for this compound is still caught next to a correct trend clause
+    wrong = GOOD[0].text[:-1].replace("lowers", "raises") + "; across the dataset, larger A-site electronegativity tends to push ΔHf up."
+    assert "DIRECTION_MISMATCH" in _codes(Explanation(sentences=[_s(wrong, "A_Electronegativity", "lowers"), *GOOD[1:]], caveats=[]), pack)
+
+
+def test_contribution_to_a_lower_enthalpy_is_a_direction():
+    s = _s("The electronegativity of the A-site cation contributes to the model's prediction of a lower ΔHf.", "A_Electronegativity", "lowers")
+    assert score(Explanation(sentences=[s], caveats=[]), top_from_pack(_pack())).credits[0].credited
+    s = _s(s.text.replace("lower ΔHf", "higher ΔHf"), "A_Electronegativity", "lowers")
+    assert not score(Explanation(sentences=[s], caveats=[]), top_from_pack(_pack())).credits[0].credited
 
 
 def test_top3_coverage_ood_warning_and_chem_conflict():
@@ -227,7 +272,7 @@ def test_candidates_cover_formulas_pairs_and_sites():
 
 # ------------------------------------------------------------------ LLM client plumbing (no network)
 def test_disk_cache_and_offline_mode(tmp_path):
-    from perovx.config import llm_config
+    from perox.config import llm_config
 
     llm = LLMClient(cache=DiskCache(tmp_path / "c.sqlite"), offline=True)
     llm.tracer.path = tmp_path / "t.jsonl"
@@ -261,8 +306,12 @@ class FakeLLM:
             return PredictorNote(note="This is an out-of-fold prediction; the uncertainty level is relative."), rec
         if purpose.startswith("explainer") or purpose == "single_agent":
             n = sum(p.startswith("explainer") or p == "single_agent" for p in self.calls) - 1
-            return self.drafts[min(n, len(self.drafts) - 1)](messages), rec
-        if purpose == "critic_review":
+            e = self.drafts[min(n, len(self.drafts) - 1)](messages)
+            if schema is Revision:
+                return Revision(sentence_edits=[SentenceEdit(sentence_idx=i, replacement=[x]) for i, x in enumerate(e.sentences)],
+                                caveat_edits=[], new_sentences=[], new_caveats=[]), rec
+            return e, rec
+        if purpose == "critic_review_all":
             return CriticJudgement(judgements=[]), rec
         raise AssertionError(purpose)
 
@@ -299,7 +348,7 @@ def _intent(task, formulas):
     ([_wrong_draft], True, 2),                           # revise -> revise -> fallback
 ])
 def test_graph_explain_paths(drafts, expect_fallback, expect_revisions):
-    from perovx.agents.graph import Agents
+    from perox.agents.graph import Agents
 
     llm = FakeLLM(drafts=drafts, intent=_intent("explain", ["SrTiO3"]))
     resp, _ = Agents(llm=llm).ask("Explain SrTiO3", mode="multi")
@@ -314,7 +363,7 @@ def test_graph_explain_paths(drafts, expect_fallback, expect_revisions):
 
 @needs_bundles
 def test_graph_refusal_out_of_scope_and_nocritic():
-    from perovx.agents.graph import Agents
+    from perox.agents.graph import Agents
 
     llm = FakeLLM(drafts=[_faithful_draft], intent=_intent("explain", ["La0.5Sr0.5CoO3"]))
     resp, _ = Agents(llm=llm).ask("Explain La0.5Sr0.5CoO3", mode="multi")
@@ -325,14 +374,14 @@ def test_graph_refusal_out_of_scope_and_nocritic():
     assert resp.out_of_scope and resp.items == [] and "ABO3" in resp.text
     llm = FakeLLM(drafts=[_wrong_draft], intent=_intent("explain", ["SrTiO3"]))
     resp, _ = Agents(llm=llm).ask("Explain SrTiO3", mode="multi_nocritic")
-    assert not resp.items[0].fallback and "determines" in resp.text and "critic_review" not in llm.calls   # no Critic in this mode
+    assert not resp.items[0].fallback and "determines" in resp.text and "critic_review_all" not in llm.calls   # no Critic in this mode
 
 
 @needs_bundles
 def test_no_number_in_the_prediction_block_differs_from_the_tool_output():
     """Property test: every number printed in the prediction block is a tool output formatted by code."""
-    from perovx.agents.graph import Agents
-    from perovx.runtime import default_context
+    from perox.agents.graph import Agents
+    from perox.runtime import default_context
 
     for formula in ["SrTiO3", "CsMnO3", "LaCoO3", "Sr, Ti", "Ac2O3"]:
         llm = FakeLLM(drafts=[_faithful_draft], intent=_intent("explain", [formula]))
@@ -348,7 +397,7 @@ def test_no_number_in_the_prediction_block_differs_from_the_tool_output():
 
 @needs_bundles
 def test_compare_ranks_by_tool_values():
-    from perovx.agents.graph import Agents
+    from perox.agents.graph import Agents
 
     llm = FakeLLM(drafts=[_faithful_draft], intent=_intent("compare", ["SrTiO3", "BaTiO3"]))
     resp, _ = Agents(llm=llm).ask("Compare SrTiO3 and BaTiO3", mode="multi")

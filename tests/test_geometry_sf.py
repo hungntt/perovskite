@@ -5,9 +5,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.config import data_config
-from perovx.data import geometry_rules as gr
-from perovx.data.features import ALL_SETS, DEPLOYABLE_SETS, SF_SETS, emery_derived_columns
+from perox.config import data_config
+from perox.data import geometry_rules as gr
+from perox.data.features import ALL_SETS, DEPLOYABLE_SETS, SF_SETS, emery_derived_columns
 
 
 # ------------------------------------------------------------------ rules
@@ -73,9 +73,9 @@ def test_rules_take_only_element_symbols():
               "assign_oxidation", "compute_site_features"}
     assert not names & banned, names & banned
     assert not any(n.startswith("valence_") for n in names)
-    # the only perovx modules it may import are config (physical constants) and features (Magpie element data)
-    modules = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and (n.module or "").startswith("perovx")}
-    assert modules <= {"perovx.config", "perovx.data.features"}, modules
+    # the only perox modules it may import are config (physical constants) and features (Magpie element data)
+    modules = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and (n.module or "").startswith("perox")}
+    assert modules <= {"perox.config", "perox.data.features"}, modules
 
 
 def test_features_from_symbols_works_with_all_file_access_disabled(monkeypatch):
@@ -90,7 +90,7 @@ def test_features_from_symbols_works_with_all_file_access_disabled(monkeypatch):
 
 # ------------------------------------------------------------------ round trip over every ordered pair
 def test_features_from_symbols_reproduces_every_stored_row(dataset):
-    from perovx.data.build import load_grid
+    from perox.data.build import load_grid
 
     grid = load_grid()
     assert len(grid) == 5329 and int((~grid.labelled).sum()) == 53 and grid.entry_id.is_unique
@@ -119,7 +119,7 @@ def test_features_from_symbols_reproduces_every_stored_row(dataset):
 
 
 def test_coverage_numbers_are_stable(dataset):
-    from perovx.data.build import load_grid
+    from perox.data.build import load_grid
 
     grid = load_grid()
     counts = grid.ox_rule_source.value_counts().to_dict()
@@ -140,7 +140,7 @@ def test_structure_free_sets_contain_no_emery_derived_column(feature_sets):
         assert feature_sets["_meta"][name]["deployable"] is False
 
 
-def test_literal_addendum_rule_for_deployable_sets(feature_sets):
+def test_literal_rule_for_deployable_sets(feature_sets):
     """deployed list ∩ {rA, rB, oxA, oxB, t, mu, tau, tau_defined, rA_over_rB, dchi_*, Emery-derived} = ∅ except `_sf`."""
     legacy = {"rA", "rB", "oxA", "oxB", "t", "mu", "tau", "tau_defined", "rA_over_rB"}
     for name in DEPLOYABLE_SETS:

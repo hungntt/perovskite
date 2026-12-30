@@ -1,13 +1,13 @@
-"""Phase 3: SHAP additivity/agreement, glossary coverage, signed aliases, factor groups."""
+"""SHAP additivity/agreement, glossary coverage, signed aliases, factor groups."""
 import numpy as np
 import pandas as pd
 import pytest
 
-from perovx.config import xai_config
-from perovx.data.features import DEPLOYABLE_SETS
-from perovx.models.ensemble import LGBEnsemble
-from perovx.xai.glossary import Glossary, GlossaryEntry, flip, load_glossary, normalise, to_feature_direction
-from perovx.xai.shap_tools import ShapAdditivityError, check_additivity, explain_instance, shap_matrix, top_share
+from perox.config import xai_config
+from perox.data.features import DEPLOYABLE_SETS
+from perox.models.ensemble import LGBEnsemble
+from perox.xai.glossary import Glossary, GlossaryEntry, flip, load_glossary, normalise, to_feature_direction
+from perox.xai.shap_tools import ShapAdditivityError, check_additivity, explain_instance, shap_matrix, top_share
 
 
 def _toy(n=300, seed=0):
@@ -105,9 +105,9 @@ def test_direction_mapping_for_both_alias_signs():
 def test_glossary_matches_signed_aliases():
     gl = load_glossary()
     hit = {h.feature_id: h for h in gl.find("A larger B–O electronegativity difference tends to lower ΔHf.")}
-    assert hit["B_Electronegativity"].sign == -1                       # the addendum's example
+    assert hit["B_Electronegativity"].sign == -1                       # the example
     hit = {h.feature_id: h for h in gl.find("The octahedral factor μ is large.")}
-    assert hit["rB_sf"].sign == +1                                     # the addendum's other example
+    assert hit["rB_sf"].sign == +1                                     # the other example
     assert gl.find("O–A electronegativity difference")[0].feature_id == "A_Electronegativity"
     assert gl.find("O–A electronegativity difference")[0].sign == -1
     assert gl.find("B-site oxidation state")[0].feature_id == "oxA_sf" and gl.find("B-site oxidation state")[0].sign == -1
