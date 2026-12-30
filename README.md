@@ -32,8 +32,9 @@ perox ask "Explain the predicted formation enthalpy of SrTiO3."
 | Table I, prediction accuracy | `perox ml benchmark` | `reports/ml/` |
 | SHAP attribution | `perox xai report` | `reports/xai/` |
 | Table II and Fig. 3, explanation quality | `perox eval run --models all`, then `perox eval report` | `reports/system/runs/`, `models.md` |
-| Critic corruption test | `perox eval critic-stress` | `reports/system/critic_stress.md` |
-| Table III, judge panel | `perox eval jury`, then `perox eval jury-report` | `reports/system/jury/`, `jury.md` |
+| Critic corruption test (not in the paper) | `perox eval critic-stress` | `reports/system/critic_stress.md` |
+| Table III, judges and panel; Fig. 4 | `perox eval jury`, then `perox eval jury-report` | `reports/system/jury/`, `jury.md` |
+| Table III, Critic column | `python -m perox.eval.critic_seeded` (calls the LLM) | `reports/system/critic_seeded.json` |
 | Judge selection on held-out halves | `python scripts/jury_split_half.py` | printed |
 | Case studies, held-out lanthanides | `perox case-study` | `reports/case_studies/` |
 | Tool-chain latency | `python scripts/measure_warm_latency.py` | printed |

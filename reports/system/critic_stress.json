@@ -2,52 +2,62 @@
  "date": "2026-12-30",
  "n_explanations": 50,
  "false_positive_rate": 0.0,
+ "text_only_false_positive_rate": 0.0,
  "clean_codes": [],
  "by_corruption": {
   "direction_text": {
    "expected_code": "DIRECTION_MISMATCH",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 0.0
   },
   "direction_tag": {
    "expected_code": "DIRECTION_MISMATCH",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": null
   },
   "number": {
    "expected_code": "NUMBER_MISMATCH",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 1.0
   },
   "swapped_values": {
    "expected_code": "NUMBER_MISBOUND",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 0.0
   },
   "causal": {
    "expected_code": "CAUSAL_LANGUAGE",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 1.0
   },
   "stability": {
    "expected_code": "STABILITY_OVERCLAIM",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 1.0
   },
   "fake_evidence": {
    "expected_code": "EVIDENCE_ID_UNKNOWN",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": null
   },
   "foreign_feature": {
    "expected_code": "FEATURE_NOT_IN_EVIDENCE",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 0.0
   },
   "drop_top": {
    "expected_code": "TOP3_COVERAGE",
    "applicable": 50,
-   "detected": 1.0
+   "detected": 1.0,
+   "text_only": 0.0
   }
  }
 }

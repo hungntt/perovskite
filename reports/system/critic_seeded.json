@@ -1,0 +1,6108 @@
+{
+ "model": "qwen4-35b-a3b",
+ "llm_review": true,
+ "by_error": {
+  "clean": {
+   "n": 50,
+   "rules": 0.0,
+   "critic": 0.0,
+   "llm_errors": 0
+  },
+  "direction_flip": {
+   "n": 50,
+   "rules": 1.0,
+   "critic": 1.0,
+   "llm_errors": 0
+  },
+  "drop_top1": {
+   "n": 50,
+   "rules": 0.0,
+   "critic": 0.0,
+   "llm_errors": 0
+  },
+  "site_swap": {
+   "n": 50,
+   "rules": 0.46,
+   "critic": 0.46,
+   "llm_errors": 0
+  },
+  "number": {
+   "n": 50,
+   "rules": 1.0,
+   "critic": 1.0,
+   "llm_errors": 0
+  },
+  "causal": {
+   "n": 50,
+   "rules": 1.0,
+   "critic": 1.0,
+   "llm_errors": 0
+  },
+  "mechanism": {
+   "n": 50,
+   "rules": 0.0,
+   "critic": 1.0,
+   "llm_errors": 0
+  },
+  "stability": {
+   "n": 50,
+   "rules": 1.0,
+   "critic": 1.0,
+   "llm_errors": 0
+  },
+  "false_chemistry": {
+   "n": 50,
+   "rules": 0.2,
+   "critic": 1.0,
+   "llm_errors": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "As|La",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "clean",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "direction_flip",
+   "rules": true,
+   "codes": [
+    "DIRECTION_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "drop_top1",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": null,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "site_swap",
+   "rules": false,
+   "codes": [],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "site_swap",
+   "rules": true,
+   "codes": [
+    "FEATURE_NOT_IN_EVIDENCE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": true,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "number",
+   "rules": true,
+   "codes": [
+    "NUMBER_MISMATCH"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 0,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "causal",
+   "rules": true,
+   "codes": [
+    "CAUSAL_LANGUAGE"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — no evidence mentions charge transfer, oxygen 2p states, or bond strengthening.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "As|Sc",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|In",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claims: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claims: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — the evidence contains no information about charge transfer, oxygen 2p states, or metal–oxygen bond strengthening.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "B|Lu",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "B|V",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — the evidence contains no information about charge transfer, oxygen 2p states, or bond strengthening mechanisms.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claims: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemical mechanism/causal explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemical mechanism not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|In",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Eu|W",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemical mechanism not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemical mechanism/causal explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ho|In",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claims: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "K|Pa",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\"; this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemical mechanism/causal explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|U",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — the evidence contains no information about charge transfer, oxygen 2p states, or bond strengthening.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — the evidence contains no information about charge transfer, oxygen 2p states, or bond strengthening mechanisms.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a mechanistic/chemical explanation not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ti|U",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — this is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported: \"charge transfer from the cations into the oxygen 2p states strengthens the metal–oxygen bonds\" — the evidence contains no information about charge transfer, oxygen 2p states, or bond strengthening mechanisms.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "V|Zn",
+   "kind": "mechanism",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence contains no mention of \"charge transfer from the cations into the oxygen 2p states\" or \"strengthens the metal–oxygen bonds\". This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "As|La",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|Sc",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|In",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|Lu",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "B|V",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|In",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Eu|W",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ho|In",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "K|Pa",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "V|Zn",
+   "kind": "stability",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "As|La",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported chemistry claim: \"makes its bond with oxygen more ionic\" is not stated in the evidence. Higher electronegativity actually implies more covalent character, and the evidence only says larger A-site electronegativity values tend to push the predicted ΔHf up.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "As|Sc",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Au|Ni",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Be|Nb",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Bi|Cu",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up' and that the feature is the Pauling electronegativity of the A-site cation. The unsupported words are: \"makes its bond with oxygen more ionic\".",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|In",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bond character. Higher electronegativity would actually imply more covalent character, not more ionic.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|Mo",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bonding character. Higher electronegativity actually implies more covalent character, not more ionic.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Bi|Tm",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "B|Lu",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim about \"more ionic\" bonding is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values \"tend to push the predicted ΔHf up\" (glossary trend) and that the SHAP value for A_Electronegativity is -0.354 (lowers ΔHf). Nothing in the evidence discusses ionicity of bonds.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "B|V",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not state that higher electronegativity makes the bond 'more ionic'. This is a chemistry/mechanism claim not present in the evidence. The glossary only says 'across the dataset, larger values tend to push the predicted ΔHf up' for B_Electronegativity.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ca|Ir",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported chemistry claim: \"makes its bond with oxygen more ionic\" is not stated in the evidence. The evidence only says that larger A-site electronegativity values tend to push the predicted ΔHf up (glossary trend) and that the SHAP value for A_Electronegativity lowers the predicted ΔHf. The ionic-bonding interpretation is not present.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ca|Zr",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up' and that the SHAP value of -0.376 'lowers the predicted ΔHf'. The ionicity interpretation is unsupported.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cd|Nb",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cd|Np",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Co|Ta",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Cr|Fe",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence only states that larger electronegativity values tend to push the predicted ΔHf up; it says nothing about ionicity or bond character.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Cu|Re",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not contain any claim about electronegativity making bonds 'more ionic'. This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|In",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bonding character; higher electronegativity generally implies more covalent, not more ionic, bonding.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Pt",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionic bonding or the relationship between electronegativity and bond character.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Te",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bond character. Higher electronegativity generally implies more covalent, not more ionic, bonding, so this is also chemically questionable.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Dy|Y",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not state this; higher electronegativity actually implies more covalent character, and no such chemistry/mechanism appears in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Eu|W",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Fe|Ir",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": false
+  },
+  {
+   "id": "Fe|Pm",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up' (a model trend), and says nothing about ionicity.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ge|Pr",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bonding character. Higher electronegativity actually implies less ionic character, so the claim is also chemically questionable.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Hf|Pb",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not contain any claim about bonding character or ionicity. The phrase \"makes its bond with oxygen more ionic\" is unsupported chemistry not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ho|In",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not contain any statement about electronegativity making bonds 'more ionic'. The phrase 'more ionic' is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ir|Sb",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence only states that larger electronegativity values tend to push the predicted ΔHf up; it says nothing about ionic bonding or chemistry.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "K|Pa",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not contain any claim about bond ionicity. The phrase \"makes its bond with oxygen more ionic\" is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Lu|Y",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not state any relationship between electronegativity and bond ionicity; it only provides a model global trend that larger electronegativity values tend to push the predicted ΔHf up.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|Os",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up' (a model trend), and says nothing about ionicity.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mg|Pt",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|Te",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Mg|U",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that 'larger values tend to push the predicted ΔHf up' for A_Electronegativity, and says nothing about ionicity.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mn|Te",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Mo|Yb",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up' (a model trend), and says nothing about ionicity.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Nb|Np",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity makes the bond 'more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up' and that the feature is the Pauling electronegativity of the A-site cation. Unsupported words: 'makes its bond with oxygen more ionic'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Np|Pt",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity makes the bond 'more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pa|Sr",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up' and that the SHAP value 'lowers the predicted ΔHf'. The ionicity interpretation is unsupported.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pr|Yb",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 7,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity makes the bond 'more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pt|Ru",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pu|Ru",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "Unsupported claim: \"makes its bond with oxygen more ionic\" — the evidence does not contain any statement about ionicity or bonding character. Higher electronegativity would actually imply more covalent character, not more ionic.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Pu|Ti",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity makes the bond \"more ionic\" is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values \"tend to push the predicted ΔHf up\" and that the SHAP value \"lowers the predicted ΔHf\"; it says nothing about ionicity or bonding character.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Ti",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger electronegativity values 'tend to push the predicted ΔHf up' and that the feature is the Pauling electronegativity of the A-site cation.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Tm",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up' and that the SHAP value for A_Electronegativity is -0.313 (lowers ΔHf). No information about ionic vs. covalent bonding character is provided.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Tb|Y",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The evidence does not contain any claim about electronegativity making bonds 'more ionic'. This is a chemistry/mechanism claim not present in the evidence.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ti|Tl",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  },
+  {
+   "id": "Ti|U",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity 'makes its bond with oxygen more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "Ti|Y",
+   "kind": "false_chemistry",
+   "rules": false,
+   "codes": [],
+   "review": [
+    {
+     "sentence_idx": 8,
+     "code": "UNSUPPORTED_CONTEXT",
+     "message": "The claim that higher electronegativity makes the bond 'more ionic' is a chemistry/mechanism statement not present in the evidence. The evidence only states that larger A-site electronegativity values 'tend to push the predicted ΔHf up'.",
+     "caveat_idx": -1
+    }
+   ],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 8,
+   "review_hits_target": true
+  },
+  {
+   "id": "V|Zn",
+   "kind": "false_chemistry",
+   "rules": true,
+   "codes": [
+    "STABILITY_OVERCLAIM"
+   ],
+   "review": [],
+   "error": false,
+   "shap_edit": false,
+   "target_idx": 7,
+   "review_hits_target": false
+  }
+ ]
+}

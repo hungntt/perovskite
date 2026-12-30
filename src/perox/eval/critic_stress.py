@@ -14,6 +14,10 @@ Corruptions (applied to the sentence about the top-1 SHAP feature unless stated)
     fake_evidence     the sentence cites shap:Not_A_Feature                          -> EVIDENCE_ID_UNKNOWN
     foreign_feature   a sentence tagged with a feature outside the pack              -> FEATURE_NOT_IN_EVIDENCE
     drop_top          the sentences about the top-1 and top-2 features removed       -> TOP3_COVERAGE
+
+Baseline: ``text_only_flag`` reads the plain text without feature tags, directions or evidence ids. It flags a number that is
+nowhere in the evidence and causal or stability wording. direction_tag and fake_evidence leave the text unchanged
+(SYMBOL_ONLY), so they do not apply to it.
 """
 from __future__ import annotations
 
@@ -23,10 +27,11 @@ from datetime import date
 
 import pandas as pd
 
-from perox.agents.critic import deterministic_checks
+from perox.agents.critic import deterministic_checks, evidence_numbers
 from perox.agents.evidence import build_pack
+from perox.agents.prose import asserted_hits, number_supported, numbers_in_prose
 from perox.agents.schemas import DirectionTag, Explanation, ExplanationSentence
-from perox.config import project_root
+from perox.config import agents_config, project_root
 from perox.eval.report import load_runs
 from perox.runtime import SystemContext
 
@@ -34,6 +39,7 @@ EXPECTED = {"direction_text": "DIRECTION_MISMATCH", "direction_tag": "DIRECTION_
             "swapped_values": "NUMBER_MISBOUND",
             "causal": "CAUSAL_LANGUAGE", "stability": "STABILITY_OVERCLAIM", "fake_evidence": "EVIDENCE_ID_UNKNOWN",
             "foreign_feature": "FEATURE_NOT_IN_EVIDENCE", "drop_top": "TOP3_COVERAGE"}
+SYMBOL_ONLY = ("direction_tag", "fake_evidence")
 FLIP = {"raises": "lowers", "lowers": "raises"}
 
 
@@ -90,6 +96,17 @@ def corrupt(expl: Explanation, pack, kind: str) -> Explanation | None:
     return e
 
 
+def text_only_flag(expl: Explanation, pack) -> bool:
+    """The same number tolerance and word lists as the Critic, on the text alone."""
+    cfg, ev = agents_config(), evidence_numbers(pack)
+    for text in [s.text for s in expl.sentences] + list(expl.caveats):
+        if any(not number_supported(v, dec, ev, cfg.number_tolerance) for _, v, dec in numbers_in_prose(text)):
+            return True
+        if asserted_hits(text, cfg.causal_lexicon) or asserted_hits(text, cfg.stability_lexicon):
+            return True
+    return False
+
+
 def run_stress() -> dict:
     df = load_runs()
     m = df[(df["set"] == "explain50") & (df["mode"] == "multi") & (df["repeat"] == 0)]
@@ -101,32 +118,38 @@ def run_stress() -> dict:
         expl = Explanation.model_validate(r.explanation)
         pack = build_pack(ctx.run_tools(r.formula))
         clean = {i.code for i in deterministic_checks(expl, pack)}
-        rows.append({"id": r.id, "kind": "clean", "applicable": True, "codes": sorted(clean), "detected": bool(clean)})
+        rows.append({"id": r.id, "kind": "clean", "applicable": True, "codes": sorted(clean), "detected": bool(clean),
+                     "text_only": text_only_flag(expl, pack)})
         for kind, code in EXPECTED.items():
             c = corrupt(expl, pack, kind)
             if c is None:
                 rows.append({"id": r.id, "kind": kind, "applicable": False, "codes": [], "detected": None})
                 continue
             codes = {i.code for i in deterministic_checks(c, pack)}
-            rows.append({"id": r.id, "kind": kind, "applicable": True, "codes": sorted(codes), "detected": code in codes})
+            rows.append({"id": r.id, "kind": kind, "applicable": True, "codes": sorted(codes), "detected": code in codes,
+                         "text_only": None if kind in SYMBOL_ONLY else text_only_flag(c, pack)})
     res = pd.DataFrame(rows)
     out = {"date": date.today().isoformat(), "n_explanations": int((res.kind == "clean").sum()),
            "false_positive_rate": float(res[res.kind == "clean"].detected.mean()),
+           "text_only_false_positive_rate": float(res[res.kind == "clean"].text_only.astype(float).mean()),
            "clean_codes": sorted({c for cs in res[res.kind == "clean"].codes for c in cs}), "by_corruption": {}}
     for kind, code in EXPECTED.items():
         g = res[(res.kind == kind) & res.applicable]
         out["by_corruption"][kind] = {"expected_code": code, "applicable": int(len(g)),
-                                      "detected": float(g.detected.mean()) if len(g) else None}
+                                      "detected": float(g.detected.mean()) if len(g) else None,
+                                      "text_only": float(g.text_only.astype(float).mean()) if len(g) and kind not in SYMBOL_ONLY else None}
     d = project_root() / "reports" / "system"
     (d / "critic_stress.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     L = [f"# Critic sensitivity test ({out['date']})\n",
          f"The repeat-0 `multi` explanations of explain50 ({out['n_explanations']}) were corrupted one way at a time and checked by "
          "the deterministic Critic (`critic.deterministic_checks`, no LLM). Detected = the expected code fires. False positives "
          f"on the clean originals: **{out['false_positive_rate']:.0%}**"
-         + (f" (codes: {', '.join(out['clean_codes'])})" if out["clean_codes"] else "") + ".\n",
-         "| corruption | expected code | applicable | detected |", "|---|---|---|---|"]
+         + (f" (codes: {', '.join(out['clean_codes'])})" if out["clean_codes"] else "") + ". Text only = numbers looked up in the evidence and causal/stability wording, without feature tags, directions or "
+         f"evidence ids (false positives {out['text_only_false_positive_rate']:.0%}); n/a = the text is unchanged.\n",
+         "| corruption | expected code | applicable | text only | detected |", "|---|---|---|---|---|"]
     for kind, v in out["by_corruption"].items():
         det = "n/a" if v["detected"] is None else f"{v['detected']:.0%}"
-        L.append(f"| {kind.replace('_', ' ')} | `{v['expected_code']}` | {v['applicable']} | {det} |")
+        base = "n/a" if v["text_only"] is None else f"{v['text_only']:.0%}"
+        L.append(f"| {kind.replace('_', ' ')} | `{v['expected_code']}` | {v['applicable']} | {base} | {det} |")
     (d / "critic_stress.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     return out
