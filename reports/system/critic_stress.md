@@ -7,6 +7,7 @@ The repeat-0 `multi` explanations of explain50 (50) were corrupted one way at a 
 | direction text | `DIRECTION_MISMATCH` | 50 | 100% |
 | direction tag | `DIRECTION_MISMATCH` | 50 | 100% |
 | number | `NUMBER_MISMATCH` | 50 | 100% |
+| swapped values | `NUMBER_MISBOUND` | 50 | 100% |
 | causal | `CAUSAL_LANGUAGE` | 50 | 100% |
 | stability | `STABILITY_OVERCLAIM` | 50 | 100% |
 | fake evidence | `EVIDENCE_ID_UNKNOWN` | 50 | 100% |

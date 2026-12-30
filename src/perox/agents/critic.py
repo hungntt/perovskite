@@ -8,6 +8,7 @@ Deterministic codes
                               global-trend clause ("across the dataset, larger values ...") contradicts the glossary's global trend
     TOP3_COVERAGE             fewer than 2 of the top-3 SHAP features named with the correct direction
     NUMBER_MISMATCH           a number that does not match an evidence value (within the tolerance or at its stated rounding)
+    NUMBER_MISBOUND           a number that is in the evidence, but only as a value of features the sentence does not cite, tag or name
     CAUSAL_LANGUAGE           causal wording that is asserted (lexicon in configs/agents.yaml); "not physical causes" is a caveat
     STABILITY_OVERCLAIM       a stability claim. A caveat ("ΔHf is not thermodynamic stability") is not a claim, and it does not
                               excuse a claim made elsewhere in the explanation
@@ -18,6 +19,8 @@ LLM review code
     UNSUPPORTED_CONTEXT       a context, descriptor or DFT sentence that goes beyond the evidence
 """
 from __future__ import annotations
+
+import re
 
 from perox.agents.evidence import EvidencePack, numbers_in
 from perox.agents.llm import LLMClient, LLMError, as_messages, to_json
@@ -31,13 +34,26 @@ from perox.xai.chem_rules import text_flags_conflict
 from perox.xai.glossary import load_glossary, to_feature_direction
 
 DETERMINISTIC_CODES = ("EVIDENCE_ID_UNKNOWN", "FEATURE_NOT_IN_EVIDENCE", "DIRECTION_MISMATCH", "TOP3_COVERAGE", "NUMBER_MISMATCH",
-                       "CAUSAL_LANGUAGE", "STABILITY_OVERCLAIM", "MISSING_OOD_WARNING", "CHEM_CONFLICT_UNFLAGGED")
+                       "NUMBER_MISBOUND", "CAUSAL_LANGUAGE", "STABILITY_OVERCLAIM", "MISSING_OOD_WARNING", "CHEM_CONFLICT_UNFLAGGED")
 LLM_CODES = ("UNSUPPORTED_CONTEXT",)
+# descriptors named by a symbol or a plural that the glossary aliases do not cover: "t = 0.734, τ = 23.204", "the +3 oxidation states"
+SYMBOLS = {"t_sf": re.compile(r"\bt\b(?=\s?(?:=|≈|is|of|\())"), "tau_sf": re.compile(r"τ|\btau\b"), "mu_sf": re.compile(r"[μµ]|\bmu\b"),
+           "oxA_sf": re.compile(r"\boxidation states?\b", re.IGNORECASE)}
 OOD_FLAGS = ("knn_far", "element_not_in_training", "uncertainty_very_high")
 
 
 def evidence_numbers(pack: EvidencePack) -> list[tuple[float, int]]:
     return numbers_in(pack.to_prompt_json())
+
+
+def number_owners(pack: EvidencePack) -> list[tuple[frozenset | None, list[tuple[float, int]]]]:
+    """(features the numbers belong to, numbers) for every evidence entry; None = numbers of the whole prediction (ΔHf, DFT, ...).
+    A descriptor belongs to its own name and to the glossary feature it is explained by."""
+    out = [(frozenset({s.feature_id}), numbers_in(to_json(s))) for s in pack.shap_top]
+    out += [(frozenset({d.name, d.glossary_feature_id}), numbers_in(to_json(d))) for d in pack.descriptors]
+    out += [(frozenset({g.feature_id}), numbers_in(to_json(g))) for g in pack.glossary]
+    whole = pack.model_dump(exclude={"shap_top", "descriptors", "glossary", "allowed_evidence_ids"})
+    return out + [(None, numbers_in(to_json(whole)))]
 
 
 def deterministic_checks(expl: Explanation, pack: EvidencePack) -> list[CriticIssue]:
@@ -48,7 +64,7 @@ def deterministic_checks(expl: Explanation, pack: EvidencePack) -> list[CriticIs
     shap_dir = {s.feature_id: s.direction for s in pack.shap_top}
     # a descriptor counts under its own name (oxB_sf, mu_sf) and under the glossary feature it is explained by (oxA_sf, rB_sf)
     in_evidence = set(shap_dir) | {d.glossary_feature_id for d in pack.descriptors} | {d.name for d in pack.descriptors}
-    ev_nums = evidence_numbers(pack)
+    ev_nums, owners, sites = evidence_numbers(pack), number_owners(pack), sites_from_pack(pack)
 
     trend = {g.feature_id: "raises" if g.model_global_trend.endswith(" up") else "lowers" for g in pack.glossary
              if g.model_global_trend and g.model_global_trend.endswith((" up", " down"))}
@@ -90,6 +106,14 @@ def deterministic_checks(expl: Explanation, pack: EvidencePack) -> list[CriticIs
         for tok, v, dec in numbers_in_prose(text):
             if not number_supported(v, dec, ev_nums, cfg.number_tolerance):
                 add(i, "NUMBER_MISMATCH", f"the number {tok} does not match any value in the evidence", j)
+            elif i >= 0:
+                s = expl.sentences[i]
+                own = (set(s.feature_ids) | {t.feature_id for t in s.directions} | {e.split(":", 1)[1] for e in s.evidence_ids if ":" in e}
+                       | {h.feature_id for h in gl.find(text)} | {h.feature_id for h in gl.find_bound(text, sites)}
+                       | {f for f, sym in SYMBOLS.items() if sym.search(text)})
+                if not any((o is None or o & own) and number_supported(v, dec, nums, cfg.number_tolerance) for o, nums in owners):
+                    has = sorted({f for o, nums in owners if o and number_supported(v, dec, nums, cfg.number_tolerance) for f in o})
+                    add(i, "NUMBER_MISBOUND", f"the number {tok} is a value of {has}, not of the features this sentence is about")
         causal = asserted_hits(text, cfg.causal_lexicon)
         if causal:
             add(i, "CAUSAL_LANGUAGE", f"causal wording {causal}: state only what contributes to the model's prediction", j)

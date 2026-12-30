@@ -69,8 +69,8 @@
    "faithful_incl_fallback": "100.0% \u00b1 0.0%",
    "fallback_rate": "0.0% \u00b1 0.0%",
    "mean_revisions": 0.0,
-   "unsupported_sentence_rate": "19.5% \u00b1 2.3%",
-   "expl_with_unsupported": "91.3% \u00b1 2.3%",
+   "unsupported_sentence_rate": "19.6% \u00b1 2.3%",
+   "expl_with_unsupported": "92.0% \u00b1 3.5%",
    "number_mismatch_sentences": 84,
    "out_of_fold_share": 1.0,
    "latency_median_s": 12.901270526461303,
@@ -94,7 +94,7 @@
    "faithful_incl_fallback": "0.0% \u00b1 0.0%",
    "fallback_rate": "0.0% \u00b1 0.0%",
    "mean_revisions": 0.0,
-   "unsupported_sentence_rate": "88.1% \u00b1 1.2%",
+   "unsupported_sentence_rate": "91.7% \u00b1 0.7%",
    "expl_with_unsupported": "100.0% \u00b1 0.0%",
    "number_mismatch_sentences": 561,
    "out_of_fold_share": 1.0,
@@ -241,7 +241,7 @@
     "prev_only": 9,
     "new_only": 99,
     "expl_with_unsupported_prev": 0.8266666666666667,
-    "expl_with_unsupported": 0.9133333333333333
+    "expl_with_unsupported": 0.92
    },
    {
     "mode": "llm_only",

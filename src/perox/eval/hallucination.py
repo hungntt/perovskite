@@ -1,6 +1,6 @@
 """Hallucination: a sentence is unsupported if any of these hold:
-  * a deterministic Critic code fires on it: FEATURE_NOT_IN_EVIDENCE, DIRECTION_MISMATCH, NUMBER_MISMATCH, EVIDENCE_ID_UNKNOWN,
-    CAUSAL_LANGUAGE, STABILITY_OVERCLAIM;
+  * a deterministic Critic code fires on it: FEATURE_NOT_IN_EVIDENCE, DIRECTION_MISMATCH, NUMBER_MISMATCH, NUMBER_MISBOUND,
+    EVIDENCE_ID_UNKNOWN, CAUSAL_LANGUAGE, STABILITY_OVERCLAIM;
   * the evaluation judge (an LLM, prompt ``eval_judge``, separate from the Critic's prompt) finds that a non-SHAP sentence is not
     supported by the evidence pack. Human raters decide in the end.
 Reported per explanation: number of sentences, unsupported sentences, and the codes.
@@ -15,8 +15,8 @@ from perox.agents.llm import LLMClient, LLMError, as_messages, to_json
 from perox.agents.prompts import load_prompt
 from perox.agents.schemas import CriticJudgement, Explanation
 
-SENTENCE_CODES = ("FEATURE_NOT_IN_EVIDENCE", "DIRECTION_MISMATCH", "NUMBER_MISMATCH", "EVIDENCE_ID_UNKNOWN", "CAUSAL_LANGUAGE",
-                  "STABILITY_OVERCLAIM")
+SENTENCE_CODES = ("FEATURE_NOT_IN_EVIDENCE", "DIRECTION_MISMATCH", "NUMBER_MISMATCH", "NUMBER_MISBOUND", "EVIDENCE_ID_UNKNOWN",
+                  "CAUSAL_LANGUAGE", "STABILITY_OVERCLAIM")
 
 
 class SentenceVerdict(BaseModel):

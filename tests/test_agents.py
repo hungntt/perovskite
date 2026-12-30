@@ -107,6 +107,22 @@ def test_each_bad_sentence_is_caught(bad, code):
     assert code in _codes(e)
 
 
+def test_numbers_are_bound_to_the_features_of_their_sentence():
+    pack = _pack()
+    a, b = pack.shap_top[:2]
+    say = lambda f, n: _s(f"The {f.label[0].lower() + f.label[1:]} {f.direction_phrase} by {n} eV/atom.", f.feature_id, f.direction)
+    right = Explanation(sentences=[say(a, a.abs_shap), say(b, b.abs_shap)], caveats=[])
+    swapped = Explanation(sentences=[say(a, b.abs_shap), say(b, a.abs_shap)], caveats=[])
+    assert "NUMBER_MISBOUND" not in _codes(right)
+    found = [(i.sentence_idx, i.code) for i in deterministic_checks(swapped, pack) if i.code.startswith("NUMBER")]
+    assert found == [(0, "NUMBER_MISBOUND"), (1, "NUMBER_MISBOUND")]
+    # numbers of the whole prediction need no feature, and a descriptor may be named by its symbol
+    t = next(d for d in pack.descriptors if d.name == "t_sf")
+    ok = [_s(f"The predicted ΔHf is {pack.predicted_dhf} eV/atom.", kind="context", ev=["glossary:A_Electronegativity"]),
+          _s(f"The structural descriptor (t = {t.value}) is given for reference.", kind="context", ev=["glossary:A_Electronegativity"])]
+    assert "NUMBER_MISBOUND" not in _codes(Explanation(sentences=GOOD + ok, caveats=[]))
+
+
 def test_descriptor_tagged_by_its_own_name_is_in_evidence():
     """A descriptor explained by another glossary feature (oxB_sf -> oxA_sf, mu_sf -> rB_sf) may be tagged by its own name.
 

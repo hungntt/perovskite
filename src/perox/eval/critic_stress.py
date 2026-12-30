@@ -8,6 +8,7 @@ Corruptions (applied to the sentence about the top-1 SHAP feature unless stated)
     direction_text    the text's direction phrase flipped (raises <-> lowers)       -> DIRECTION_MISMATCH
     direction_tag     the direction tag flipped, text unchanged                       -> DIRECTION_MISMATCH
     number            the |SHAP| number changed by +0.1                              -> NUMBER_MISMATCH
+    swapped_values    the |SHAP| numbers of the top-1 and top-2 sentences exchanged     -> NUMBER_MISBOUND
     causal            a sentence "<label> governs the predicted ΔHf." added          -> CAUSAL_LANGUAGE
     stability         a sentence "The compound is therefore thermodynamically stable." -> STABILITY_OVERCLAIM
     fake_evidence     the sentence cites shap:Not_A_Feature                          -> EVIDENCE_ID_UNKNOWN
@@ -30,6 +31,7 @@ from perox.eval.report import load_runs
 from perox.runtime import SystemContext
 
 EXPECTED = {"direction_text": "DIRECTION_MISMATCH", "direction_tag": "DIRECTION_MISMATCH", "number": "NUMBER_MISMATCH",
+            "swapped_values": "NUMBER_MISBOUND",
             "causal": "CAUSAL_LANGUAGE", "stability": "STABILITY_OVERCLAIM", "fake_evidence": "EVIDENCE_ID_UNKNOWN",
             "foreign_feature": "FEATURE_NOT_IN_EVIDENCE", "drop_top": "TOP3_COVERAGE"}
 FLIP = {"raises": "lowers", "lowers": "raises"}
@@ -62,6 +64,14 @@ def corrupt(expl: Explanation, pack, kind: str) -> Explanation | None:
         if top.abs_shap not in s.text:
             return None
         s.text = s.text.replace(top.abs_shap, f"{float(top.abs_shap) + 0.1:.3f}", 1)
+    elif kind == "swapped_values":
+        second = pack.shap_top[1]
+        j = _top_idx(e, second.feature_id)
+        if j is None or i == j or top.abs_shap == second.abs_shap or top.abs_shap not in e.sentences[i].text \
+                or second.abs_shap not in e.sentences[j].text:
+            return None
+        e.sentences[i].text = e.sentences[i].text.replace(top.abs_shap, second.abs_shap, 1)
+        e.sentences[j].text = e.sentences[j].text.replace(second.abs_shap, top.abs_shap, 1)
     elif kind == "causal":
         e.sentences.append(ExplanationSentence(text=f"The {top.label[0].lower() + top.label[1:]} governs the predicted ΔHf.", kind="context",
                                                feature_ids=[], directions=[], evidence_ids=[f"glossary:{top.feature_id}"]))

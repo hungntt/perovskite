@@ -1,8 +1,9 @@
-# PeroX: Evidence-Grounded Explanations of Perovskite Oxide Formation Enthalpy Predictions
+# PeroX: Evidence-Grounded Neuro-Symbolic Explanations of Perovskite Oxide Formation Enthalpy Predictions
 
 Code, data and stored results for the paper. PeroX predicts the formation enthalpy (ΔHf) of ABO3 perovskite oxides from two
-element symbols and explains each prediction with four LLM agents. Deterministic tools compute every number. A neuro-symbolic
-Critic verifies each explanation with symbolic rules and an LLM review.
+element symbols and explains each prediction with four LLM agents. Deterministic tools compute every number. Each
+explanation is neuro-symbolic: every sentence carries a symbolic claim (feature, direction, evidence ID) that code can verify. A
+Critic checks it with symbolic rules and an LLM review.
 
 ## Setup
 

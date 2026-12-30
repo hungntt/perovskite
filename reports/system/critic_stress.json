@@ -19,6 +19,11 @@
    "applicable": 50,
    "detected": 1.0
   },
+  "swapped_values": {
+   "expected_code": "NUMBER_MISBOUND",
+   "applicable": 50,
+   "detected": 1.0
+  },
   "causal": {
    "expected_code": "CAUSAL_LANGUAGE",
    "applicable": 50,
